@@ -1,0 +1,438 @@
+[
+  {
+    "id": "bio_brain",
+    "subject": "biology",
+    "title": "Human Brain",
+    "subtitle": "Command Center of the Central Nervous System",
+    "tldr": "The brain is a ~1.4 kg network of ~86 billion neurons that processes sensory inputs, coordinates movement, governs memory and emotion, and maintains vital involuntary functions.",
+    "iconKey": "brain",
+    "svgAsset": "assets/svg/human_body.svg",
+    "system": "Nervous",
+    "hotspot": { "x": 0.50, "y": 0.097 },
+    "tags": ["neuroscience", "cns", "neurons", "action-potential", "homeostasis"],
+    "levels": {
+      "eli5": "Think of the brain as the headquarters of a huge city made of billions of tiny messaging stations called neurons. Your eyes, ears, and skin constantly send telegrams up to headquarters, which decides what to do—from pulling your hand off a hot stove to remembering your best friend's name. Even while you sleep, a night-shift crew deep inside keeps your heart beating and your lungs breathing without you having to think about it.",
+      "ncert": "The human brain is protected by the cranium and three connective tissue membranes called meninges: the outer dura mater, middle arachnoid mater, and inner pia mater, cushioned by cerebrospinal fluid (CSF). It is divided into three main parts: the forebrain (cerebrum, thalamus, hypothalamus), the midbrain, and the hindbrain (pons, cerebellum, and medulla oblongata). The cerebrum controls voluntary actions, intelligence, memory, and sensory perception through its folded outer layer, the cerebral cortex (grey matter). The cerebellum coordinates posture, balance, and precision of voluntary movements, while the hypothalamus regulates body temperature, hunger, thirst, and pituitary hormone release. The medulla oblongata forms the base of the brainstem and controls involuntary vital functions such as breathing, heart rate, and blood vessel dilation. Information travels rapidly along neurons as electrical impulses (nerve impulses) and crosses gaps called synapses using chemical neurotransmitters like acetylcholine.",
+      "pro": "The adult encephalon (~1,300–1,400 g) comprises ~2% of body mass yet consumes ~20% of resting oxygen and glucose via oxidative phosphorylation to sustain Na+/K+-ATPase ion gradients. Neural signaling relies on Hodgkin–Huxley-type voltage-gated ion channels: depolarization past threshold (~-55 mV from a -70 mV resting potential) triggers rapid Na+ influx followed by delayed K+ efflux, generating an all-or-none action potential (~+30 mV peak) propagated saltatorily across myelinated Nodes of Ranvier. Synaptic transmission at chemical synapses couples presynaptic Ca2+ influx through voltage-gated channels to SNARE-mediated vesicular exocytosis, producing graded excitatory (EPSP) or inhibitory (IPSP) postsynaptic potentials integrated at the axon hillock. Anatomically, cortical processing exhibits functional localization (e.g., Broca's area in the inferior frontal gyrus, Wernicke's area in the superior temporal gyrus, primary motor/somatosensory cortices flanking the central sulcus). Higher-order neuroplasticity arises from long-term potentiation (LTP) and depression (LTD) involving NMDA receptor coincidence detection and Ca2+-dependent AMPA receptor trafficking, predominantly within the hippocampus and neocortex. Cerebral perfusion is safeguarded by the blood–brain barrier (tight junctions between endothelial cells, pericytes, and astrocytic end-feet) and autoregulated across a mean arterial pressure range of roughly 60–150 mmHg."
+    },
+    "flowsOrFormulas": [
+      "Stimulus → Sensory Receptor → Afferent (Sensory) Neuron → CNS Integration (Brain/Spinal Cord) → Efferent (Motor) Neuron → Effector (Muscle/Gland)",
+      "Action Potential: Resting (-70 mV) → Threshold (-55 mV) → Depolarization (Na+ influx) → Peak (+30 mV) → Repolarization (K+ efflux) → Hyperpolarization → Restoration (Na+/K+-ATPase)",
+      "Synaptic Transmission: Impulse arrives → Ca2+ enters knob → Vesicles fuse → Neurotransmitter crosses synaptic cleft → Binds postsynaptic receptors → New graded potential",
+      "Meninges (Outer → Inner): Skull (Cranium) → Dura mater → Arachnoid mater → Subarachnoid space (CSF) → Pia mater → Cortex"
+    ],
+    "latexFormulas": [
+      "\\Delta V_{\\text{m}} = V_{\\text{peak}} - V_{\\text{rest}} \\approx (+30\\text{ mV}) - (-70\\text{ mV}) = 100\\text{ mV}",
+      "\\text{CPP} = \\text{MAP} - \\text{ICP}",
+      "\\text{ATP} \\rightarrow \\text{ADP} + \\text{P}_i \\quad (3\\text{ Na}^+ \\text{ out},\\; 2\\text{ K}^+ \\text{ in})"
+    ],
+    "keyFacts": [
+      "Cerebrum is the largest part of the human brain (~80% of brain mass); its left and right hemispheres are linked by the corpus callosum.",
+      "White matter appears white due to myelinated axons (oligodendrocytes in CNS), whereas grey matter contains neuron cell bodies and unmyelinated fibers.",
+      "The cerebellum does NOT initiate movement—it refines timing, balance, and motor coordination.",
+      "Hypothalamus is the primary link between the nervous system and the endocrine system (controls the pituitary gland).",
+      "Brainstem = Midbrain + Pons + Medulla oblongata; damage to the medulla is rapidly fatal due to loss of respiratory/cardiac control."
+    ],
+    "disordersOrMistakes": [
+      "Stroke (Cerebrovascular Accident): Sudden interruption of cerebral blood supply (ischemic clot or hemorrhagic bleed) leading to focal neuronal death.",
+      "Alzheimer's Disease: Progressive neurodegenerative disorder characterized by amyloid-beta plaques, tau neurofibrillary tangles, and acetylcholine deficiency.",
+      "Parkinson's Disease: Degeneration of dopaminergic neurons in the substantia nigra causing tremor, rigidity, and bradykinesia.",
+      "Meningitis: Inflammation of the meninges (viral or bacterial), often presenting with fever, severe headache, and neck stiffness."
+    ],
+    "relatedIds": ["bio_heart", "chem_na", "chem_k", "phy_ohms_law"],
+    "mcqs": [
+      {
+        "question": "Which part of the human brain regulates body temperature, hunger, thirst, and the pituitary gland?",
+        "options": ["Cerebellum", "Medulla oblongata", "Hypothalamus", "Corpus callosum"],
+        "correctIndex": 2,
+        "explanation": "The hypothalamus acts as the homeostatic thermostat and neuroendocrine hub, controlling temperature, appetite, thirst, circadian rhythms, and pituitary secretion."
+      },
+      {
+        "question": "During the rapid depolarization phase of an action potential, which ion movement predominates across the axonal membrane?",
+        "options": ["Efflux of K+ ions", "Influx of Na+ ions", "Influx of Cl- ions", "Active pumping of 3 Na+ out"],
+        "correctIndex": 1,
+        "explanation": "Once the membrane reaches threshold (~-55 mV), voltage-gated Na+ channels open rapidly, allowing Na+ to rush inward down its electrochemical gradient and depolarize the cell to ~+30 mV."
+      },
+      {
+        "question": "Which sequence correctly orders the cranial meninges from the innermost layer (touching the brain) to the outermost layer (closest to the skull)?",
+        "options": [
+          "Dura mater → Arachnoid mater → Pia mater",
+          "Arachnoid mater → Pia mater → Dura mater",
+          "Pia mater → Dura mater → Arachnoid mater",
+          "Pia mater → Arachnoid mater → Dura mater"
+        ],
+        "correctIndex": 3,
+        "explanation": "From inside to outside, the meninges are Pia mater (delicate inner layer), Arachnoid mater (web-like middle layer), and Dura mater (tough outer layer)."
+      }
+    ],
+    "meta": {
+      "mass": "1.3–1.4 kg",
+      "energyShare": "~20% of resting O2 and glucose",
+      "neuronCount": "~86 billion",
+      "functionalUnit": "Neuron"
+    }
+  },
+  {
+    "id": "bio_lungs",
+    "subject": "biology",
+    "title": "Human Lungs",
+    "subtitle": "Gas-Exchange Organs of the Respiratory System",
+    "tldr": "The lungs bring atmospheric oxygen into the bloodstream and expel metabolic carbon dioxide across ~300–500 million microscopic air sacs called alveoli.",
+    "iconKey": "wind",
+    "svgAsset": "assets/svg/human_body.svg",
+    "system": "Respiratory",
+    "hotspot": { "x": 0.415, "y": 0.33 },
+    "tags": ["respiration", "alveoli", "gas-exchange", "boyles-law", "hemoglobin"],
+    "levels": {
+      "eli5": "Your lungs are like a pair of soft, stretchy pink sponges tucked inside your rib cage. When your breathing muscle (the diaphragm) pulls downward, the sponges expand and suck in fresh air filled with oxygen. Inside tiny bubble-like rooms called alveoli, oxygen hops into your passing blood while stale carbon dioxide hops out so you can breathe it away.",
+      "ncert": "The lungs sit in the airtight thoracic cavity enclosed by double-layered pleural membranes filled with lubricating pleural fluid that reduces friction during breathing. The right lung has three lobes while the left lung has two lobes to accommodate the heart in the cardiac notch. Air travels through the nostrils, pharynx, larynx, trachea (supported by C-shaped cartilaginous rings), bronchi, and bronchioles before reaching thin-walled alveoli. Breathing (pulmonary ventilation) relies on pressure gradients created by the diaphragm and external intercostal muscles: contraction increases thoracic volume, lowers intrapulmonary pressure below atmospheric pressure, and draws air in. Gas exchange occurs purely by simple diffusion across the alveolar-capillary membrane, where O2 diffuses into blood and CO2 diffuses out into alveolar air. Most O2 (~97%) is transported bound to hemoglobin as oxyhemoglobin, while most CO2 (~70%) travels in plasma as bicarbonate (HCO3-) ions.",
+      "pro": "Pulmonary mechanics balance elastic recoil (elastin/collagen plus alveolar surface tension attenuated by Type II pneumocyte dipalmitoylphosphatidylcholine surfactant) against airway resistance (Poiseuille's law: R proportional to 1/r^4). Gas exchange obeys Fick's first law of diffusion across the ~0.5 micrometer respiratory membrane, driven by partial pressure gradients (alveolar pO2 ≈ 104 mmHg vs mixed venous pO2 ≈ 40 mmHg; venous pCO2 ≈ 45 mmHg vs alveolar pCO2 ≈ 40 mmHg). Because CO2 is ~20–25 times more soluble in plasma than O2, it equilibrates swiftly despite its smaller partial pressure gradient. Hemoglobin exhibits positive cooperativity (T-to-R conformational transition across four heme-globin subunits), producing a sigmoidal O2 dissociation curve; increased CO2, H+ (lower pH), 2,3-BPG, or temperature shifts the curve rightward (Bohr effect) to facilitate peripheral O2 unloading. Ventilation–perfusion (V/Q) matching averages ~0.8 globally, with hypoxic pulmonary vasoconstriction redirecting blood away from poorly ventilated alveoli. Respiratory rhythm originates in the dorsal/ventral respiratory groups of the medulla and pontine pneumotaxic center, modulated primarily by central chemoreceptors sensing CSF pH/CO2 and peripheral carotid/aortic bodies sensitive to severe hypoxemia."
+    },
+    "flowsOrFormulas": [
+      "Airway Path: Nostrils → Pharynx → Larynx → Trachea → Primary Bronchi → Bronchioles → Terminal Bronchioles → Alveolar Ducts → Alveoli",
+      "Inspiration: Diaphragm & external intercostals contract → Thoracic volume increases → Intrapulmonary pressure drops (< 760 mmHg) → Air flows in",
+      "Expiration (quiet): Diaphragm & intercostals relax → Elastic recoil decreases volume → Intrapulmonary pressure rises (> 760 mmHg) → Air flows out",
+      "CO2 Transport: Tissue CO2 + H2O (Carbonic Anhydrase) → H2CO3 → H+ + HCO3- (plasma buffer, ~70% of CO2)"
+    ],
+    "latexFormulas": [
+      "P_1 V_1 = P_2 V_2 \\quad (\\text{Boyle's Law at constant } T)",
+      "\\text{CO}_2 + \\text{H}_2\\text{O} \\rightarrow \\text{H}_2\\text{CO}_3 \\rightarrow \\text{H}^+ + \\text{HCO}_3^-",
+      "V_{\\text{E}} = f \\times V_{\\text{T}} \\quad (\\text{Minute Ventilation})"
+    ],
+    "keyFacts": [
+      "Total alveolar surface area is roughly 70 m²—nearly half a tennis court—packed inside the chest.",
+      "C-shaped hyaline cartilage rings keep the trachea and large bronchi open so they do not collapse during negative-pressure inhalation.",
+      "Right lung has 3 lobes; left lung has 2 lobes and a cardiac notch.",
+      "Residual Volume (RV, ~1,100–1,200 mL) always remains in the lungs after maximal forced expiration to prevent alveolar collapse.",
+      "Emotions aside, your primary chemical drive to breathe under normal conditions is rising blood CO2 (lowered pH), NOT low O2."
+    ],
+    "disordersOrMistakes": [
+      "Asthma: Chronic airway inflammation causing bronchospasm, excess mucus, wheezing, and reversible airflow obstruction.",
+      "Emphysema (COPD): Destruction of alveolar walls (often from smoking), drastically reducing elastic recoil and surface area for gas exchange.",
+      "Pneumonia: Alveolar infection filling air sacs with inflammatory exudate/fluid, impairing O2 diffusion.",
+      "Tuberculosis (TB): Bacterial infection (Mycobacterium tuberculosis) causing granulomatous lung lesions and chronic cough."
+    ],
+    "relatedIds": ["bio_heart", "chem_o", "chem_c", "phy_pressure"],
+    "mcqs": [
+      {
+        "question": "In human blood, approximately what percentage of carbon dioxide is transported from tissues to the lungs in the form of bicarbonate ions (HCO3-)?",
+        "options": ["7%", "23%", "70%", "97%"],
+        "correctIndex": 2,
+        "explanation": "Roughly 70% of CO2 travels as plasma bicarbonate (catalyzed by carbonic anhydrase in RBCs), ~20–25% as carbaminohemoglobin, and ~7% dissolved directly in plasma. (97% is the fraction of O2 carried by hemoglobin.)"
+      },
+      {
+        "question": "What happens to intrapulmonary pressure and thoracic volume during normal inspiration?",
+        "options": [
+          "Thoracic volume decreases; intrapulmonary pressure increases",
+          "Thoracic volume increases; intrapulmonary pressure decreases",
+          "Both thoracic volume and intrapulmonary pressure increase",
+          "Both remain constant while the trachea expands"
+        ],
+        "correctIndex": 1,
+        "explanation": "By Boyle's law, diaphragm contraction and rib elevation increase thoracic volume, lowering intrapulmonary pressure slightly below atmospheric pressure so air flows in."
+      },
+      {
+        "question": "Which structural feature prevents the human trachea from collapsing during inhalation?",
+        "options": ["Pleural fluid", "Alveolar surfactant", "C-shaped hyaline cartilage rings", "Smooth muscle sphincters"],
+        "correctIndex": 2,
+        "explanation": "Incomplete C-shaped rings of hyaline cartilage keep the tracheal lumen patent during pressure drops, while the open posterior side allows the esophagus to expand when swallowing."
+      }
+    ],
+    "meta": {
+      "surfaceArea": "~70 m²",
+      "alveoliCount": "300–500 million (combined)",
+      "lobes": "Right: 3, Left: 2",
+      "functionalUnit": "Alveolus"
+    }
+  },
+  {
+    "id": "bio_heart",
+    "subject": "biology",
+    "title": "Human Heart",
+    "subtitle": "Four-Chambered Muscular Pump of Double Circulation",
+    "tldr": "The heart beats ~100,000 times daily to drive deoxygenated blood through the lungs and oxygenated blood throughout the entire body without mixing the two circuits.",
+    "iconKey": "heart",
+    "svgAsset": "assets/svg/human_body.svg",
+    "system": "Circulatory",
+    "hotspot": { "x": 0.525, "y": 0.335 },
+    "tags": ["circulation", "cardiac-cycle", "pacemaker", "ecg", "blood-pressure"],
+    "levels": {
+      "eli5": "Your heart is a tireless fist-sized muscle shaped like two pumps living side by side. The right pump collects used, oxygen-poor blood from your body and sends it to the lungs to refill with oxygen. The stronger left pump receives that fresh oxygen-rich blood and squeezes it out to every corner of your body, from your brain down to your toes.",
+      "ncert": "The human heart is a myogenic, four-chambered muscular organ enclosed in a double-walled pericardium containing pericardial fluid. It consists of two upper receiving chambers (right and left atria) and two lower pumping chambers (right and left ventricles) separated completely by septa to ensure double circulation. The tricuspid valve guards the right atrioventricular opening, the bicuspid (mitral) valve guards the left opening, and semilunar valves guard the pulmonary artery and aorta to prevent backflow. The left ventricle has a much thicker muscular wall than the right because it must pump blood to the entire systemic circuit against high resistance. Each heartbeat is initiated intrinsically by the sinoatrial (SA) node—the natural pacemaker—located in the right atrium, passing via the AV node, Bundle of His, and Purkinje fibers. During a cardiac cycle of about 0.8 seconds (at 75 bpm), the heart alternates between contraction (systole) and relaxation (diastole), producing the 'lub' (AV valve closure) and 'dub' (semilunar valve closure) heart sounds.",
+      "pro": "Myocardial excitation–contraction coupling relies on gap-junction-coupled cardiomyocytes exhibiting a prolonged plateau phase (Phase 2) driven by L-type Ca2+ influx balancing K+ efflux, preventing tetanic summation and allowing complete ventricular filling. Cardiac output equals heart rate times stroke volume (CO = HR × SV ≈ 72 × 70 mL ≈ 5.0 L/min at rest), governed by preload (Frank–Starling mechanism: increased end-diastolic fiber length enhances cross-bridge sensitivity), afterload (arterial pressure opposing ejection), and inotropic contractility (beta-1 adrenergic cAMP–PKA phosphorylation of phospholamban and L-type channels). The surface ECG maps electrical vectors: P wave (atrial depolarization), QRS complex (ventricular depolarization masking atrial repolarization), and T wave (ventricular repolarization); the PR interval (~0.12–0.20 s) reflects the physiological AV nodal delay permitting atrial kick. Hemodynamically, mean arterial pressure is approximated by DBP + 1/3(SBP - DBP) and equals CO × TPR (total peripheral resistance), while myocardial perfusion occurs predominantly during ventricular diastole via the left and right coronary arteries. Left-ventricular ejection fraction (LVEF = SV/EDV) normally sits between 55% and 70%."
+    },
+    "flowsOrFormulas": [
+      "Double Circulation: Body (deoxygenated) → Vena Cava → RA → Tricuspid → RV → Pulmonary Artery → Lungs → Pulmonary Vein → LA → Mitral → LV → Aorta → Body",
+      "Electrical Conduction: SA Node (pacemaker) → Internodal pathways → AV Node (~0.1 s delay) → Bundle of His → Bundle Branches → Purkinje Fibers",
+      "Heart Sounds: 'Lub' (S1) = closure of Tricuspid & Mitral valves (start of ventricular systole); 'Dub' (S2) = closure of Semilunar valves (start of ventricular diastole)",
+      "Cardiac Cycle (~0.8 s): Atrial Systole (0.1 s) → Ventricular Systole (0.3 s) → Joint Diastole (0.4 s)"
+    ],
+    "latexFormulas": [
+      "\\text{CO} = \\text{HR} \\times \\text{SV} \\approx 72 \\times 70\\text{ mL} \\approx 5.04\\text{ L/min}",
+      "\\text{MAP} \\approx \\text{DBP} + \\frac{1}{3}(\\text{SBP} - \\text{DBP})",
+      "\\text{SV} = \\text{EDV} - \\text{ESV}"
+    ],
+    "keyFacts": [
+      "Arteries carry blood AWAY from the heart and veins carry blood TOWARD the heart—regardless of oxygenation (pulmonary artery carries deoxygenated blood; pulmonary vein carries oxygenated blood).",
+      "The left ventricular myocardium is roughly 3 times thicker than the right ventricular wall.",
+      "Human heart is myogenic: the SA node spontaneously depolarizes (funny current If) even when severed from nervous input.",
+      "Normal resting adult blood pressure is approximately 120/80 mmHg (systolic/diastolic); hypertension is persistently elevated pressure.",
+      "Coronary arteries branch off the ascending aorta right above the aortic valve to supply the heart muscle itself."
+    ],
+    "disordersOrMistakes": [
+      "Atherosclerosis / Coronary Artery Disease (CAD): Lipid plaque buildup narrows coronary lumens, risking ischemia (angina) or myocardial infarction (heart attack).",
+      "Heart Failure: Reduced cardiac output fails to meet tissue metabolic demand, causing pulmonary or peripheral fluid congestion.",
+      "Arrhythmias (e.g., Atrial Fibrillation): Disordered electrical conduction impairing synchronized filling and raising thromboembolic stroke risk.",
+      "Exam Trap: Confusing the 'lub' and 'dub' sounds—valves snapping shut, NOT opening, create heart sounds."
+    ],
+    "relatedIds": ["bio_lungs", "bio_brain", "phy_pressure", "phy_work_energy"],
+    "mcqs": [
+      {
+        "question": "Which blood vessel carries oxygenated blood directly into the left atrium of the human heart?",
+        "options": ["Superior vena cava", "Pulmonary artery", "Pulmonary vein", "Aorta"],
+        "correctIndex": 2,
+        "explanation": "Pulmonary veins return freshly oxygenated blood from the lungs to the left atrium. The pulmonary artery carries deoxygenated blood from the right ventricle to the lungs."
+      },
+      {
+        "question": "At a resting heart rate of 80 beats per minute and a stroke volume of 65 mL, what is the cardiac output?",
+        "options": ["4.2 L/min", "5.2 L/min", "5.8 L/min", "6.5 L/min"],
+        "correctIndex": 1,
+        "explanation": "Cardiac Output = HR × SV = 80 × 65 mL/min = 5,200 mL/min = 5.2 L/min."
+      },
+      {
+        "question": "What event directly generates the 'dub' (S2) heart sound heard through a stethoscope?",
+        "options": [
+          "Closure of the tricuspid and bicuspid (mitral) valves",
+          "Opening of the semilunar valves",
+          "Closure of the aortic and pulmonary semilunar valves",
+          "Contraction of the sinoatrial (SA) node"
+        ],
+        "correctIndex": 2,
+        "explanation": "The first sound 'lub' (S1) arises from closure of the AV valves at the start of ventricular systole; the second sound 'dub' (S2) arises from closure of the semilunar valves at the start of ventricular diastole."
+      }
+    ],
+    "meta": {
+      "mass": "250–350 g",
+      "chambers": 4,
+      "restingOutput": "~5 L/min",
+      "cycleDuration": "~0.8 s at 75 bpm"
+    }
+  },
+  {
+    "id": "bio_liver",
+    "subject": "biology",
+    "title": "Human Liver",
+    "subtitle": "Metabolic Factory and Detoxification Hub",
+    "tldr": "The liver is the body's largest internal organ and gland, performing over 500 functions including bile synthesis, nutrient storage, urea production, and chemical detoxification.",
+    "iconKey": "shield",
+    "svgAsset": "assets/svg/human_body.svg",
+    "system": "Digestive",
+    "hotspot": { "x": 0.435, "y": 0.425 },
+    "tags": ["metabolism", "detoxification", "bile", "urea-cycle", "hepatic-portal"],
+    "levels": {
+      "eli5": "Think of the liver as a giant recycling plant, warehouse, and security checkpoint right beneath your ribs. Every bite of food you absorb passes through it first: the liver saves extra sugar for later, cleans out harmful chemicals like a water filter, and makes soapy juice called bile to break down greasy foods.",
+      "ncert": "Weighing roughly 1.2–1.5 kg, the liver is the largest gland in the human body, situated in the upper right abdominal cavity just below the diaphragm. Its structural and functional units are hepatic lobules made of hepatocytes arranged around a central vein, wrapped in a thin connective tissue capsule called Glisson's capsule. Unlike most organs, it has a dual blood supply: the hepatic artery delivers oxygenated blood, while the hepatic portal vein delivers nutrient-rich blood straight from the digestive tract for processing. Hepatocytes secrete bile, which is stored and concentrated in the gallbladder; bile contains no digestive enzymes but uses bile salts to emulsify fats into tiny droplets for lipase action. The liver also regulates blood glucose by converting excess glucose to glycogen (glycogenesis), converts toxic ammonia from protein breakdown into less toxic urea, and synthesizes essential plasma proteins such as albumin and clotting factors. Additionally, it stores fat-soluble vitamins (A, D, E, K), vitamin B12, and iron, and is remarkably capable of regenerating lost tissue.",
+      "pro": "Hepatic microarchitecture follows a portal lobule / metabolic acinus model (Zones 1–3) along an oxygen gradient from the portal triad (hepatic arteriole, portal venule, bile ductule) toward the central hepatic venule; ~75% of hepatic blood flow enters via the low-pressure portal vein and ~25% via the hepatic artery. Sinusoids are lined by fenestrated endothelium without a continuous basement membrane, harboring Kupffer cells (resident macrophages performing phagocytosis and senescence-RBC clearance) and stellate/Ito cells in the Space of Disse (vitamin A storage; fibrogenic activation in cirrhosis). Xenobiotic clearance occurs in two phases: Phase I (smooth ER cytochrome P450 monooxygenases catalyzing oxidation/reduction/hydrolysis) and Phase II (conjugation with glucuronic acid, sulfate, or glutathione to maximize aqueous solubility for biliary or renal excretion). Carbohydrate homeostasis balances insulin-driven glycogenesis/lipogenesis with glucagon-driven glycogenolysis and gluconeogenesis (Cori cycle converts skeletal muscle lactate back to glucose). Nitrogen disposal proceeds via the urea (ornithine) cycle spanning mitochondria and cytosol, coupling NH4+, HCO3-, and aspartate at the cost of 3 ATP (4 high-energy phosphate bonds). Liver function tests (LFTs) differentiate hepatocellular injury (elevated ALT/AST transaminases) from cholestasis (elevated ALP/GGT and conjugated bilirubin)."
+    },
+    "flowsOrFormulas": [
+      "Dual Blood Supply: Hepatic Artery (O2-rich, ~25%) + Hepatic Portal Vein (nutrient-rich from GI, ~75%) → Sinusoids → Central Vein → Hepatic Vein → Inferior Vena Cava",
+      "Bile Pathway: Hepatocytes → Bile Canaliculi → Hepatic Ducts → (Stored in Gallbladder via Cystic Duct) → Common Bile Duct → Duodenum",
+      "Detoxification: Lipid-soluble toxin → Phase I (CYP450 oxidation) → Phase II (conjugation) → Water-soluble metabolite → Bile or Urine excretion",
+      "Glucose Buffer: High blood glucose (Insulin) → Glycogenesis (stored glycogen) | Low blood glucose (Glucagon) → Glycogenolysis & Gluconeogenesis"
+    ],
+    "latexFormulas": [
+      "2\\text{NH}_3 + \\text{CO}_2 + 3\\text{ATP} + \\text{H}_2\\text{O} \\rightarrow \\text{CO}(\\text{NH}_2)_2 + 2\\text{ADP} + \\text{AMP} + 4\\text{P}_i",
+      "\\text{Glucose} \\rightarrow \\text{Glycogen} \\quad (\\text{Insulin, Glycogenesis})"
+    ],
+    "keyFacts": [
+      "Bile contains NO digestive enzymes—it emulsifies fats mechanically with bile salts and neutralizes acidic chyme with bicarbonate.",
+      "The liver is the site of urea synthesis (ornithine cycle), NOT the kidneys—the kidneys only filter and excrete urea.",
+      "Glisson's capsule is the characteristic thin connective tissue sheath enclosing each hepatic lobule in mammals.",
+      "Kupffer cells inside liver sinusoids destroy worn-out red blood cells and gut-derived pathogens.",
+      "The liver is the only human internal organ capable of substantial natural regeneration (as little as ~25–30% can regrow full functional mass)."
+    ],
+    "disordersOrMistakes": [
+      "Jaundice: Yellowing of skin and sclera caused by elevated serum bilirubin (pre-hepatic hemolysis, hepatic damage, or post-hepatic duct obstruction).",
+      "Cirrhosis: Irreversible replacement of healthy parenchyma with fibrotic scar tissue (often from chronic alcohol use, viral hepatitis, or fatty liver disease).",
+      "Hepatitis (A, B, C, etc.): Viral or toxic inflammation of hepatocytes elevating ALT and AST levels.",
+      "Exam Trap: Claiming the gallbladder produces bile—it only stores and concentrates bile synthesized by the liver."
+    ],
+    "relatedIds": ["bio_stomach", "bio_kidneys", "chem_n", "chem_c"],
+    "mcqs": [
+      {
+        "question": "Which statement about bile juice is scientifically accurate?",
+        "options": [
+          "It is synthesized by the gallbladder and contains lipase",
+          "It is synthesized by the liver, stored in the gallbladder, and contains no digestive enzymes",
+          "It is secreted directly by the pancreas to digest proteins",
+          "It lowers duodenal pH to activate pepsin"
+        ],
+        "correctIndex": 1,
+        "explanation": "Hepatocytes synthesize bile, which is stored and concentrated in the gallbladder. It lacks enzymes; its bile salts emulsify fats so pancreatic lipase can act efficiently."
+      },
+      {
+        "question": "Approximately what percentage of total blood entering the liver arrives via the hepatic portal vein from the gastrointestinal tract?",
+        "options": ["10%", "25%", "50%", "75%"],
+        "correctIndex": 3,
+        "explanation": "About 75–80% of hepatic inflow arrives via the hepatic portal vein carrying absorbed nutrients, drugs, and toxins; the remaining ~20–25% comes from the oxygen-rich hepatic artery."
+      },
+      {
+        "question": "Which specialized resident macrophages line liver sinusoids to engulf debris and pathogens?",
+        "options": ["Chief cells", "Parietal cells", "Kupffer cells", "Podocytes"],
+        "correctIndex": 2,
+        "explanation": "Kupffer cells are phagocytic macrophages anchored in hepatic sinusoids. Chief and parietal cells are in the stomach; podocytes are in Bowman's capsule of the kidney."
+      }
+    ],
+    "meta": {
+      "mass": "1.2–1.5 kg",
+      "functionalUnit": "Hepatic Lobule",
+      "bloodSupply": "Dual (Hepatic artery + Portal vein)",
+      "keySecretion": "Bile"
+    }
+  },
+  {
+    "id": "bio_stomach",
+    "subject": "biology",
+    "title": "Human Stomach",
+    "subtitle": "Acidic Churning Chamber for Initial Protein Digestion",
+    "tldr": "The stomach is a J-shaped muscular pouch that secretes hydrochloric acid (pH ~1.5–2.0) and pepsin to sterilize swallowed food, denature proteins, and turn meals into semi-liquid chyme.",
+    "iconKey": "flame",
+    "svgAsset": "assets/svg/human_body.svg",
+    "system": "Digestive",
+    "hotspot": { "x": 0.56, "y": 0.453 },
+    "tags": ["digestion", "hcl", "pepsin", "acids-bases", "chyme"],
+    "levels": {
+      "eli5": "Your stomach is like a stretchy, muscular blender filled with super-strong lemon juice. It squishes and churns your lunch into a warm soup called chyme while dissolving tough bits and zapping germs that snuck in with your food. A thick coat of slippery mucus lines the inside walls so the stomach doesn't accidentally digest itself!",
+      "ncert": "The stomach is a J-shaped muscular organ located in the upper left portion of the abdominal cavity, divided into four regions: cardia, fundus, body, and pylorus. The gastroesophageal (cardiac) sphincter guards entry from the esophagus to prevent acid reflux, while the pyloric sphincter regulates the gradual release of acidic chyme into the duodenum. Its inner wall contains deep folds called rugae and gastric glands with three primary cell types: mucus neck cells (secrete protective mucus), peptic/chief cells (secrete the inactive proenzyme pepsinogen), and parietal/oxyntic cells (secrete hydrochloric acid and intrinsic factor). HCl creates a strongly acidic environment (pH 1.5–2.0) that kills most microbes, denatures proteins, and activates pepsinogen into active pepsin, which hydrolyzes proteins into proteoses and peptones. A thick mucus–bicarbonate barrier secreted by mucosal cells prevents self-digestion of the stomach wall. Little nutrient absorption occurs here aside from water, simple sugars, and alcohol; most absorption happens later in the small intestine.",
+      "pro": "Gastric acid secretion is executed by the apical H+/K+-ATPase proton pump in parietal cells, maintaining a luminal [H+] roughly 10^6 times higher than plasma (pH ~1–2 vs ~7.4). Acid generation draws on intracellular carbonic anhydrase (CO2 + H2O → H+ + HCO3-), exporting HCO3- basolaterally in exchange for Cl- (generating the postprandial 'alkaline tide' in venous blood). Three overlapping regulatory phases coordinate secretion: cephalic (vagal acetylcholine), gastric (distension and peptides stimulating G-cells to release gastrin, which acts directly and via ECL-cell histamine H2 receptors), and intestinal (acidic/fatty chyme triggers secretin, CCK, and GIP to inhibit acid output and slow gastric emptying). Parietal cells also secrete intrinsic factor, a glycoprotein mandatory for ileal cubilin-mediated endocytosis of vitamin B12 (cobalamin); failure causes pernicious anemia. Smooth muscle layers—outer longitudinal, middle circular, and unique inner oblique—generate peristaltic mixing waves driven by slow-wave pacemakers (interstitial cells of Cajal). Mucosal defense couples mucus/HCO3- gel layers, rapid epithelial restitution, tight junctions, and prostaglandin E2-mediated blood flow."
+    },
+    "flowsOrFormulas": [
+      "Regions (Entry → Exit): Esophagus → Cardiac Sphincter → Cardia / Fundus → Body → Pylorus → Pyloric Sphincter → Duodenum",
+      "Protein Activation: Pepsinogen (inactive, from Chief cells) + HCl (from Parietal cells, pH 1.5–2.0) → Pepsin (active) → Proteins → Peptones & Proteoses",
+      "Proton Pump Mechanism: CO2 + H2O → H2CO3 → H+ (pumped into lumen via H+/K+-ATPase) + HCO3- (exchanged for Cl- into blood)",
+      "Three Secretion Phases: Cephalic (sight/smell, vagus) → Gastric (distension, gastrin & histamine) → Intestinal (duodenal feedback inhibition)"
+    ],
+    "latexFormulas": [
+      "\\text{pH} = -\\log_{10}[\\text{H}^+] \\approx 1.8 \\Rightarrow [\\text{H}^+] \\approx 1.6 \\times 10^{-2}\\text{ M}",
+      "\\frac{[\\text{H}^+]_{\\text{lumen}}}{[\\text{H}^+]_{\\text{plasma}}} \\approx \\frac{10^{-1.4}}{10^{-7.4}} = 10^{6}"
+    ],
+    "keyFacts": [
+      "Parietal (oxyntic) cells secrete both HCl and Intrinsic Factor (essential for vitamin B12 absorption in the ileum).",
+      "Unlike the rest of the GI tract (which has 2 muscle layers), the stomach wall has 3 smooth muscle layers (including an inner oblique layer) for vigorous churning.",
+      "Pepsin is secreted as inactive pepsinogen specifically to protect chief cells from digesting their own proteins.",
+      "Pyloric sphincter releases chyme in small squirts so the duodenum can neutralize it with pancreatic bicarbonate.",
+      "Prostaglandins stimulate protective stomach mucus; chronic NSAID use (e.g., aspirin, ibuprofen) inhibits COX/prostaglandins and raises ulcer risk."
+    ],
+    "disordersOrMistakes": [
+      "Peptic Ulcer Disease: Erosion of the gastric or duodenal mucosa, predominantly caused by Helicobacter pylori infection or chronic NSAID use.",
+      "GERD (Acid Reflux): Incompetence of the lower esophageal sphincter allows acidic chyme to injure esophageal epithelium.",
+      "Pernicious Anemia: Autoimmune destruction of parietal cells eliminates intrinsic factor, leading to vitamin B12 deficiency and megaloblastic anemia.",
+      "Exam Trap: Thinking the stomach digests starch significantly—salivary amylase is rapidly inactivated by low gastric pH (~1.8)."
+    ],
+    "relatedIds": ["bio_liver", "chem_acids_bases", "chem_h", "chem_cl"],
+    "mcqs": [
+      {
+        "question": "Which substance secreted by parietal (oxyntic) cells of the stomach is essential for vitamin B12 absorption in the small intestine?",
+        "options": ["Pepsinogen", "Gastrin", "Intrinsic factor", "Bile salts"],
+        "correctIndex": 2,
+        "explanation": "Parietal cells secrete both HCl and intrinsic factor. Intrinsic factor binds vitamin B12 so it can be absorbed in the terminal ileum; loss leads to pernicious anemia."
+      },
+      {
+        "question": "Why does salivary amylase stop digesting starch soon after swallowed food reaches the stomach body?",
+        "options": [
+          "Starch is fully converted to fat in the esophagus",
+          "Highly acidic gastric HCl (pH ~1.5–2.0) denatures salivary amylase",
+          "Bile salts neutralize amylase in the fundus",
+          "Mucus permanently blocks enzyme substrates"
+        ],
+        "correctIndex": 1,
+        "explanation": "Salivary amylase works optimally near neutral pH (~6.8). The strongly acidic gastric juice (~1.5–2.0) denatures and inactivates the enzyme."
+      },
+      {
+        "question": "Approximately how many times higher is the H+ concentration in active gastric juice (pH 1.4) compared to arterial blood plasma (pH 7.4)?",
+        "options": ["6 times", "600 times", "10,000 times", "1,000,000 times"],
+        "correctIndex": 3,
+        "explanation": "Because pH is a base-10 logarithmic scale, a difference of 6 pH units (7.4 - 1.4 = 6) corresponds to a 10^6 = 1,000,000-fold gradient maintained by the H+/K+-ATPase proton pump."
+      }
+    ],
+    "meta": {
+      "capacity": "~1–1.5 L (distended)",
+      "luminalPH": "1.5–2.0",
+      "muscleLayers": "3 (longitudinal, circular, oblique)",
+      "outputForm": "Chyme"
+    }
+  },
+  {
+    "id": "bio_kidneys",
+    "subject": "biology",
+    "title": "Human Kidneys",
+    "subtitle": "Precision Filters for Fluid, Ions, and Nitrogenous Waste",
+    "tldr": "A pair of bean-shaped kidneys filter ~180 liters of blood plasma daily through ~2 million nephrons, reclaiming 99% of water and solutes while excreting urea and balancing blood pressure and pH.",
+    "iconKey": "droplets",
+    "svgAsset": "assets/svg/human_body.svg",
+    "system": "Excretory",
+    "hotspot": { "x": 0.415, "y": 0.505 },
+    "tags": ["excretion", "nephron", "osmoregulation", "gfr", "raas"],
+    "levels": {
+      "eli5": "Your two kidneys are like ultra-smart coffee filters tucked against your lower back. All day long, your blood runs through millions of tiny loops inside them that scoop out trash like urea and extra water while carefully returning the good stuff—like sugar, salts, and clean water—right back into your bloodstream.",
+      "ncert": "The human kidneys are reddish-brown, bean-shaped retroperitoneal organs (~120–170 g each) situated between the last thoracic and third lumbar vertebrae. Each kidney contains roughly 1 million structural and functional units called nephrons, comprising a renal corpuscle (glomerulus inside Bowman's capsule) and a renal tubule (PCT, Loop of Henle, DCT, and collecting duct). Urine formation occurs in three steps: glomerular ultrafiltration (driven by high capillary pressure), selective tubular reabsorption (especially in the PCT, reclaiming ~70–80% of electrolytes and water plus virtually all glucose and amino acids), and tubular secretion (adding H+, K+, and ammonia into the filtrate). The Loop of Henle creates a steep salt gradient in the renal medulla that enables concentrated urine production when antidiuretic hormone (ADH) increases collecting duct permeability. Beyond excreting urea, kidneys maintain water-electrolyte balance, acid–base pH, and blood pressure via the Renin-Angiotensin-Aldosterone System (RAAS).",
+      "pro": "Glomerular ultrafiltration passes plasma across a three-layer negatively charged barrier (fenestrated endothelium, glomerular basement membrane rich in heparan sulfate, and podocyte foot-process slit diaphragms), excluding most albumin (> ~69 kDa). Net filtration pressure obeys Starling forces: NFP = GHP - (BCOP + CHP) ≈ 60 - (32 + 18) = 10 mmHg, yielding a normal Glomerular Filtration Rate (GFR) of ~125 mL/min (~180 L/day) with renal clearance C = (U × V)/P. Juxtamedullary nephrons execute countercurrent multiplication: the descending thin limb is water-permeable (aquaporin-1) while the thick ascending limb is water-impermeable and actively pumps Na+/K+/2Cl- (NKCC2, furosemide target), establishing a medullary osmotic gradient reaching ~1,200 mOsm/kg aided by vasa recta countercurrent exchange. Systemic pressure and osmolarity are tuned by RAAS (juxtaglomerular renin → Angiotensin II → efferent arteriolar constriction + aldosterone-driven ENaC/Na+ reabsorption) and posterior pituitary ADH (inserting aquaporin-2 channels in principal cells of the collecting duct). Kidneys also regulate long-term acid–base balance via HCO3- reclamation and ammonium excretion, activate vitamin D (1-alpha-hydroxylase converting 25-OH-D3 to calcitriol), and secrete erythropoietin (EPO) in response to interstitial hypoxia."
+    },
+    "flowsOrFormulas": [
+      "Nephron Filtrate Path: Glomerulus → Bowman's Capsule → PCT → Descending Loop of Henle → Ascending Loop of Henle → DCT → Collecting Duct → Renal Pelvis → Ureter → Bladder",
+      "Three Urine-Formation Steps: Ultrafiltration (non-selective small solutes) → Reabsorption (~99% H2O, 100% glucose) → Secretion (H+, K+, drugs/toxins)",
+      "RAAS Axis: Low renal perfusion → Renin → Angiotensinogen → Angiotensin I → (ACE) → Angiotensin II → Aldosterone → Na+/H2O retention & higher BP",
+      "ADH Feedback: High blood osmolarity → Hypothalamus triggers ADH → Aquaporin-2 inserted in collecting duct → Water reabsorbed → Concentrated urine"
+    ],
+    "latexFormulas": [
+      "\\text{NFP} = \\text{GHP} - (\\text{BCOP} + \\text{CHP}) \\approx 60 - (32 + 18) = 10\\text{ mmHg}",
+      "\\text{GFR} \\approx 125\\text{ mL/min} \\approx 180\\text{ L/day}",
+      "C = \\frac{U \\times V}{P} \\quad (\\text{Renal Clearance})"
+    ],
+    "keyFacts": [
+      "The kidneys receive ~20–25% of total cardiac output (~1.1–1.2 L/min) despite representing less than 0.5% of body weight.",
+      "Under normal physiology, 100% of filtered glucose is reabsorbed in the PCT (SGLT2 transporters); glucose in urine indicates exceeded transport maximum (e.g., diabetes mellitus).",
+      "Descending limb of Loop of Henle is permeable to water but impermeable to salts; ascending limb is impermeable to water but actively transports NaCl.",
+      "Normal urine output is ~1–1.5 L/day (<1% of the ~180 L/day glomerular filtrate).",
+      "Erythropoietin (EPO) secreted by peritubular cells stimulates red blood cell production in bone marrow."
+    ],
+    "disordersOrMistakes": [
+      "Renal Calculi (Kidney Stones): Crystallization of insoluble salts (commonly calcium oxalate) obstructing the ureter and causing severe flank pain.",
+      "Glomerulonephritis: Inflammation of glomeruli impairing filtration and allowing protein (proteinuria) or RBCs (hematuria) to leak into urine.",
+      "Chronic Kidney Disease (CKD) / Uremia: Progressive nephron loss causing urea accumulation, hyperkalemia, metabolic acidosis, and anemia (low EPO).",
+      "Exam Trap: Confusing the roles of the liver and kidney in urea handling—the liver synthesizes urea, while the kidneys excrete it."
+    ],
+    "relatedIds": ["bio_heart", "bio_liver", "chem_na", "phy_pressure"],
+    "mcqs": [
+      {
+        "question": "If glomerular hydrostatic pressure (GHP) is 60 mmHg, blood colloidal osmotic pressure (BCOP) is 32 mmHg, and capsular hydrostatic pressure (CHP) is 18 mmHg, what is the net filtration pressure (NFP)?",
+        "options": ["10 mmHg", "28 mmHg", "46 mmHg", "74 mmHg"],
+        "correctIndex": 0,
+        "explanation": "NFP = GHP - (BCOP + CHP) = 60 - (32 + 18) = 10 mmHg, driving plasma filtrate from glomerular capillaries into Bowman's capsule."
+      },
+      {
+        "question": "Which segment of the nephron is impermeable to water yet actively transports electrolytes (Na+, K+, Cl-) to build the medullary osmotic gradient?",
+        "options": [
+          "Bowman's capsule",
+          "Descending limb of the Loop of Henle",
+          "Thick ascending limb of the Loop of Henle",
+          "Proximal convoluted tubule (PCT)"
+        ],
+        "correctIndex": 2,
+        "explanation": "The thick ascending limb lacks aquaporins (impermeable to water) and pumps Na+/K+/2Cl- out via NKCC2, diluting the filtrate and concentrating the medullary interstitium."
+      },
+      {
+        "question": "Which hormone inserts aquaporin-2 water channels into the collecting duct to produce concentrated urine during dehydration?",
+        "options": ["Aldosterone", "Antidiuretic hormone (ADH / Vasopressin)", "Erythropoietin (EPO)", "Atrial natriuretic peptide (ANP)"],
+        "correctIndex": 1,
+        "explanation": "ADH released from the posterior pituitary binds V2 receptors on collecting duct principal cells, triggering insertion of aquaporin-2 channels so water is reabsorbed back into blood."
+      }
+    ],
+    "meta": {
+      "mass": "120–170 g each",
+      "functionalUnit": "Nephron (~1 million per kidney)",
+      "gfr": "~125 mL/min (~180 L/day)",
+      "urineOutput": "~1–1.5 L/day"
+    }
+  }
+]
