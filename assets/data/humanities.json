@@ -1,0 +1,570 @@
+[
+  {
+    "id": "hum_indus_valley",
+    "subject": "humanities",
+    "title": "Indus Valley Civilization",
+    "subtitle": "Bronze Age urban planning, sanitation, and trade across Harappa and Mohenjo-daro",
+    "tldr": "Flourishing around 2600–1900 BCE across northwest South Asia, the Harappan civilization pioneered grid-planned cities, covered drainage, standardized weights, and maritime trade.",
+    "iconKey": "landmark",
+    "svgAsset": null,
+    "tags": ["Ancient", "Urban Planning", "Trade", "South Asia", "Bronze Age"],
+    "levels": {
+      "eli5": "Over 4,500 years ago, people living along the Indus River built super-neat cities with straight streets, brick houses, and indoor bathrooms connected to covered street drains—almost like modern neighborhoods! They also used matching stone weights and carved animal stamps to trade fairly with distant lands.",
+      "ncert": "The Mature Harappan phase (c. 2600–1900 BCE) spanned sites such as Harappa, Mohenjo-daro, Dholavira, Lothal, and Kalibangan across modern Pakistan and northwestern India. Cities typically featured a raised fortified Citadel and a Lower Town laid out in a grid pattern using standardized baked bricks (ratio 1:2:4). Remarkable civic infrastructure included the Great Bath at Mohenjo-daro, covered drains with inspection holes, and water-harvesting reservoirs at Dholavira. The civilization traded beads, cotton, and timber via maritime routes (including Lothal's dockyard) with Mesopotamia ('Meluhha'), using steatite seals and binary/decimal weights.",
+      "pro": "Archaeological scholarship views the Indus Civilization as a remarkably egalitarian or decentralized urban polity compared to Pharaonic Egypt or Mesopotamia, lacking monumental royal tombs or unambiguous kingly iconography. Uniformity in brick proportions, pottery styles, and cubical chert weights across roughly one million square kilometers implies sophisticated guild or civic standardization without obvious coercive militarism. The Indus script—found mainly as short sequences of 4–6 signs on seals—remains undeciphered, leaving political structures and religious beliefs debated. Paleoclimatic evidence links its gradual de-urbanization around 1900 BCE to shifting monsoon patterns, drying of the Ghaggar-Hakra river system, and disrupted Mesopotamian trade rather than a single violent event."
+    },
+    "flowsOrFormulas": [
+      "River Agriculture Surplus → Craft Specialization → Planned Urban Centers",
+      "Citadel (civic/ritual structures) + Lower Town (grid residential blocks)",
+      "Standardized 1:2:4 Baked Bricks + Covered Street Drains → Advanced Public Sanitation",
+      "Steatite Seals + Standardized Weights → Long-distance Trade with Mesopotamia (Meluhha)"
+    ],
+    "latexFormulas": [],
+    "keyFacts": [
+      "Harappa was excavated in 1921 by Daya Ram Sahni and Mohenjo-daro in 1922 by R. D. Banerji.",
+      "Lothal in Gujarat featured a brick-built tidal dockyard for maritime trade.",
+      "Harappan bricks across distant cities followed a remarkably consistent 1 : 2 : 4 ratio.",
+      "Indus craftspeople excelled at lost-wax bronze casting (e.g., the 'Dancing Girl' statue) and carnelian bead-making.",
+      "The Indus script remains undeciphered because surviving inscriptions are short and lack a bilingual key like the Rosetta Stone."
+    ],
+    "disordersOrMistakes": [
+      "Treating 'single sudden invasion' as proven fact: modern archaeology emphasizes multi-causal climate change, river shifts, and gradual transition.",
+      "Assuming Harappa had huge pyramids or king tombs like Egypt—it is notable for civic public works like baths, granaries, and drains.",
+      "Confusing Bronze Age Harappans with Iron Age Vedic settlements (Harappans used copper and bronze, not iron)."
+    ],
+    "relatedIds": ["hum_classical_greece", "hum_indian_independence", "math_area_volume"],
+    "mcqs": [
+      {
+        "question": "Which Indus Valley site is famous for its brick-built dockyard used in maritime trade?",
+        "options": ["Kalibangan", "Lothal", "Banawali", "Rakhigarhi"],
+        "correctIndex": 1,
+        "explanation": "Lothal (in present-day Gujarat) contained a large brick basin widely interpreted as a tidal dockyard connecting to maritime trade routes."
+      },
+      {
+        "question": "What consistent length : breadth : height ratio did baked bricks follow across major Mature Harappan cities?",
+        "options": ["1 : 1 : 2", "1 : 2 : 3", "1 : 2 : 4", "2 : 3 : 5"],
+        "correctIndex": 2,
+        "explanation": "Standardized Harappan baked bricks followed a 1 : 2 : 4 proportion across sites separated by hundreds of kilometers."
+      },
+      {
+        "question": "Why has the Indus Valley script remained undeciphered so far?",
+        "options": [
+          "All seals were destroyed in antiquity",
+          "Surviving inscriptions are very brief and lack a bilingual reference text",
+          "It is written purely in musical symbols",
+          "No archaeological excavations have been published"
+        ],
+        "correctIndex": 1,
+        "explanation": "Most Indus inscriptions have only 4–6 signs and no bilingual artifact (such as the Rosetta Stone) has been discovered."
+      }
+    ],
+    "meta": {
+      "yearLabel": "c. 2600–1900 BCE",
+      "sortOrder": 1,
+      "era": "Ancient"
+    }
+  },
+  {
+    "id": "hum_classical_greece",
+    "subject": "humanities",
+    "title": "Classical Greece",
+    "subtitle": "Democracy, deductive geometry, philosophy, and dramatic arts",
+    "tldr": "Between 500 and 323 BCE, Greek city-states forged early democracy, axiomatic mathematics, rational philosophy, and foundations of Western science and literature.",
+    "iconKey": "columns_2",
+    "svgAsset": null,
+    "tags": ["Ancient", "Philosophy", "Democracy", "Geometry", "Polis"],
+    "levels": {
+      "eli5": "Imagine a collection of busy coastal towns where people loved arguing about big ideas in open markets—how should a city be governed fairly, what makes a triangle true forever, and how does the world work without blaming everything on angry gods? Their debates gave us voting juries, classic plays, and geometry proofs.",
+      "ncert": "Classical Greece (c. 500–323 BCE) centered on independent city-states (poleis), notably Athens and Sparta. Athens developed direct democracy where eligible male citizens voted in the Assembly (Ecclesia), though women, enslaved people, and foreigners were excluded. Thinkers like Socrates, Plato, and Aristotle pioneered ethics, political theory, and formal logic. Mathematicians and astronomers such as Pythagoras, Euclid (slightly later in Hellenistic Alexandria), and Archimedes laid foundations for deductive geometry and physics. Drama (Sophocles, Euripides), historiography (Herodotus, Thucydides), and classical architecture (the Parthenon) thrived until Alexander the Great spread Hellenistic culture.",
+      "pro": "Classical Greek intellectual history marks a methodological pivot toward naturalistic explanation (physis) and explicit deductive proof from axioms rather than purely empirical rulebooks. Aristotelian syllogistic logic codified formal validity, while Thucydides introduced source-critical, causal political history stripped of divine intervention. Politically, tension between Athenian maritime imperialism (the Delian League) and Spartan oligarchy erupted in the Peloponnesian War (431–404 BCE), exposing structural vulnerabilities in direct democracy such as demagoguery and faction. Subsequent Macedonian conquest blended Greek polis traditions with Near Eastern monarchies, fueling Hellenistic research centers like Alexandria's Library."
+    },
+    "flowsOrFormulas": [
+      "Independent City-States (Polis) → Civic Debate & Agora Culture",
+      "Socrates (Questioning) → Plato (Ideal Forms) → Aristotle (Logic & Empirical Classification)",
+      "Mythological Accounts → Natural Philosophy & Deductive Geometric Proofs",
+      "Peloponnesian War (Athens vs. Sparta) → Weakened Poleis → Macedonian/Hellenistic Era"
+    ],
+    "latexFormulas": [],
+    "keyFacts": [
+      "Athenian democracy was direct (citizens voted on laws themselves) rather than representative, and excluded women, slaves, and metics.",
+      "Herodotus is widely called the 'Father of History'; Thucydides pioneered rigorous political and military analysis.",
+      "The Parthenon on the Athenian Acropolis exemplifies Doric classical architecture and subtle optical corrections.",
+      "Aristotle formalized syllogistic logic and founded the Lyceum in Athens.",
+      "The Classical period ends conventionally with the death of Alexander the Great in 323 BCE."
+    ],
+    "disordersOrMistakes": [
+      "Equating ancient Athenian democracy with modern universal suffrage—most residents (women, slaves, non-citizens) could not vote.",
+      "Assuming Greece was a single unified nation-state in the 5th century BCE rather than fiercely rival city-states.",
+      "Forgetting that Greek mathematics and science heavily inherited and synthesized earlier Egyptian and Babylonian knowledge."
+    ],
+    "relatedIds": ["math_pythagoras", "lang_rhetoric_fallacies", "hum_scientific_revolution", "hum_indus_valley"],
+    "mcqs": [
+      {
+        "question": "Which statement accurately describes classical Athenian democracy?",
+        "options": [
+          "Every adult resident including women and enslaved people voted",
+          "Citizens elected a president every four years",
+          "Eligible male citizens voted directly on laws in the Assembly",
+          "It operated under a single written constitution shared with Sparta"
+        ],
+        "correctIndex": 2,
+        "explanation": "Athens practiced direct democracy in which free adult male citizens participated directly in the Assembly, while women, enslaved people, and foreigners were excluded."
+      },
+      {
+        "question": "Which Athenian philosopher wrote systematic treatises on formal logic, ethics, and natural science and tutored Alexander the Great?",
+        "options": ["Socrates", "Aristotle", "Herodotus", "Sophocles"],
+        "correctIndex": 1,
+        "explanation": "Aristotle formalized syllogistic logic, founded the Lyceum, and served as tutor to Alexander the Great."
+      },
+      {
+        "question": "The Peloponnesian War (431–404 BCE) was fought primarily between alliances led by:",
+        "options": [
+          "Athens and Sparta",
+          "Rome and Carthage",
+          "Egypt and Babylon",
+          "Thebes and Alexandria"
+        ],
+        "correctIndex": 0,
+        "explanation": "The Peloponnesian War pitted Athens' Delian League against Sparta's Peloponnesian League."
+      }
+    ],
+    "meta": {
+      "yearLabel": "c. 500–323 BCE",
+      "sortOrder": 2,
+      "era": "Ancient"
+    }
+  },
+  {
+    "id": "hum_scientific_revolution",
+    "subject": "humanities",
+    "title": "The Scientific Revolution",
+    "subtitle": "From heliocentrism and telescopes to mathematical laws of nature",
+    "tldr": "Between Copernicus (1543) and Newton (1687), European science replaced ancient authority with controlled experiments, telescopes, and universal mathematical laws.",
+    "iconKey": "telescope",
+    "svgAsset": null,
+    "tags": ["Early Modern", "Astronomy", "Method", "Physics", "Enlightenment"],
+    "levels": {
+      "eli5": "For centuries, people accepted old books saying Earth sat frozen at the center of everything. Then bold observers built telescopes, rolled balls down ramps, and tested ideas by doing real experiments. When Isaac Newton showed that the same math explaining a falling apple also explained the Moon, science changed forever.",
+      "ncert": "The Scientific Revolution began in 1543 when Nicolaus Copernicus proposed a heliocentric model placing the Sun at the center of the solar system, and Andreas Vesalius published accurate human anatomy in De Humani Corporis Fabrica. Johannes Kepler discovered elliptical planetary orbits using Tycho Brahe's observations. Galileo Galilei used the telescope to observe Jupiter's moons and phases of Venus, supporting heliocentrism and pioneering quantitative mechanics. Francis Bacon championed inductive empiricism while René Descartes advanced deductive mathematical reasoning. The era culminated in Isaac Newton's Principia Mathematica (1687), unifying terrestrial and celestial mechanics under the laws of motion and universal gravitation.",
+      "pro": "Intellectually, the Scientific Revolution dissolved the Aristotelian boundary between sublunary (imperfect, changing) and superlunary (eternal, circular) physics. Mechanization of the worldview reimagined nature as governed by quantitative laws discoverable through hypothesis testing, instrumentation, and replication—institutionalized by scientific societies like the Royal Society (1660). Historians emphasize its global antecedents too: Islamic Golden Age optics (Ibn al-Haytham), trigonometry, and critiques of Ptolemy (al-Tusi), alongside Asian printing and papermaking, enabled rapid transmission once Europe adopted movable type. The synthesis of Baconian experimentation with Galilean-Cartesian mathematization established the template for modern physics and Enlightenment philosophy."
+    },
+    "flowsOrFormulas": [
+      "Copernicus (1543: Heliocentric Model) → Kepler (Elliptical Orbits)",
+      "Galileo (Telescopic Evidence + Ramp Experiments) → Quantitative Kinematics",
+      "Bacon (Empirical Induction) + Descartes (Mathematical Deduction) → Scientific Method",
+      "Newton's Principia (1687) → Unified Laws of Motion & Universal Gravitation"
+    ],
+    "latexFormulas": [
+      "F = G \\frac{m_1 m_2}{r^2}",
+      "\\vec{F} = m\\vec{a}"
+    ],
+    "keyFacts": [
+      "1543 saw two landmark books: Copernicus's De Revolutionibus (astronomy) and Vesalius's De Humani Corporis Fabrica (anatomy).",
+      "Kepler replaced circular orbits with ellipses, solving centuries of planetary motion discrepancies.",
+      "Galileo's discovery of the full phases of Venus could not be explained by the classic Ptolemaic Earth-centered model.",
+      "Newton's Principia (1687) unified falling apples on Earth and orbiting planets in space under one inverse-square law.",
+      "The printing press allowed reproducible tables, diagrams, and debates to spread rapidly across Europe."
+    ],
+    "disordersOrMistakes": [
+      "Thinking Galileo invented the telescope: he improved an existing Dutch spyglass design for astronomy.",
+      "Assuming science progressed strictly inside Europe without Islamic, Indian, and Chinese mathematical and optical predecessors.",
+      "Believing the Scientific Revolution happened overnight—it unfolded gradually over roughly 150 years."
+    ],
+    "relatedIds": ["phy_laws_of_motion", "phy_gravitation", "hum_classical_greece", "hum_modern_physics"],
+    "mcqs": [
+      {
+        "question": "Which 1687 publication unified terrestrial and celestial mechanics under three laws of motion and universal gravitation?",
+        "options": [
+          "De Revolutionibus",
+          "Principia Mathematica",
+          "Novum Organum",
+          "Origin of Species"
+        ],
+        "correctIndex": 1,
+        "explanation": "Isaac Newton's Philosophiæ Naturalis Principia Mathematica (1687) established the three laws of motion and universal gravitation."
+      },
+      {
+        "question": "Which astronomer used Tycho Brahe's precise observations to prove that planetary orbits are elliptical?",
+        "options": ["Johannes Kepler", "Francis Bacon", "René Descartes", "Andreas Vesalius"],
+        "correctIndex": 0,
+        "explanation": "Johannes Kepler formulated three laws of planetary motion, the first stating planets travel in ellipses with the Sun at one focus."
+      },
+      {
+        "question": "Which telescopic observation by Galileo directly contradicted the classic Ptolemaic geocentric model?",
+        "options": [
+          "Rings of Saturn appearing blue",
+          "Full sequence of phases of Venus",
+          "Discovery of Neptune",
+          "Solar eclipses lasting 24 hours"
+        ],
+        "correctIndex": 1,
+        "explanation": "Observing a full set of gibbous and crescent phases of Venus demonstrated that Venus orbits the Sun rather than staying strictly between Earth and the Sun."
+      }
+    ],
+    "meta": {
+      "yearLabel": "1543–1687",
+      "sortOrder": 3,
+      "era": "Early Modern"
+    }
+  },
+  {
+    "id": "hum_industrial_revolution",
+    "subject": "humanities",
+    "title": "The Industrial Revolution",
+    "subtitle": "Mechanization, steam power, factory systems, and global transformation",
+    "tldr": "Beginning in Britain around 1760, coal-powered steam engines and mechanized textile factories shifted humanity from agrarian muscle power to mass industrial production.",
+    "iconKey": "factory",
+    "svgAsset": null,
+    "tags": ["Modern", "Industry", "Steam Power", "Economics", "Urbanization"],
+    "levels": {
+      "eli5": "Before machines, almost everything—cloth, tools, shoes—was made slowly by hand at home or in tiny workshops. Then inventors created spinning machines and coal-fed steam engines that never got tired. Cities swelled quickly around giant factories, trains shrank long journeys to hours, and the modern world began.",
+      "ncert": "The First Industrial Revolution (c. 1760–1840) began in Britain, fueled by abundant coal and iron, capital from trade and empire, agricultural enclosures, and patent incentives. Innovations in textiles—the Spinning Jenny, Water Frame, and Power Loom—drove factory production. James Watt's improved steam engine (with separate condenser) liberated factories from river sites and powered locomotives and steamships. Industrialization spurred rapid urbanization, a growing middle class, and severe working-class hardships including long hours, unsafe mines, and child labor, eventually triggering labor unions and reform laws.",
+      "pro": "Economic historians analyze the Industrial Revolution as the transition from Malthusian stagnation to sustained per-capita GDP growth powered by fossil-fuel energy conversion. Britain's high-wage, cheap-coal economy made capital-intensive mechanization uniquely profitable compared to regions with abundant labor (Robert Allen's thesis). Global linkages mattered deeply: colonial markets absorbed British textiles while enslaved labor supplied raw cotton, deindustrializing competing artisanal regions such as Bengal. Beyond economic output, steam and coal initiated the anthropogenic carbon pulse driving modern climate change and provoked enduring political ideologies including classical liberalism, utilitarianism, and Marxism."
+    },
+    "flowsOrFormulas": [
+      "Agricultural Revolution + Coal/Iron Access + Capital → Industrial Takeoff in Britain",
+      "Spinning Jenny / Power Loom + Watt Steam Engine → Factory System Replaces Cottage Industry",
+      "Steamships & Railways → Rapid Global Markets & Mass Urbanization",
+      "Harsh Factory Conditions & Child Labor → Trade Unions, Reforms & New Economic Theories"
+    ],
+    "latexFormulas": [],
+    "keyFacts": [
+      "James Watt's separate condenser (patented 1769) dramatically improved the thermal efficiency of Newcomen's steam engine.",
+      "Textiles were the leading sector of the First Industrial Revolution; steel, electricity, and chemicals defined the Second (late 19th century).",
+      "George Stephenson's 'Rocket' locomotive (1829) helped launch the railway age.",
+      "Mass urbanization transformed Britain into the first country with more than half its population living in cities (by 1851).",
+      "Rising coal combustion initiated the long-term exponential rise in atmospheric CO₂."
+    ],
+    "disordersOrMistakes": [
+      "Confusing the First Industrial Revolution (coal, steam, textiles, iron) with the Second (electricity, internal combustion, mass steel, telecom).",
+      "Assuming mechanization immediately improved workers' daily life—real wages lagged for decades amidst harsh urban living conditions.",
+      "Ignoring global trade and colonial raw-material networks when explaining why Britain industrialized first."
+    ],
+    "relatedIds": ["phy_work_energy", "hum_indian_independence", "hum_world_wars", "hum_information_age"],
+    "mcqs": [
+      {
+        "question": "Which industry was the leading sector of the First Industrial Revolution in Britain?",
+        "options": ["Automobiles", "Cotton textiles", "Semiconductors", "Commercial aviation"],
+        "correctIndex": 1,
+        "explanation": "Mechanized cotton textile production (Spinning Jenny, Water Frame, Power Loom) led the First Industrial Revolution."
+      },
+      {
+        "question": "What key engineering improvement did James Watt make to the steam engine?",
+        "options": [
+          "Replaced water with gasoline",
+          "Added a separate condenser to reduce wasted heat",
+          "Used electric batteries instead of coal",
+          "Eliminated pistons entirely"
+        ],
+        "correctIndex": 1,
+        "explanation": "Watt's separate condenser allowed the main cylinder to stay hot, cutting coal consumption drastically and making steam engines practical for factories."
+      },
+      {
+        "question": "Which major social shift directly accompanied rapid factory expansion during 1760–1840?",
+        "options": [
+          "Mass migration from cities back to farms",
+          "Immediate universal paid vacations",
+          "Rapid urbanization and harsh factory working conditions",
+          "Abolition of coal mining"
+        ],
+        "correctIndex": 2,
+        "explanation": "Workers moved rapidly into industrial towns seeking factory jobs, creating crowded cities and driving labor reform movements."
+      }
+    ],
+    "meta": {
+      "yearLabel": "1760–1840",
+      "sortOrder": 4,
+      "era": "Modern"
+    }
+  },
+  {
+    "id": "hum_modern_physics",
+    "subject": "humanities",
+    "title": "Birth of Modern Physics",
+    "subtitle": "Relativity, quantum theory, and the discovery of atomic structure",
+    "tldr": "Between 1905 and 1932, relativity and quantum mechanics shattered classical determinism, explaining spacetime, energy quanta, and the subatomic nucleus.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["Modern", "Quantum", "Relativity", "Atoms", "Science History"],
+    "levels": {
+      "eli5": "By 1900, scientists thought almost all of physics was finished. Then tiny surprises blew the doors open: Einstein showed time itself can stretch near light speed and mass equals energy, while other physicists learned that atoms are mostly empty space and light behaves like both waves and tiny packets!",
+      "ncert": "In his 'miracle year' of 1905, Albert Einstein explained the photoelectric effect using light quanta (photons), analyzed Brownian motion, introduced Special Relativity, and derived E = mc². In 1911, Ernest Rutherford's gold-foil experiment discovered the dense atomic nucleus; in 1913, Niels Bohr quantized electron energy levels. During the 1920s, Louis de Broglie proposed wave-particle duality, Werner Heisenberg formulated the Uncertainty Principle, and Erwin Schrödinger wrote the wave equation governing quantum systems. By 1932, James Chadwick discovered the neutron, completing the proton-neutron-electron atomic model.",
+      "pro": "The conceptual rupture between 1905 and 1932 dismantled both absolute Newtonian spacetime and Laplacian determinism. Special and General Relativity unified space, time, and gravitation into Lorentzian spacetime geometry (confirmed during the 1919 solar eclipse), while quantum mechanics replaced definite trajectories with complex probability amplitudes obeying the Schrödinger equation (and relativistically, the Dirac equation predicting antimatter). The famous 1927 Solvay Conference crystallized the Bohr-Einstein debates over completeness and locality in quantum foundations. Technologically, these discoveries birthed nuclear energy, lasers, semiconductors, MRI, and atomic-clock GPS synchronization."
+    },
+    "flowsOrFormulas": [
+      "1905: Einstein's Annus Mirabilis (Photons, Brownian Motion, Special Relativity, E = mc²)",
+      "1911–1913: Rutherford Discovers Nucleus → Bohr Quantized Electron Orbits",
+      "1925–1927: Heisenberg Uncertainty & Schrödinger Wave Equation → Quantum Mechanics",
+      "1932: Chadwick Discovers Neutron → Complete Nuclear Atomic Model"
+    ],
+    "latexFormulas": [
+      "E = mc^2",
+      "\\Delta x \\cdot \\Delta p \\ge \\frac{\\hbar}{2}"
+    ],
+    "keyFacts": [
+      "Einstein won the 1921 Nobel Prize in Physics for explaining the photoelectric effect, not for relativity.",
+      "Rutherford's gold-foil experiment showed almost all atomic mass sits in a tiny positively charged nucleus.",
+      "Heisenberg's Uncertainty Principle is a fundamental quantum limit, not merely a flaw in measuring instruments.",
+      "The 1927 Solvay Conference gathered 29 leading physicists—17 of them Nobel laureates.",
+      "Modern GPS satellites must correct for both Special and General Relativity every day to stay accurate."
+    ],
+    "disordersOrMistakes": [
+      "Thinking Einstein won the Nobel Prize for E = mc² or General Relativity (it was for the photoelectric effect).",
+      "Picturing quantum electrons as tiny solid planets orbiting strictly along fixed wire tracks.",
+      "Assuming Newton's laws are 'wrong'—they remain extraordinarily accurate at low speeds and macroscopic scales."
+    ],
+    "relatedIds": ["hum_scientific_revolution", "phy_optics_refraction", "hum_world_wars", "hum_information_age"],
+    "mcqs": [
+      {
+        "question": "For which discovery was Albert Einstein awarded the 1921 Nobel Prize in Physics?",
+        "options": [
+          "Theory of General Relativity",
+          "Discovery of the neutron",
+          "Explanation of the photoelectric effect",
+          "Invention of the cyclotron"
+        ],
+        "correctIndex": 2,
+        "explanation": "The Nobel committee specifically cited Einstein's law of the photoelectric effect (1905), which introduced light quanta (photons)."
+      },
+      {
+        "question": "What did Ernest Rutherford's 1911 gold-foil alpha-scattering experiment prove?",
+        "options": [
+          "Atoms are indivisible solid spheres",
+          "An atom's mass and positive charge sit in a tiny dense nucleus",
+          "Electrons are heavier than protons",
+          "Light is purely a longitudinal wave"
+        ],
+        "correctIndex": 1,
+        "explanation": "Most alpha particles passed straight through while a few bounced sharply back, revealing mostly empty space surrounding a compact positive nucleus."
+      },
+      {
+        "question": "Which scientist discovered the neutron in 1932, completing the proton-neutron-electron picture of the atom?",
+        "options": ["James Chadwick", "Niels Bohr", "Max Planck", "Michael Faraday"],
+        "correctIndex": 0,
+        "explanation": "James Chadwick identified the neutral subatomic particle—the neutron—in 1932."
+      }
+    ],
+    "meta": {
+      "yearLabel": "1905–1932",
+      "sortOrder": 5,
+      "era": "Modern"
+    }
+  },
+  {
+    "id": "hum_world_wars",
+    "subject": "humanities",
+    "title": "The World Wars Era",
+    "subtitle": "Global industrial conflict, collapse of empires, and the UN order",
+    "tldr": "Two catastrophic global wars between 1914 and 1945 reshaped borders, destroyed European empires, unleashed nuclear weapons, and led to the United Nations.",
+    "iconKey": "shield_alert",
+    "svgAsset": null,
+    "tags": ["Modern", "Geopolitics", "Conflict", "20th Century", "Diplomacy"],
+    "levels": {
+      "eli5": "In 1914, a chain of strict promises pulled countries around the world into a terrible trench war powered by new machines. Unfair peace terms and a huge economic crash left anger behind, sparking an even deadlier Second World War. When it ended in 1945, nations built the United Nations to try to talk out conflicts before fighting.",
+      "ncert": "World War I (1914–1918) was sparked by the assassination of Archduke Franz Ferdinand amid underlying militarism, alliances, imperialism, and nationalism (MAIN). It pitted the Allies against the Central Powers, introduced industrialized trench warfare, tanks, and poison gas, and ended with the collapse of the Ottoman, Austro-Hungarian, Russian, and German empires. The punitive Treaty of Versailles (1919) and the Great Depression (1929) fueled fascist regimes in Germany and Italy. World War II (1939–1945) pitted the Allies against the Axis powers, included the Holocaust—the systematic genocide of six million Jews and millions of others—and ended with the atomic bombings of Hiroshima and Nagasaki, followed by the founding of the United Nations (1945).",
+      "pro": "Historians often frame 1914–1945 as a 'second Thirty Years' War'—a unified crisis of industrial imperialism and global capitalism. Total war mobilized entire civilian economies, accelerated state surveillance, and pulled colonial troops from South Asia, Africa, and East Asia into global theaters, fatally eroding European imperial prestige. The structural weakness of the League of Nations (lacking enforcement authority and US membership) contrasted with the post-1945 order: the UN Security Council, Bretton Woods financial institutions (IMF and World Bank), Nuremberg war-crimes precedent, and the Universal Declaration of Human Rights (1948), alongside the emerging bipolar Cold War rivalry."
+    },
+    "flowsOrFormulas": [
+      "MAIN (Militarism, Alliances, Imperialism, Nationalism) → WWI (1914–1918)",
+      "Treaty of Versailles (1919) + Great Depression (1929) → Rise of Fascism",
+      "Axis Expansion & Appeasement Failure → WWII (1939–1945) & The Holocaust",
+      "Atomic Weapons & End of WWII → United Nations (1945) & Decolonization Wave"
+    ],
+    "latexFormulas": [],
+    "keyFacts": [
+      "The assassination of Archduke Franz Ferdinand in Sarajevo (June 1914) triggered Europe's alliance chain.",
+      "Four major land empires collapsed at the end of WWI: Russian, German, Austro-Hungarian, and Ottoman.",
+      "The United Nations was formally established on 24 October 1945 to replace the failed League of Nations.",
+      "World War II caused an estimated 70–85 million deaths, making it the deadliest conflict in human history.",
+      "The Nuremberg Trials established that individuals can be held criminally accountable for crimes against humanity under international law."
+    ],
+    "disordersOrMistakes": [
+      "Attributing WWI solely to a single assassination while ignoring long-term alliances, arms races, and imperial rivalry.",
+      "Thinking the United Nations came after WWI—the League of Nations followed WWI; the UN followed WWII.",
+      "Ignoring the enormous contributions and sacrifices of colonial soldiers (e.g., over 2.5 million Indian troops in WWII)."
+    ],
+    "relatedIds": ["hum_indian_independence", "hum_modern_physics", "hum_industrial_revolution", "hum_information_age"],
+    "mcqs": [
+      {
+        "question": "Which international organization was created in 1945 immediately after World War II to maintain global peace?",
+        "options": [
+          "League of Nations",
+          "United Nations",
+          "European Union",
+          "World Trade Organization"
+        ],
+        "correctIndex": 1,
+        "explanation": "The United Nations was founded in October 1945, replacing the weaker League of Nations established after WWI."
+      },
+      {
+        "question": "In the acronym 'MAIN' describing long-term causes of World War I, what do the letters stand for?",
+        "options": [
+          "Monarchy, Agriculture, Industry, Navigation",
+          "Militarism, Alliances, Imperialism, Nationalism",
+          "Markets, Aviation, Inflation, Neutrality",
+          "Medicine, Art, Isolation, Nuclear power"
+        ],
+        "correctIndex": 1,
+        "explanation": "Historians summarize the four structural tensions before 1914 as Militarism, Alliances, Imperialism, and Nationalism."
+      },
+      {
+        "question": "Which empire did NOT collapse at the conclusion of World War I?",
+        "options": ["Ottoman Empire", "Austro-Hungarian Empire", "Russian Empire", "British Empire"],
+        "correctIndex": 3,
+        "explanation": "The British Empire emerged victorious and actually expanded briefly via mandates, whereas the Ottoman, Austro-Hungarian, Russian, and German empires collapsed."
+      }
+    ],
+    "meta": {
+      "yearLabel": "1914–1945",
+      "sortOrder": 6,
+      "era": "Modern"
+    }
+  },
+  {
+    "id": "hum_indian_independence",
+    "subject": "humanities",
+    "title": "Indian Independence Movement",
+    "subtitle": "From the Revolt of 1857 and Satyagraha to sovereignty in 1947",
+    "tldr": "Spanning nine decades from 1857 to 1947, India's freedom struggle combined mass non-violent resistance, constitutional activism, and revolutionary movements to end British rule.",
+    "iconKey": "flag",
+    "svgAsset": null,
+    "tags": ["Modern", "India", "Decolonization", "Non-Violence", "Freedom"],
+    "levels": {
+      "eli5": "For a long time, British rulers controlled India and made unfair laws like taxing basic salt. Leaders like Mahatma Gandhi showed millions of ordinary people how to protest peacefully by marching, spinning their own cloth, and refusing to obey unjust rules. After years of united courage and struggle, India won freedom in 1947.",
+      "ncert": "The Revolt of 1857 marked the first widespread uprising against the British East India Company, leading to direct Crown rule in 1858. The Indian National Congress (founded 1885) evolved from moderate constitutional petitions to mass politics after the Partition of Bengal (1905) and Swadeshi movement. Mahatma Gandhi transformed the struggle through Satyagraha and non-violence in Non-Cooperation (1920–22), the Salt March / Civil Disobedience (1930), and Quit India (1942), alongside leaders like Jawaharlal Nehru, Sardar Patel, Maulana Azad, Subhas Chandra Bose (INA), and revolutionaries such as Bhagat Singh. Britain exited on 15 August 1947 under the Indian Independence Act, accompanied by the tragic Partition into India and Pakistan.",
+      "pro": "Historiographically, India's anti-colonial movement is examined through nationalist, Marxist, and Subaltern Studies lenses, highlighting how elite leadership interacted with peasant uprisings, tribal revolts, women's mobilization, and anti-caste assertions (notably Dr. B. R. Ambedkar's constitutionalism). Economic critique—exemplified by Dadabhai Naoroji's 'Drain of Wealth' theory—demystified colonial extraction and catalyzed Swadeshi self-reliance. Post-WWII British economic exhaustion, the 1946 Royal Indian Navy mutiny, and changing global norms made retention untenable. Partition (1947) displaced over 14 million people and killed up to two million, shaping South Asia's borders and constitutional frameworks—culminating in India's democratic republic constitution of 1950."
+    },
+    "flowsOrFormulas": [
+      "Revolt of 1857 → End of East India Company Rule → Direct British Crown Rule (1858)",
+      "Foundation of INC (1885) + Drain of Wealth Critique → Swadeshi Movement (1905)",
+      "Gandhian Mass Movements: Non-Cooperation (1920) → Salt March (1930) → Quit India (1942)",
+      "WWII Strain + Mass Upsurge → Indian Independence Act & Partition (August 1947)"
+    ],
+    "latexFormulas": [],
+    "keyFacts": [
+      "The 1930 Salt March (Dandi March) covered about 390 km (240 miles) to peacefully defy the British salt monopoly.",
+      "The Quit India Resolution was adopted on 8 August 1942 in Bombay with the call 'Do or Die'.",
+      "Dadabhai Naoroji articulated the 'Drain of Wealth' thesis in Poverty and Un-British Rule in India.",
+      "Dr. B. R. Ambedkar chaired the Drafting Committee of the Indian Constitution, enacted on 26 January 1950.",
+      "Subhas Chandra Bose led the Indian National Army (INA / Azad Hind Fauj) during World War II."
+    ],
+    "disordersOrMistakes": [
+      "Treating the freedom movement as led by only one ideology—it encompassed moderates, extremists, Gandhians, socialists, revolutionaries, and anti-caste reformers.",
+      "Confusing Independence Day (15 August 1947) with Republic Day (26 January 1950, when the Constitution took effect).",
+      "Forgetting that the 1857 Revolt ended Company rule and initiated British Crown rule (British Raj)."
+    ],
+    "relatedIds": ["hum_world_wars", "hum_industrial_revolution", "hum_indus_valley", "lang_rhetoric_fallacies"],
+    "mcqs": [
+      {
+        "question": "Which peaceful protest of 1930 challenged the British government's monopoly and tax on an everyday essential?",
+        "options": [
+          "The Indigo Revolt",
+          "The Salt March (Dandi March)",
+          "The Simon Commission boycott",
+          "The Quit India movement"
+        ],
+        "correctIndex": 1,
+        "explanation": "In March–April 1930, Mahatma Gandhi marched to Dandi and picked up natural salt from the coast to defy the British salt tax."
+      },
+      {
+        "question": "What major administrative change immediately followed the Revolt of 1857?",
+        "options": [
+          "India immediately gained independence",
+          "Rule transferred from the East India Company to the British Crown",
+          "The Indian Constitution was adopted",
+          "Portugal took control of Delhi"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Government of India Act 1858 ended East India Company rule and placed India directly under the British Crown."
+      },
+      {
+        "question": "Who authored the 'Drain of Wealth' theory critiquing colonial economic extraction in India?",
+        "options": [
+          "Lord Curzon",
+          "Dadabhai Naoroji",
+          "Robert Clive",
+          "Lord Mountbatten"
+        ],
+        "correctIndex": 1,
+        "explanation": "Dadabhai Naoroji formulated the 'Drain of Wealth' theory showing how revenues and resources systematically flowed from India to Britain."
+      }
+    ],
+    "meta": {
+      "yearLabel": "1857–1947",
+      "sortOrder": 7,
+      "era": "Modern"
+    }
+  },
+  {
+    "id": "hum_information_age",
+    "subject": "humanities",
+    "title": "The Information Age",
+    "subtitle": "Transistors, packet switching, the World Wide Web, and artificial intelligence",
+    "tldr": "Starting with ARPANET in 1969 and built on silicon transistors and HTTP, the Information Age shifted the global economy from physical manufacturing to instant digital data and AI.",
+    "iconKey": "cpu",
+    "svgAsset": null,
+    "tags": ["Contemporary", "Computing", "Internet", "AI", "Digital"],
+    "levels": {
+      "eli5": "Think of how hard it used to be to mail a letter or look up one fact at a library. Engineers figured out how to shrink millions of tiny switches onto a fingernail-sized silicon chip and send messages chopped into tiny envelopes over fiber cables. Now almost the whole world's knowledge, maps, and messages fit right inside your pocket.",
+      "ncert": "The Information Age evolved from transistors (1947) and integrated circuits into microprocessors (1971) and personal computers. In 1969, ARPANET demonstrated packet-switched networking, followed by TCP/IP protocols (1983) enabling an interconnected 'Internet'. In 1989–1991, Tim Berners-Lee invented the World Wide Web (HTTP, HTML, URLs), making online information accessible via browsers. The 2000s and 2010s brought smartphones, cloud computing, social media, and big data, culminating in modern deep learning and generative AI transforming education, medicine, and global communication.",
+      "pro": "Information theory—founded by Claude Shannon in 1948—quantified digital bits and channel capacity independently of physical medium, while Moore's Law described decades of exponential transistor scaling driving falling compute costs. Packet switching coupled with end-to-end TCP/IP architecture prioritized resilience and decentralized innovation over centralized telecom circuits. Socioeconomically, digital platforms generated powerful network effects, zero-marginal-cost software distribution, and asymmetric attention economies. Contemporary debates center on algorithmic bias, data privacy, cybersecurity, energy consumption of large-scale AI training, and equitable digital literacy worldwide."
+    },
+    "flowsOrFormulas": [
+      "Transistors & Microprocessors → Personal Computers & Exponential Compute Growth",
+      "ARPANET (1969) + TCP/IP (1983) → Decentralized Global Packet-Switched Internet",
+      "World Wide Web (1989: HTTP / HTML / URLs) → Universal Information Access",
+      "Smartphones, Cloud & Deep Learning → Modern AI & Data-Driven Society"
+    ],
+    "latexFormulas": [
+      "H(X) = -\\sum_{i} p_i \\log_2 p_i"
+    ],
+    "keyFacts": [
+      "ARPANET sent its first host-to-host message between UCLA and Stanford Research Institute in October 1969.",
+      "Tim Berners-Lee created HTTP, HTML, and the first web browser at CERN in 1989–1990.",
+      "The Internet is the underlying hardware/protocol network (TCP/IP); the World Wide Web is an application built on top of it.",
+      "Claude Shannon's 1948 paper established the mathematical concept of the 'bit' and information entropy.",
+      "Silicon (Si) semiconductor purity enables billions of nanoscale MOSFET transistors on a single modern chip."
+    ],
+    "disordersOrMistakes": [
+      "Confusing the Internet (global network infrastructure) with the World Wide Web (linked documents served over HTTP).",
+      "Assuming digital information requires no physical energy—data centers and subsea fiber cables rely on vast real-world power and materials.",
+      "Treating search or AI outputs as infallible without verifying primary sources and considering algorithmic bias."
+    ],
+    "relatedIds": ["cs_networking_http", "cs_algorithms_bigo", "cs_binary_logic", "chem_si"],
+    "mcqs": [
+      {
+        "question": "Who invented the World Wide Web (HTTP, HTML, and URLs) at CERN in 1989–1990?",
+        "options": ["Alan Turing", "Tim Berners-Lee", "Claude Shannon", "Charles Babbage"],
+        "correctIndex": 1,
+        "explanation": "Tim Berners-Lee proposed and built the foundational World Wide Web protocols (HTTP, HTML, URLs) while working at CERN."
+      },
+      {
+        "question": "What is the key difference between the Internet and the World Wide Web?",
+        "options": [
+          "They are completely unrelated technologies using separate satellites",
+          "The Internet is the global TCP/IP network; the Web is an information service running on top of it",
+          "The Web was built in 1969 and the Internet in 2005",
+          "The Internet only carries emails, never images"
+        ],
+        "correctIndex": 1,
+        "explanation": "The Internet provides the global packet-switched networking infrastructure (TCP/IP), supporting services like email, SSH, and the World Wide Web (HTTP)."
+      },
+      {
+        "question": "Which 1948 scientific breakthrough mathematically defined the 'bit' and information entropy?",
+        "options": [
+          "Shannon's Information Theory",
+          "Ohm's Law",
+          "Kepler's Third Law",
+          "The Bohr Atomic Model"
+        ],
+        "correctIndex": 0,
+        "explanation": "Claude Shannon's 1948 paper founded Information Theory, defining entropy H(X) and the binary digit (bit)."
+      }
+    ],
+    "meta": {
+      "yearLabel": "1969–Present",
+      "sortOrder": 8,
+      "era": "Contemporary"
+    }
+  }
+]

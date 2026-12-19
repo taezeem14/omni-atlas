@@ -1,0 +1,406 @@
+[
+  {
+    "id": "phy_laws_of_motion",
+    "subject": "physics",
+    "title": "Newton's Laws of Motion",
+    "subtitle": "Inertia, momentum, force, and action-reaction pairs",
+    "tldr": "Newton's three laws relate net external force to changes in momentum and establish that forces always arise in equal and opposite pairs on interacting bodies.",
+    "iconKey": "activity",
+    "svgAsset": null,
+    "tags": ["Mechanics", "Kinematics", "Momentum", "Inertia", "Force"],
+    "levels": {
+      "eli5": "Imagine a soccer ball sitting on the grass: it stays still until someone kicks it, and once kicked it would roll forever if grass and air didn't slow it down. A heavy bowling ball needs a much stronger push than a tennis ball to speed up the same way. And when you jump off a skateboard, the skateboard shoots backward because pushing it back makes it push you forward.",
+      "ncert": "Newton's First Law (Law of Inertia) states that a body remains at rest or in uniform straight-line motion unless acted upon by an unbalanced external force. The Second Law states that the rate of change of linear momentum is directly proportional to the applied unbalanced force and acts in its direction, simplifying to F = ma when mass is constant. The Third Law states that to every action there is an equal and opposite reaction acting simultaneously on two different bodies. Together with impulse (J = FΔt = Δp), these laws yield the Law of Conservation of Linear Momentum for isolated systems where net external force is zero.",
+      "pro": "Formally, the First Law defines inertial reference frames in which a free particle moves with constant velocity (dv/dt = 0). The Second Law generalizes cleanly to variable-mass contexts via dp/dt = F_ext, whereas F = ma holds strictly only for fixed-mass bodies and must be modified using thrust terms (like the Tsiolkovsky rocket equation) for open systems. The Third Law reflects translational invariance of the total Lagrangian through Noether's theorem, implying conservation of total momentum P = Σp_i when external forces vanish. In non-inertial (accelerating or rotating) frames, pseudo-forces such as -ma_frame, centrifugal, and Coriolis terms must be introduced to recover Newton's equations."
+    },
+    "flowsOrFormulas": [
+      "First Law (Inertia): Net F = 0 ⇒ velocity v is constant (a = 0)",
+      "Second Law: Net F = dp/dt = m · a (for constant mass m)",
+      "Linear Momentum: p = m · v (vector quantity, unit kg·m/s)",
+      "Impulse-Momentum Theorem: J = F_avg · Δt = Δp = m(v - u)",
+      "Third Law: F_AB = -F_BA (equal magnitude, opposite direction, different objects)"
+    ],
+    "latexFormulas": [
+      "\\vec{F}_{\\text{net}} = \\frac{d\\vec{p}}{dt} = m\\vec{a}",
+      "\\vec{J} = \\int_{t_1}^{t_2} \\vec{F}\\,dt = \\Delta\\vec{p} = m(\\vec{v} - \\vec{u})",
+      "\\vec{F}_{AB} = -\\vec{F}_{BA}"
+    ],
+    "keyFacts": [
+      "1 newton (N) equals 1 kg·m/s², the force needed to accelerate 1 kg by 1 m/s².",
+      "Mass is the quantitative measure of translational inertia; it is a scalar independent of location.",
+      "Total linear momentum of an isolated system is conserved even in inelastic collisions where kinetic energy is lost.",
+      "Free-body diagrams (FBDs) isolate one object and include only external forces acting ON that object.",
+      "Maximum static friction (f_s,max = μ_s N) is generally greater than kinetic friction (f_k = μ_k N)."
+    ],
+    "disordersOrMistakes": [
+      "Thinking action and reaction cancel each other: they cannot cancel because they act on two different bodies.",
+      "Assuming motion requires a continuous net force: constant velocity actually requires zero net force.",
+      "Confusing mass (kg, constant) with weight (N = mg, depends on gravitational field g).",
+      "Forgetting to resolve angled forces into perpendicular components before applying F = ma along each axis."
+    ],
+    "relatedIds": ["phy_gravitation", "phy_work_energy", "hum_scientific_revolution", "math_pythagoras"],
+    "mcqs": [
+      {
+        "question": "A net constant force of 20 N acts on a 4 kg block initially at rest. What is its acceleration?",
+        "options": ["2 m/s²", "5 m/s²", "16 m/s²", "80 m/s²"],
+        "correctIndex": 1,
+        "explanation": "By Newton's Second Law, a = F / m = 20 N / 4 kg = 5 m/s²."
+      },
+      {
+        "question": "A 2 kg rifle fires a 20 g bullet horizontally at 150 m/s. Ignoring external forces, what is the recoil velocity of the rifle?",
+        "options": [
+          "1.5 m/s opposite to the bullet",
+          "15 m/s opposite to the bullet",
+          "1.5 m/s in the same direction",
+          "3.0 m/s opposite to the bullet"
+        ],
+        "correctIndex": 0,
+        "explanation": "By conservation of momentum, 0 = (0.02 kg)(150 m/s) + (2 kg)(v_r), so v_r = -3.0 / 2 = -1.5 m/s."
+      },
+      {
+        "question": "Which statement accurately describes an action-reaction force pair in Newton's Third Law?",
+        "options": [
+          "They act on the same object and cancel out",
+          "One force starts slightly after the other",
+          "They are equal, opposite, and act on different bodies simultaneously",
+          "They always produce equal accelerations on both objects"
+        ],
+        "correctIndex": 2,
+        "explanation": "Action and reaction are equal in magnitude, opposite in direction, and act simultaneously on two distinct interacting bodies; accelerations differ if masses differ."
+      }
+    ],
+    "meta": {
+      "category": "Mechanics"
+    }
+  },
+  {
+    "id": "phy_ohms_law",
+    "subject": "physics",
+    "title": "Ohm's Law & DC Circuits",
+    "subtitle": "Voltage, current, resistance, and electric power",
+    "tldr": "At constant temperature, electric current through an ohmic conductor is directly proportional to the potential difference across it, obeying V = IR.",
+    "iconKey": "zap",
+    "svgAsset": null,
+    "tags": ["Electricity", "Circuits", "Resistance", "Power", "Kirchhoff"],
+    "levels": {
+      "eli5": "Think of electricity like water flowing through a garden hose. Voltage is the water pressure pushing it forward, current is how much water flows each second, and resistance is how narrow or pinched the hose is. More pressure pushes more water through, while a tighter pinch slows the flow down.",
+      "ncert": "Ohm's Law states that the electric current I flowing through a metallic conductor is directly proportional to the potential difference V across its ends, provided physical conditions such as temperature remain constant (V = IR). Resistance R is measured in ohms (Ω) and depends on the conductor's material resistivity ρ, length L, and cross-sectional area A via R = ρL/A. In a series circuit, current is identical through all resistors and equivalent resistance adds (R_s = R_1 + R_2). In a parallel circuit, voltage is identical across all branches and reciprocals add (1/R_p = 1/R_1 + 1/R_2). Electrical power dissipated as heat is P = VI = I²R = V²/R.",
+      "pro": "Microscopically, Ohm's Law follows from the Drude model as J = σE, where current density J scales linearly with electric field E via conductivity σ = nq²τ/m* (inverse of resistivity ρ). Non-ohmic devices such as p-n diodes, thermistors, and filament bulbs exhibit nonlinear I–V characteristics because carrier density or mean scattering time τ varies with bias or temperature. Multi-loop DC networks are analyzed using Kirchhoff's Current Law (charge conservation, ΣI = 0 at nodes) and Kirchhoff's Voltage Law (energy conservation, ΣΔV = 0 around closed loops). Real voltage sources include internal resistance r, yielding terminal voltage V = ε - Ir and maximum power transfer when external load R_L equals r."
+    },
+    "flowsOrFormulas": [
+      "Ohm's Law: V = I · R (at constant temperature)",
+      "Wire Resistance: R = ρ · L / A",
+      "Series Combination: R_eq = R₁ + R₂ + R₃",
+      "Parallel Combination: 1 / R_eq = 1 / R₁ + 1 / R₂ + 1 / R₃",
+      "Electrical Power: P = V · I = I² · R = V² / R"
+    ],
+    "latexFormulas": [
+      "V = IR \\quad \\text{and} \\quad R = \\rho \\frac{L}{A}",
+      "\\frac{1}{R_{\\text{eq}}} = \\sum_{i=1}^{n} \\frac{1}{R_i}",
+      "P = VI = I^2 R = \\frac{V^2}{R}"
+    ],
+    "keyFacts": [
+      "An ideal ammeter has zero resistance and is connected in series; an ideal voltmeter has infinite resistance and is connected in parallel.",
+      "In parallel combinations, equivalent resistance is always smaller than the smallest individual resistor.",
+      "Commercial unit of electrical energy is 1 kilowatt-hour (kWh) = 3.6 × 10⁶ joules.",
+      "Most pure metals have a positive temperature coefficient of resistance, so their resistance rises when heated.",
+      "Nichrome is used in heating elements due to high resistivity and resistance to oxidation at high temperatures."
+    ],
+    "disordersOrMistakes": [
+      "Treating Ohm's Law as a universal law: diodes, LEDs, and semiconductors are non-ohmic.",
+      "Forgetting to take the final reciprocal after computing 1/R₁ + 1/R₂ for parallel resistors.",
+      "Ignoring volume conservation when stretching a wire: doubling length halves cross-sectional area, multiplying R by 4.",
+      "Confusing power (watts, J/s) with energy (joules or kWh)."
+    ],
+    "relatedIds": ["phy_work_energy", "cs_binary_logic", "chem_redox", "math_exponents"],
+    "mcqs": [
+      {
+        "question": "A 12 V battery is connected across a 4 Ω resistor. How much power is dissipated by the resistor?",
+        "options": ["3 W", "16 W", "36 W", "48 W"],
+        "correctIndex": 2,
+        "explanation": "Using P = V² / R gives P = 12² / 4 = 144 / 4 = 36 W (equivalently I = 3 A and P = VI = 36 W)."
+      },
+      {
+        "question": "What is the equivalent resistance of two 6 Ω resistors connected in parallel?",
+        "options": ["12 Ω", "3 Ω", "6 Ω", "1.5 Ω"],
+        "correctIndex": 1,
+        "explanation": "1/R_eq = 1/6 + 1/6 = 2/6 = 1/3, so R_eq = 3 Ω."
+      },
+      {
+        "question": "A uniform metallic wire of resistance R is stretched slowly to double its original length without losing volume. What is its new resistance?",
+        "options": ["R/2", "R", "2R", "4R"],
+        "correctIndex": 3,
+        "explanation": "Since volume V = A·L is constant, doubling L halves A. Thus R' = ρ(2L)/(A/2) = 4ρL/A = 4R."
+      }
+    ],
+    "meta": {
+      "category": "Electricity"
+    }
+  },
+  {
+    "id": "phy_optics_refraction",
+    "subject": "physics",
+    "title": "Refraction & Snell's Law",
+    "subtitle": "Bending of light, refractive index, and total internal reflection",
+    "tldr": "Light bends when crossing between media of different optical densities because its speed and wavelength change while its frequency remains constant.",
+    "iconKey": "sun",
+    "svgAsset": null,
+    "tags": ["Optics", "Light", "Snell's Law", "TIR", "Lenses"],
+    "levels": {
+      "eli5": "Have you noticed a straw in a glass of water looks broken or bent at the surface? That happens because light travels a bit slower in water than in air, so light waves tilt as they enter the water—just like a shopping cart swerving when one front wheel rolls from smooth pavement onto thick grass.",
+      "ncert": "Refraction is the bending of light as it passes obliquely from one transparent medium to another. According to Snell's Law, the ratio of the sine of the angle of incidence to the sine of the angle of refraction is constant for a given pair of media: n₁ sin θ₁ = n₂ sin θ₂. The absolute refractive index n = c/v compares the speed of light in vacuum c to its speed v in the medium. When light enters an optically denser medium (n₂ > n₁), it bends toward the normal; when entering a rarer medium, it bends away. If light traveling from a denser to a rarer medium strikes at an angle greater than the critical angle θ_c (sin θ_c = n₂/n₁), it undergoes Total Internal Reflection (TIR).",
+      "pro": "Snell's Law emerges directly from Fermat's Principle of Least Time (δ∫ n(s) ds = 0) and from boundary conditions requiring continuity of tangential electric and magnetic fields across a dielectric interface. Matching phase velocity along the boundary enforces constant frequency ν while wavelength scales as λ = λ₀/n. Fresnel equations quantify the exact reflectance and transmittance for s- and p-polarized waves, predicting Brewster's angle (tan θ_B = n₂/n₁) where p-polarized reflection vanishes. Dispersion arises because n(λ) decreases with wavelength in normal transparent dielectrics (modeled by Cauchy or Sellmeier equations), separating white light in prisms and causing chromatic aberration in lenses."
+    },
+    "flowsOrFormulas": [
+      "Refractive Index: n = c / v = λ_vacuum / λ_medium",
+      "Snell's Law: n₁ · sin(θ₁) = n₂ · sin(θ₂)",
+      "Critical Angle (n₁ > n₂): sin(θ_c) = n₂ / n₁",
+      "Thin Lens Formula: 1 / f = 1 / v - 1 / u (Cartesian sign convention)",
+      "Power of a Lens: P = 1 / f (in meters), measured in diopters (D)"
+    ],
+    "latexFormulas": [
+      "n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2",
+      "n = \\frac{c}{v} \\quad \\text{and} \\quad \\sin\\theta_c = \\frac{n_2}{n_1} \\; (n_1 > n_2)",
+      "\\frac{1}{f} = \\frac{1}{v} - \\frac{1}{u}"
+    ],
+    "keyFacts": [
+      "All angles in Snell's Law are measured from the normal line perpendicular to the boundary, not from the surface.",
+      "Light frequency never changes during refraction; only speed and wavelength change.",
+      "Optical fibers guide internet signals across oceans using repeated Total Internal Reflection.",
+      "Violet light bends more than red light in glass because n_violet > n_red.",
+      "The refractive index of diamond (~2.42) gives it a small critical angle (~24.4°), explaining its intense sparkle."
+    ],
+    "disordersOrMistakes": [
+      "Measuring angles of incidence and refraction relative to the surface instead of the normal.",
+      "Expecting Total Internal Reflection when light moves from rarer to denser medium (air to glass)—TIR only occurs from denser to rarer.",
+      "Applying the thin lens formula with inconsistent sign conventions (mixing real-is-positive with Cartesian signs).",
+      "Assuming speed of light is smaller only because mass density is larger; optical density (refractive index) differs from mass density (e.g., kerosene floats on water yet has higher n)."
+    ],
+    "relatedIds": ["math_trig_identities", "math_pythagoras", "hum_modern_physics", "cs_networking_http"],
+    "mcqs": [
+      {
+        "question": "If light travels at 2.0 × 10⁸ m/s inside a block of glass and c = 3.0 × 10⁸ m/s in vacuum, what is the refractive index of the glass?",
+        "options": ["0.67", "1.5", "2.0", "5.0"],
+        "correctIndex": 1,
+        "explanation": "n = c / v = (3.0 × 10⁸) / (2.0 × 10⁸) = 1.5."
+      },
+      {
+        "question": "What is the approximate critical angle for light traveling from glass (n = 1.5) into air (n = 1.0)?",
+        "options": ["About 42°", "About 30°", "About 60°", "About 90°"],
+        "correctIndex": 0,
+        "explanation": "sin θ_c = n₂ / n₁ = 1.0 / 1.5 = 0.667, which gives θ_c ≈ 41.8° (about 42°)."
+      },
+      {
+        "question": "Which wave property remains unchanged when a monochromatic light beam passes from air into water?",
+        "options": ["Speed", "Wavelength", "Frequency", "Direction"],
+        "correctIndex": 2,
+        "explanation": "Frequency is set by the light source and stays constant across boundaries; speed and wavelength both decrease by the factor n."
+      }
+    ],
+    "meta": {
+      "category": "Optics"
+    }
+  },
+  {
+    "id": "phy_pressure",
+    "subject": "physics",
+    "title": "Fluid Pressure & Buoyancy",
+    "subtitle": "Hydrostatic pressure, Pascal's principle, and Archimedes' principle",
+    "tldr": "Pressure is normal force per unit area; in static fluids it grows linearly with depth (ρgh), transmits equally when confined, and produces upward buoyancy.",
+    "iconKey": "gauge",
+    "svgAsset": null,
+    "tags": ["Fluids", "Pressure", "Buoyancy", "Pascal", "Archimedes"],
+    "levels": {
+      "eli5": "A sharp thumbtack easily pops a balloon while your flat palm cannot, because your palm spreads the same push over a much wider area. Underwater, all the water above you pushes down equally from every direction—that's why your ears pop when you dive deep. The extra push on the bottom of a rubber duck compared to its top is what keeps it floating.",
+      "ncert": "Pressure P is defined as thrust (perpendicular force) divided by surface area: P = F/A, measured in pascals (1 Pa = 1 N/m²). Inside an incompressible static liquid of density ρ at depth h below the surface, gauge pressure is P_gauge = ρgh, independent of the container's shape. Absolute pressure includes atmospheric pressure: P_abs = P_atm + ρgh. Pascal's Law states that pressure applied to an enclosed fluid transmits undiminished in all directions, enabling hydraulic lifts (F₁/A₁ = F₂/A₂). Archimedes' Principle states that a body fully or partially submerged in a fluid experiences an upward buoyant force equal to the weight of the fluid it displaces (F_b = ρ_fluid V_sub g).",
+      "pro": "In continuum mechanics, static fluid equilibrium requires ∇P = ρg (neglecting shear stress because fluids at rest cannot sustain static shear). For compressible fluids such as the isothermal atmosphere, integrating dP/dz = -ρg with the ideal gas law yields the barometric formula P(z) = P₀ exp(-Mgz/RT). In steady, inviscid, incompressible flow, energy conservation along a streamline produces Bernoulli's equation: P + ½ρv² + ρgh = constant, linking speed increases to static pressure drops. Real engineering flows account for dynamic viscosity μ and inertial-to-viscous ratio via the dimensionless Reynolds number Re = ρvL/μ."
+    },
+    "flowsOrFormulas": [
+      "Definition of Pressure: P = F_⊥ / A (unit: Pa = N/m²)",
+      "Hydrostatic Pressure: P_abs = P_atm + ρ · g · h",
+      "Pascal's Hydraulic Lift: F₁ / A₁ = F₂ / A₂ (work conserved: F₁d₁ = F₂d₂)",
+      "Buoyant Force (Archimedes): F_b = ρ_fluid · V_submerged · g",
+      "Bernoulli's Equation: P + ½ρv² + ρgh = constant"
+    ],
+    "latexFormulas": [
+      "P = \\frac{F}{A} \\quad \\text{and} \\quad P_{\\text{abs}} = P_0 + \\rho g h",
+      "\\frac{F_1}{A_1} = \\frac{F_2}{A_2}",
+      "F_b = \\rho_{\\text{fluid}} V_{\\text{sub}} g"
+    ],
+    "keyFacts": [
+      "Standard atmospheric pressure at sea level is 1 atm ≈ 1.013 × 10⁵ Pa ≈ 760 mmHg.",
+      "Hydrostatic pressure depends only on vertical depth h, not on the volume or shape of the vessel (hydrostatic paradox).",
+      "An object floats if its average density is less than or equal to the fluid density.",
+      "A hydraulic press multiplies force, not work or energy: the larger piston moves a proportionally shorter distance.",
+      "1 bar equals exactly 10⁵ Pa, commonly used in meteorology and tire pressure gauges."
+    ],
+    "disordersOrMistakes": [
+      "Using the object's density instead of the fluid's density in Archimedes' formula F_b = ρ_fluid V_sub g.",
+      "Forgetting to add atmospheric pressure P_atm when a problem asks for absolute (total) pressure rather than gauge pressure.",
+      "Treating pressure as a vector: pressure is a scalar, although the resulting force F = P·A acts perpendicular to a surface.",
+      "Believing hydraulic systems create 'free energy'—they conserve work (F₁d₁ = F₂d₂)."
+    ],
+    "relatedIds": ["phy_laws_of_motion", "bio_heart", "bio_lungs", "math_area_volume"],
+    "mcqs": [
+      {
+        "question": "Taking g = 9.8 m/s² and density of water ρ = 1000 kg/m³, what is the gauge pressure at a depth of 10 m underwater?",
+        "options": ["9.8 kPa", "98 kPa", "1000 kPa", "199.3 kPa"],
+        "correctIndex": 1,
+        "explanation": "Gauge pressure P = ρgh = 1000 × 9.8 × 10 = 98,000 Pa = 98 kPa."
+      },
+      {
+        "question": "In a hydraulic lift, the small piston has area 0.02 m² and the large piston has area 0.50 m². If 40 N is applied to the small piston, what force is produced at the large piston?",
+        "options": ["200 N", "500 N", "1000 N", "2000 N"],
+        "correctIndex": 2,
+        "explanation": "By Pascal's Law, F₂ = F₁ × (A₂ / A₁) = 40 × (0.50 / 0.02) = 40 × 25 = 1000 N."
+      },
+      {
+        "question": "According to Archimedes' principle, the upward buoyant force on a submerged object equals the:",
+        "options": [
+          "Weight of the fluid displaced by the object",
+          "Weight of the object in air",
+          "Total weight of all fluid in the container",
+          "Mass of the object multiplied by its volume"
+        ],
+        "correctIndex": 0,
+        "explanation": "Buoyant force is always equal to the weight of the displaced fluid: F_b = ρ_fluid · V_sub · g."
+      }
+    ],
+    "meta": {
+      "category": "Fluids"
+    }
+  },
+  {
+    "id": "phy_gravitation",
+    "subject": "physics",
+    "title": "Universal Gravitation & Orbits",
+    "subtitle": "Inverse-square attraction, Kepler's laws, and escape velocity",
+    "tldr": "Every two masses attract each other with a force proportional to the product of their masses and inversely proportional to the square of their separation.",
+    "iconKey": "orbit",
+    "svgAsset": null,
+    "tags": ["Mechanics", "Gravitation", "Orbits", "Kepler", "Space"],
+    "levels": {
+      "eli5": "Earth pulls on an apple and makes it fall—and it pulls on the Moon the exact same way. Because the Moon is also moving fast sideways, it keeps falling around Earth instead of hitting it. The farther apart two planets are, the weaker gravity gets very quickly: move twice as far away and the pull drops to a quarter.",
+      "ncert": "Newton's Law of Universal Gravitation states that the gravitational force between two point masses m₁ and m₂ separated by distance r is F = G m₁m₂ / r², where G ≈ 6.674 × 10⁻¹¹ N·m²/kg². Near Earth's surface, this produces acceleration due to gravity g = GM/R² ≈ 9.8 m/s², slightly smaller at the equator than the poles due to Earth's equatorial bulge and rotation. Gravitational potential energy is U = -GMm/r, taking zero at infinity. Escape velocity v_e = √(2GM/R) ≈ 11.2 km/s is independent of the projectile's mass. Kepler's three laws describe planetary ellipses, equal areas in equal times, and the period relation T² ∝ r³.",
+      "pro": "Because gravitation is a conservative central force (∇ × g = 0), total mechanical energy E = K + U and angular momentum L = r × p are both conserved, directly producing Kepler's Second Law (dA/dt = L / 2m). For bound circular orbits, total energy E = -GMm/(2r) = -K, illustrating the virial theorem (2⟨K⟩ + ⟨U⟩ = 0). Gauss's law for gravity shows that a spherically symmetric shell exerts zero net gravitational force inside its cavity, while external points experience the mass concentrated at the center. In extreme fields or precision timing (such as GPS satellites and Mercury's perihelion precession), Newtonian gravity is superseded by Einstein's General Relativity, which models gravity as spacetime curvature."
+    },
+    "flowsOrFormulas": [
+      "Universal Gravitation: F = G · m₁ · m₂ / r²",
+      "Surface Gravity: g = G · M / R²",
+      "Orbital Velocity (circular): v_o = √(G · M / r)",
+      "Escape Velocity: v_e = √(2 · G · M / R) = √2 · v_o",
+      "Kepler's Third Law: T² = (4π² / GM) · r³"
+    ],
+    "latexFormulas": [
+      "F = G \\frac{m_1 m_2}{r^2}",
+      "U(r) = -\\frac{GMm}{r} \\quad \\text{and} \\quad v_e = \\sqrt{\\frac{2GM}{R}}",
+      "T^2 = \\frac{4\\pi^2}{GM} r^3"
+    ],
+    "keyFacts": [
+      "Gravitational constant G is universal across the cosmos; g varies with planet mass, radius, altitude, and depth.",
+      "Value of g decreases both with altitude above Earth's surface and with depth inside a uniform Earth (reaching 0 at the center).",
+      "Escape velocity from Earth's surface is about 11.2 km/s and does not depend on the spacecraft's mass or launch angle (neglecting air drag).",
+      "A geostationary satellite orbits above the equator with period T = 24 h at an altitude of about 35,786 km.",
+      "Gravitational force is always attractive and is the weakest of the four fundamental forces at atomic scales."
+    ],
+    "disordersOrMistakes": [
+      "Confusing G (6.674 × 10⁻¹¹ N·m²/kg²) with g (9.8 m/s²).",
+      "Thinking astronauts in the ISS experience zero gravity: gravity there is still ~90% of surface strength—they feel weightless because they are in continuous free fall.",
+      "Forgetting the negative sign in gravitational potential energy U = -GMm/r, which indicates a bound system.",
+      "Measuring r from the planet's surface instead of from the planet's center (r = R + h)."
+    ],
+    "relatedIds": ["phy_laws_of_motion", "phy_work_energy", "hum_scientific_revolution", "math_exponents"],
+    "mcqs": [
+      {
+        "question": "If the distance between two point masses is doubled while their masses remain constant, how does the gravitational force change?",
+        "options": ["4F", "2F", "F/2", "F/4"],
+        "correctIndex": 3,
+        "explanation": "Gravitational force obeys an inverse-square law (F ∝ 1/r²). Doubling r divides the force by 2² = 4."
+      },
+      {
+        "question": "Escape velocity from the surface of a planet depends on which pair of quantities?",
+        "options": [
+          "Projectile mass and planet radius",
+          "Planet mass and planet radius",
+          "Projectile mass and launch angle",
+          "Planet density and projectile mass"
+        ],
+        "correctIndex": 1,
+        "explanation": "Since v_e = √(2GM / R), the projectile's mass cancels out completely; escape velocity depends only on the planet's mass M and radius R."
+      },
+      {
+        "question": "By Kepler's Third Law, if a planet's average orbital radius around a star is 4 times larger than Earth's, how many times longer is its orbital period?",
+        "options": ["2 times", "4 times", "8 times", "64 times"],
+        "correctIndex": 2,
+        "explanation": "T² ∝ r³ ⇒ T₂ / T₁ = (r₂ / r₁)^(3/2) = 4^(3/2) = 8."
+      }
+    ],
+    "meta": {
+      "category": "Mechanics"
+    }
+  },
+  {
+    "id": "phy_work_energy",
+    "subject": "physics",
+    "title": "Work, Energy & Power",
+    "subtitle": "Energy transfer, conservation, and rate of doing work",
+    "tldr": "Work measures mechanical energy transferred by a force acting through a displacement, and power quantifies how quickly that transfer occurs.",
+    "iconKey": "flame",
+    "svgAsset": null,
+    "tags": ["Mechanics", "Energy", "Work", "Power", "Conservation"],
+    "levels": {
+      "eli5": "Energy is like money you can spend to make things happen. Kinetic energy is the energy of moving things, and potential energy is stored energy—like a roller coaster car waiting at the very top of the track. As the car drops, stored height energy turns into speed energy, and power simply measures how fast that trade happens.",
+      "ncert": "Work done by a constant force F producing displacement s at angle θ between them is W = F s cos θ, measured in joules (1 J = 1 N·m). Positive work adds kinetic energy, negative work (such as friction) removes it, and zero work occurs when F is perpendicular to displacement (cos 90° = 0). Kinetic energy is K = ½mv² and gravitational potential energy near Earth's surface is U = mgh. The Work-Energy Theorem states that net work done equals change in kinetic energy (W_net = ΔK). When only conservative forces act, total mechanical energy (K + U) stays constant. Power P = W/t = F·v measures the rate of energy transfer in watts (1 W = 1 J/s).",
+      "pro": "For a spatially varying force, work is defined by the line integral W = ∫ F · dr along the particle's path. A force field is conservative if and only if its curl vanishes (∇ × F = 0) or its closed-loop work is zero, guaranteeing a scalar potential function satisfying F = -∇U. Non-conservative dissipative forces such as kinetic friction convert ordered mechanical energy into disordered thermal energy, reducing mechanical energy by W_nc = Δ(K + U). Analyzing equilibrium points from U(x) yields stable equilibria where dU/dx = 0 and d²U/dx² > 0, and unstable equilibria where d²U/dx² < 0."
+    },
+    "flowsOrFormulas": [
+      "Work (constant force): W = F · s · cos(θ) (unit: joule, J)",
+      "Kinetic Energy: K = ½ · m · v² = p² / (2m)",
+      "Work-Energy Theorem: W_net = ΔK = K_final - K_initial",
+      "Mechanical Energy Conservation: K₁ + U₁ = K₂ + U₂ (conservative forces only)",
+      "Instantaneous Power: P = dW / dt = F · v"
+    ],
+    "latexFormulas": [
+      "W = \\int \\vec{F} \\cdot d\\vec{r} = F s \\cos\\theta",
+      "W_{\\text{net}} = \\Delta K = \\frac{1}{2}mv^2 - \\frac{1}{2}mu^2",
+      "P = \\frac{dW}{dt} = \\vec{F} \\cdot \\vec{v}"
+    ],
+    "keyFacts": [
+      "Work and energy are scalars measured in joules (1 J = 1 kg·m²/s²).",
+      "Doubling an object's speed quadruples its kinetic energy (K ∝ v²).",
+      "Centripetal force does zero work in uniform circular motion because it is always perpendicular to velocity.",
+      "Spring potential energy stored in an ideal Hookean spring is U = ½kx².",
+      "1 horsepower (mechanical) equals approximately 746 watts."
+    ],
+    "disordersOrMistakes": [
+      "Assuming carrying a suitcase horizontally at constant velocity does physics work against gravity—since F is vertical and s is horizontal, W_gravity = 0.",
+      "Forgetting the cos θ factor when force is angled relative to motion.",
+      "Applying K₁ + U₁ = K₂ + U₂ without subtracting energy lost to friction or air drag.",
+      "Confusing total energy (J) with power (W = J/s)."
+    ],
+    "relatedIds": ["phy_laws_of_motion", "phy_gravitation", "phy_ohms_law", "hum_industrial_revolution"],
+    "mcqs": [
+      {
+        "question": "What is the kinetic energy of a 2 kg ball moving at 3 m/s?",
+        "options": ["6 J", "9 J", "12 J", "18 J"],
+        "correctIndex": 1,
+        "explanation": "K = ½mv² = ½ × 2 × 3² = 9 J."
+      },
+      {
+        "question": "How much work is done by the centripetal force on a satellite completing one full circle at constant speed?",
+        "options": ["0 J", "Positive and constant", "Negative due to curvature", "Equal to mvr"],
+        "correctIndex": 0,
+        "explanation": "In uniform circular motion, centripetal force is always perpendicular to instantaneous displacement (θ = 90°), so cos 90° = 0 and W = 0 J."
+      },
+      {
+        "question": "A crane lifts a 500 N load vertically by 10 m in 25 seconds at steady speed. What is its average power output?",
+        "options": ["50 W", "125 W", "200 W", "500 W"],
+        "correctIndex": 2,
+        "explanation": "Work W = F × d = 500 × 10 = 5000 J. Power P = W / t = 5000 / 25 = 200 W."
+      }
+    ],
+    "meta": {
+      "category": "Mechanics"
+    }
+  }
+]
