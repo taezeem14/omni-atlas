@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" fill="none">
+  <defs>
+    <radialGradient id="bodyGlow" cx="50%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="shellGrad" x1="180" y1="24" x2="180" y2="610" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1E26" />
+      <stop offset="50%" stop-color="#15151B" />
+      <stop offset="100%" stop-color="#101014" />
+    </linearGradient>
+    <linearGradient id="organAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#6D28D9" stop-opacity="0.18" />
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle radial backdrop -->
+  <ellipse cx="180" cy="240" rx="150" ry="220" fill="url(#bodyGlow)" />
+
+  <!-- Grid reference lines -->
+  <line x1="180" y1="20" x2="180" y2="620" stroke="#27272A" stroke-width="1" stroke-dasharray="4 6" opacity="0.55" />
+  <line x1="36" y1="168" x2="324" y2="168" stroke="#27272A" stroke-width="1" stroke-dasharray="3 6" opacity="0.35" />
+  <line x1="36" y1="276" x2="324" y2="276" stroke="#27272A" stroke-width="1" stroke-dasharray="3 6" opacity="0.35" />
+  <line x1="36" y1="364" x2="324" y2="364" stroke="#27272A" stroke-width="1" stroke-dasharray="3 6" opacity="0.35" />
+
+  <!-- Human silhouette -->
+  <g stroke="#3F3F46" stroke-width="1.6" fill="url(#shellGrad)" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Head -->
+    <ellipse cx="180" cy="70" rx="34" ry="42" />
+    <!-- Neck -->
+    <path d="M164 109 L164 134 L196 134 L196 109 Z" />
+    <!-- Torso & Arms -->
+    <path d="M164 132
+             C134 136 104 146 92 174
+             L70 286
+             C66 306 60 326 62 342
+             C64 352 74 354 80 345
+             L94 300
+             L114 214
+             L122 214
+             L122 332
+             C122 356 128 378 134 396
+             L126 574
+             C126 592 136 604 150 604
+             C160 604 166 594 166 578
+             L174 422
+             L186 422
+             L194 578
+             C194 594 200 604 210 604
+             C224 604 234 592 234 574
+             L226 396
+             C232 378 238 356 238 332
+             L238 214
+             L246 214
+             L266 300
+             L280 345
+             C286 354 296 352 298 342
+             C300 326 294 306 290 286
+             L268 174
+             C256 146 226 136 196 132 Z" />
+  </g>
+
+  <!-- Ribcage subtle wireframe -->
+  <g stroke="#2E2E36" stroke-width="1.2" fill="none" opacity="0.9">
+    <path d="M138 172 Q180 184 222 172" />
+    <path d="M133 192 Q180 206 227 192" />
+    <path d="M132 212 Q180 228 228 212" />
+    <path d="M134 232 Q180 248 226 232" />
+    <path d="M139 252 Q180 266 221 252" />
+    <line x1="180" y1="158" x2="180" y2="254" stroke="#3F3F46" />
+  </g>
+
+  <!-- Spine / central neural axis -->
+  <path d="M180 96 L180 364" stroke="#8B5CF6" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.45" />
+
+  <!-- Brain -->
+  <g id="organ-brain">
+    <path d="M158 64 C156 48 168 40 180 42 C192 40 204 48 202 64 C205 74 196 84 180 82 C164 84 155 74 158 64 Z"
+          fill="url(#organAccent)" stroke="#A78BFA" stroke-width="1.4" />
+    <path d="M180 43 L180 81" stroke="#A78BFA" stroke-width="1" opacity="0.65" />
+    <path d="M165 56 Q173 60 179 54" stroke="#C4B5FD" stroke-width="1" opacity="0.6" />
+    <path d="M195 56 Q187 60 181 54" stroke="#C4B5FD" stroke-width="1" opacity="0.6" />
+    <path d="M164 69 Q172 66 179 72" stroke="#C4B5FD" stroke-width="1" opacity="0.55" />
+    <path d="M196 69 Q188 66 181 72" stroke="#C4B5FD" stroke-width="1" opacity="0.55" />
+  </g>
+
+  <!-- Trachea -->
+  <path d="M175 112 L175 170 M185 112 L185 170 M175 126 L185 126 M175 138 L185 138 M175 150 L185 150"
+        stroke="#71717A" stroke-width="1.3" opacity="0.7" />
+  <path d="M175 170 L160 190 M185 170 L200 190" stroke="#71717A" stroke-width="1.3" opacity="0.7" />
+
+  <!-- Lungs -->
+  <g id="organ-lungs">
+    <path d="M172 178 C154 172 138 190 137 218 C136 240 144 252 162 248 C172 246 175 234 175 214 Z"
+          fill="#38BDF8" fill-opacity="0.16" stroke="#7DD3FC" stroke-width="1.3" />
+    <path d="M188 178 C206 172 222 190 223 218 C224 240 216 252 198 248 C188 246 185 234 185 214 Z"
+          fill="#38BDF8" fill-opacity="0.16" stroke="#7DD3FC" stroke-width="1.3" />
+  </g>
+
+  <!-- Heart -->
+  <g id="organ-heart">
+    <path d="M184 202 C180 194 169 194 168 205 C167 218 184 232 184 232 C184 232 200 218 198 205 C197 195 188 195 184 202 Z"
+          fill="#F43F5E" fill-opacity="0.32" stroke="#FB7185" stroke-width="1.5" />
+    <path d="M182 195 L182 185 C182 180 189 180 190 186" stroke="#FB7185" stroke-width="1.3" fill="none" />
+  </g>
+
+  <!-- Liver -->
+  <g id="organ-liver">
+    <path d="M138 268 C144 254 178 254 196 264 C188 282 164 294 146 290 C138 288 135 276 138 268 Z"
+          fill="#F59E0B" fill-opacity="0.22" stroke="#FBBF24" stroke-width="1.3" />
+  </g>
+
+  <!-- Stomach -->
+  <g id="organ-stomach">
+    <path d="M188 268 C196 264 214 270 216 286 C218 302 204 316 188 312 C178 309 175 298 182 288 C186 282 184 272 188 268 Z"
+          fill="#10B981" fill-opacity="0.20" stroke="#34D399" stroke-width="1.3" />
+  </g>
+
+  <!-- Kidneys -->
+  <g id="organ-kidneys">
+    <path d="M156 306 C146 304 140 314 142 326 C144 338 154 342 160 334 C163 328 160 320 158 316 C158 312 160 308 156 306 Z"
+          fill="#8B5CF6" fill-opacity="0.26" stroke="#A78BFA" stroke-width="1.3" />
+    <path d="M204 306 C214 304 220 314 218 326 C216 338 206 342 200 334 C197 328 200 320 202 316 C202 312 200 308 204 306 Z"
+          fill="#8B5CF6" fill-opacity="0.26" stroke="#A78BFA" stroke-width="1.3" />
+    <path d="M158 328 Q166 350 174 374" stroke="#A78BFA" stroke-width="1.1" opacity="0.6" />
+    <path d="M202 328 Q194 350 186 374" stroke="#A78BFA" stroke-width="1.1" opacity="0.6" />
+  </g>
+
+  <!-- Subtle intestinal outline -->
+  <path d="M154 338 C166 330 194 330 206 338 C214 346 212 368 198 374 C184 378 162 378 152 368 C144 360 144 346 154 338 Z"
+        stroke="#3F3F46" stroke-width="1.1" fill="none" stroke-dasharray="3 3" opacity="0.65" />
+
+  <!-- Subtle femoral/tibial structural lines -->
+  <line x1="150" y1="418" x2="148" y2="572" stroke="#27272A" stroke-width="1.4" opacity="0.7" />
+  <line x1="210" y1="418" x2="212" y2="572" stroke="#27272A" stroke-width="1.4" opacity="0.7" />
+</svg>
