@@ -15,8 +15,51 @@ import '../humanities/timeline_screen.dart';
 import '../stem/formula_hub_screen.dart';
 import 'global_search_sheet.dart';
 
-class ExploreScreen extends ConsumerWidget {
+class ExploreScreen extends ConsumerStatefulWidget {
   const ExploreScreen({super.key});
+
+  @override
+  ConsumerState<ExploreScreen> createState() => _ExploreScreenState();
+}
+
+class _ExploreScreenState extends ConsumerState<ExploreScreen> {
+  final PageController _heroController = PageController(viewportFraction: 1.0);
+  int _heroPage = 0;
+
+  static const _weekdays = [
+    'Monday',
+    'Tuesday',
+    'Wednesday',
+    'Thursday',
+    'Friday',
+    'Saturday',
+    'Sunday',
+  ];
+  static const _months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec',
+  ];
+
+  @override
+  void dispose() {
+    _heroController.dispose();
+    super.dispose();
+  }
+
+  String _formattedDate() {
+    final now = DateTime.now();
+    return '${_weekdays[now.weekday - 1].toUpperCase()} · ${now.day} ${_months[now.month - 1].toUpperCase()}';
+  }
 
   Widget _destinationFor(SubjectType subject) => switch (subject) {
     SubjectType.biology => const BiologyCanvasScreen(),
@@ -30,7 +73,7 @@ class ExploreScreen extends ConsumerWidget {
   };
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final repo = ref.watch(topicRepositoryProvider);
     final onThisDayAsync = ref.watch(onThisDayProvider);
     final solvedMcqs = ref.watch(mcqProgressProvider);
@@ -53,18 +96,43 @@ class ExploreScreen extends ConsumerWidget {
         child: CustomScrollView(
           physics: const BouncingScrollPhysics(),
           slivers: [
-            // Apple Books–style Editorial Header
+            // Editorial Date + Masthead Header
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 14, 20, 14),
               sliver: SliverToBoxAdapter(
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Text(
-                      'OmniAtlas',
-                      style: Theme.of(context).textTheme.displaySmall,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            _formattedDate(),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppText.monoMeta(
+                              size: 10.5,
+                              weight: FontWeight.w600,
+                              letterSpacing: 0.7,
+                              color: AppColors.textMuted,
+                            ),
+                          ),
+                          const SizedBox(height: 3),
+                          Text(
+                            'OmniAtlas',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(
+                              context,
+                            ).textTheme.displaySmall?.copyWith(fontSize: 28),
+                          ),
+                        ],
+                      ),
                     ),
-                    const Spacer(),
+                    const SizedBox(width: 10),
+                    _MasteryPill(solved: solvedMcqs.length, total: totalMcqs),
+                    const SizedBox(width: 8),
                     _CircleIconButton(
                       icon: FontAwesomeIcons.magnifyingGlass,
                       onTap: () => showGlobalSearchSheet(context),
@@ -74,7 +142,7 @@ class ExploreScreen extends ConsumerWidget {
               ),
             ),
 
-            // Search Bar (iOS Spotlight style)
+            // Spotlight Search Bar
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
               sliver: SliverToBoxAdapter(
@@ -85,22 +153,44 @@ class ExploreScreen extends ConsumerWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 14),
                     decoration: BoxDecoration(
                       color: AppColors.surfaceElevated,
-                      borderRadius: BorderRadius.circular(11),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: AppColors.borderSubtle,
+                        width: 0.7,
+                      ),
                     ),
-                    child: const Row(
+                    child: Row(
                       children: [
-                        FaIcon(
+                        const FaIcon(
                           FontAwesomeIcons.magnifyingGlass,
-                          size: 14,
+                          size: 13.5,
                           color: AppColors.textMuted,
                         ),
-                        SizedBox(width: 10),
-                        Expanded(
+                        const SizedBox(width: 10),
+                        const Expanded(
                           child: Text(
                             'Search library & Wikipedia…',
                             style: TextStyle(
-                              fontSize: 15,
+                              fontSize: 14.5,
                               color: AppColors.textMuted,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 7,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.surfaceActive,
+                            borderRadius: BorderRadius.circular(6),
+                          ),
+                          child: Text(
+                            '⌘K',
+                            style: AppText.monoMeta(
+                              size: 10,
+                              color: AppColors.textSecondary,
+                              weight: FontWeight.w600,
                             ),
                           ),
                         ),
@@ -111,7 +201,7 @@ class ExploreScreen extends ConsumerWidget {
               ),
             ),
 
-            // Live Editorial Hero Card ("On This Day" from Wikipedia REST API)
+            // Swipeable Live Wikipedia "On This Day" Carousel
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
               sliver: SliverToBoxAdapter(
@@ -119,36 +209,80 @@ class ExploreScreen extends ConsumerWidget {
                   data: (events) {
                     if (events.isEmpty) {
                       return _OfflineSpotlightCard(
-                        topic: repo.getById('hum_scientific_revolution') ??
+                        topic:
+                            repo.getById('hum_scientific_revolution') ??
                             repo.allTopics.first,
                       );
                     }
-                    return _OnThisDayHeroCard(event: events.first);
+                    final slides = events.take(4).toList(growable: false);
+                    return Column(
+                      children: [
+                        SizedBox(
+                          height: 204,
+                          child: PageView.builder(
+                            controller: _heroController,
+                            itemCount: slides.length,
+                            onPageChanged: (i) =>
+                                setState(() => _heroPage = i),
+                            itemBuilder: (_, idx) =>
+                                _OnThisDayHeroCard(event: slides[idx]),
+                          ),
+                        ),
+                        if (slides.length > 1) ...[
+                          const SizedBox(height: 10),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: List.generate(slides.length, (i) {
+                              final active = i == _heroPage;
+                              return AnimatedContainer(
+                                duration: const Duration(milliseconds: 200),
+                                margin: const EdgeInsets.symmetric(
+                                  horizontal: 3,
+                                ),
+                                width: active ? 16 : 5,
+                                height: 5,
+                                decoration: BoxDecoration(
+                                  color: active
+                                      ? AppColors.textPrimary
+                                      : AppColors.textMuted.withValues(
+                                          alpha: 0.45,
+                                        ),
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.pill,
+                                  ),
+                                ),
+                              );
+                            }),
+                          ),
+                        ],
+                      ],
+                    );
                   },
                   loading: () => const _HeroSkeleton(),
                   error: (_, _) => _OfflineSpotlightCard(
-                    topic: repo.getById('hum_scientific_revolution') ??
+                    topic:
+                        repo.getById('hum_scientific_revolution') ??
                         repo.allTopics.first,
                   ),
                 ),
               ),
             ),
 
-            // Section: Quick Reference Strip
+            // Section: Essential Topics Strip
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
               sliver: SliverToBoxAdapter(
                 child: Row(
                   children: [
                     Text(
-                      'Essential Topics',
+                      'Essential Reading',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const Spacer(),
                     Text(
                       '$totalMcqs MCQs',
                       style: AppText.monoMeta(
-                        size: 12.5,
+                        size: 11.5,
                         color: AppColors.textMuted,
                       ),
                     ),
@@ -158,7 +292,7 @@ class ExploreScreen extends ConsumerWidget {
             ),
             SliverToBoxAdapter(
               child: SizedBox(
-                height: 118,
+                height: 132,
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -171,9 +305,9 @@ class ExploreScreen extends ConsumerWidget {
               ),
             ),
 
-            // Section: Subject Canvases (Linear / iOS Inset Grouped List)
+            // Section: Subject Canvases
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 26, 20, 10),
+              padding: const EdgeInsets.fromLTRB(20, 28, 20, 12),
               sliver: SliverToBoxAdapter(
                 child: Row(
                   children: [
@@ -184,13 +318,24 @@ class ExploreScreen extends ConsumerWidget {
                     const Spacer(),
                     GestureDetector(
                       onTap: () => ref.read(navIndexProvider.notifier).state = 1,
-                      child: const Text(
-                        'See all',
-                        style: TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w500,
-                          color: AppColors.link,
-                        ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'Browse all',
+                            style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.link,
+                            ),
+                          ),
+                          SizedBox(width: 4),
+                          FaIcon(
+                            FontAwesomeIcons.chevronRight,
+                            size: 10,
+                            color: AppColors.link,
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -201,7 +346,7 @@ class ExploreScreen extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
               sliver: SliverToBoxAdapter(
                 child: GroupedCard(
-                  dividerIndent: 64,
+                  dividerIndent: 62,
                   children: [
                     for (final subject in SubjectType.values)
                       _SubjectRow(
@@ -221,7 +366,7 @@ class ExploreScreen extends ConsumerWidget {
               ),
             ),
 
-            // Progress Footnote Row
+            // Practice CTA Row
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
               sliver: SliverToBoxAdapter(
@@ -230,27 +375,31 @@ class ExploreScreen extends ConsumerWidget {
                   child: Container(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 16,
-                      vertical: 14,
+                      vertical: 15,
                     ),
                     decoration: BoxDecoration(
                       color: AppColors.surface,
                       borderRadius: BorderRadius.circular(AppRadius.md),
+                      border: Border.all(
+                        color: AppColors.borderSubtle,
+                        width: 0.7,
+                      ),
                     ),
                     child: Row(
                       children: [
                         const SubjectIconTile(
                           icon: FontAwesomeIcons.bolt,
-                          color: AppColors.link,
-                          size: 30,
+                          color: Color(0xFF2563EB),
+                          size: 32,
                           iconSize: 14,
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: 13),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Text(
-                                'Practice with Live Trivia',
+                                'Daily Live Trivia',
                                 style: TextStyle(
                                   fontSize: 14.5,
                                   fontWeight: FontWeight.w600,
@@ -258,9 +407,9 @@ class ExploreScreen extends ConsumerWidget {
                                 ),
                               ),
                               Text(
-                                '${solvedMcqs.length} of $totalMcqs offline questions mastered',
+                                'Open Trivia DB · ${solvedMcqs.length}/$totalMcqs offline mastered',
                                 style: AppText.monoMeta(
-                                  size: 12,
+                                  size: 11.5,
                                   color: AppColors.textMuted,
                                 ),
                               ),
@@ -269,7 +418,7 @@ class ExploreScreen extends ConsumerWidget {
                         ),
                         const FaIcon(
                           FontAwesomeIcons.chevronRight,
-                          size: 12,
+                          size: 11,
                           color: AppColors.textMuted,
                         ),
                       ],
@@ -280,6 +429,45 @@ class ExploreScreen extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _MasteryPill extends StatelessWidget {
+  const _MasteryPill({required this.solved, required this.total});
+
+  final int solved;
+  final int total;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 36,
+      padding: const EdgeInsets.symmetric(horizontal: 11),
+      decoration: BoxDecoration(
+        color: AppColors.surfaceElevated,
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+        border: Border.all(color: AppColors.borderSubtle, width: 0.7),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const FaIcon(
+            FontAwesomeIcons.fire,
+            size: 12,
+            color: AppColors.warning,
+          ),
+          const SizedBox(width: 6),
+          Text(
+            '$solved/$total',
+            style: AppText.monoMeta(
+              size: 11.5,
+              color: AppColors.textPrimary,
+              weight: FontWeight.w600,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -298,12 +486,13 @@ class _CircleIconButton extends StatelessWidget {
       child: Container(
         width: 36,
         height: 36,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           color: AppColors.surfaceElevated,
           shape: BoxShape.circle,
+          border: Border.all(color: AppColors.borderSubtle, width: 0.7),
         ),
         child: Center(
-          child: FaIcon(icon, size: 14, color: AppColors.textPrimary),
+          child: FaIcon(icon, size: 13.5, color: AppColors.textPrimary),
         ),
       ),
     );
@@ -348,10 +537,10 @@ class _OnThisDayHeroCard extends ConsumerWidget {
         showOneGoSheet(context, item);
       },
       child: Container(
-        height: 186,
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(AppRadius.lg),
+          border: Border.all(color: AppColors.borderSubtle, width: 0.8),
         ),
         clipBehavior: Clip.antiAlias,
         child: Stack(
@@ -363,14 +552,16 @@ class _OnThisDayHeroCard extends ConsumerWidget {
                 fit: BoxFit.cover,
                 errorBuilder: (_, _, _) => const SizedBox.shrink(),
               ),
-            Container(
+            DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
+                  stops: const [0.0, 0.42, 1.0],
                   colors: [
-                    Colors.black.withValues(alpha: 0.25),
-                    Colors.black.withValues(alpha: 0.88),
+                    Colors.black.withValues(alpha: 0.16),
+                    Colors.black.withValues(alpha: 0.56),
+                    Colors.black.withValues(alpha: 0.93),
                   ],
                 ),
               ),
@@ -395,10 +586,10 @@ class _OnThisDayHeroCard extends ConsumerWidget {
                       Text(
                         'ON THIS DAY · ${event.year}',
                         style: AppText.monoMeta(
-                          size: 11,
-                          color: AppColors.textPrimary.withValues(alpha: 0.85),
+                          size: 10.5,
+                          color: Colors.white.withValues(alpha: 0.88),
                           weight: FontWeight.w600,
-                          letterSpacing: 0.5,
+                          letterSpacing: 0.7,
                         ),
                       ),
                     ],
@@ -410,23 +601,42 @@ class _OnThisDayHeroCard extends ConsumerWidget {
                         : 'Historical Milestone',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 21,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.5,
+                    style: AppText.display(
+                      size: 22,
+                      weight: FontWeight.w800,
                       color: Colors.white,
+                      letterSpacing: -0.6,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 5),
                   Text(
                     event.text,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: Colors.white.withValues(alpha: 0.82),
-                      height: 1.38,
+                    style: AppText.editorial(
+                      size: 14,
+                      color: Colors.white.withValues(alpha: 0.86),
+                      height: 1.35,
                     ),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Text(
+                        'Read summary',
+                        style: AppText.monoMeta(
+                          size: 11,
+                          color: AppColors.link,
+                          weight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      const FaIcon(
+                        FontAwesomeIcons.arrowRight,
+                        size: 10,
+                        color: AppColors.link,
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -453,6 +663,7 @@ class _OfflineSpotlightCard extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(AppRadius.lg),
+          border: Border.all(color: AppColors.borderSubtle, width: 0.8),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -461,35 +672,34 @@ class _OfflineSpotlightCard extends StatelessWidget {
               icon: resolveAppIcon(topic.iconKey),
               color: tint,
               size: 36,
-              iconSize: 17,
+              iconSize: 16,
             ),
             const SizedBox(height: 14),
             Text(
               'FEATURED REFERENCE',
               style: AppText.monoMeta(
-                size: 11,
+                size: 10.5,
                 color: AppColors.textMuted,
                 weight: FontWeight.w600,
-                letterSpacing: 0.5,
+                letterSpacing: 0.7,
               ),
             ),
             const SizedBox(height: 4),
             Text(
               topic.title,
-              style: const TextStyle(
-                fontSize: 21,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.5,
-                color: AppColors.textPrimary,
+              style: AppText.display(
+                size: 22,
+                weight: FontWeight.w800,
+                letterSpacing: -0.6,
               ),
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 6),
             Text(
               topic.tldr,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 13.5,
+              style: AppText.editorial(
+                size: 14.5,
                 color: AppColors.textSecondary,
                 height: 1.4,
               ),
@@ -507,31 +717,31 @@ class _HeroSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 186,
+      height: 204,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppRadius.lg),
+        border: Border.all(color: AppColors.borderSubtle, width: 0.8),
       ),
-      child: const Column(
+      child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.end,
         children: [
           Text(
-            'LOADING TODAY IN HISTORY…',
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.5,
+            'SYNCING WIKIPEDIA FEED',
+            style: AppText.monoMeta(
+              size: 10.5,
+              weight: FontWeight.w600,
+              letterSpacing: 0.7,
               color: AppColors.textMuted,
             ),
           ),
-          SizedBox(height: 6),
+          const SizedBox(height: 6),
           Text(
-            'Fetching live Wikipedia feed',
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w600,
+            'On This Day in History',
+            style: AppText.display(
+              size: 20,
               color: AppColors.textSecondary,
             ),
           ),
@@ -541,52 +751,98 @@ class _HeroSkeleton extends StatelessWidget {
   }
 }
 
-class _QuickTopicCard extends StatelessWidget {
+class _QuickTopicCard extends ConsumerWidget {
   const _QuickTopicCard({required this.topic});
 
   final TopicItem topic;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final tint = AppColors.subjectTint(topic.subject);
+    final wikiQuery = topic.title.replaceAll('Human ', '');
+    final thumbUrl = ref.watch(wikiSummaryProvider(wikiQuery)).valueOrNull?.thumbnailUrl;
+
     return GestureDetector(
       onTap: () => showOneGoSheet(context, topic),
       child: Container(
-        width: 162,
-        padding: const EdgeInsets.all(14),
+        width: 174,
         decoration: BoxDecoration(
           color: AppColors.surface,
           borderRadius: BorderRadius.circular(AppRadius.md),
+          border: Border.all(color: AppColors.borderSubtle, width: 0.7),
         ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        clipBehavior: Clip.antiAlias,
+        child: Stack(
+          fit: StackFit.expand,
           children: [
-            SubjectIconTile(
-              icon: resolveAppIcon(topic.iconKey),
-              color: tint,
-              size: 28,
-              iconSize: 13,
-            ),
-            const Spacer(),
-            Text(
-              topic.title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                letterSpacing: -0.2,
-                color: AppColors.textPrimary,
+            if (thumbUrl != null)
+              Opacity(
+                opacity: 0.28,
+                child: Image.network(
+                  thumbUrl,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => const SizedBox.shrink(),
+                ),
+              ),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    AppColors.surface.withValues(alpha: 0.35),
+                    AppColors.surface.withValues(alpha: 0.96),
+                  ],
+                ),
               ),
             ),
-            const SizedBox(height: 2),
-            Text(
-              topic.subjectType.label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 11.5,
-                color: AppColors.textMuted,
+            Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      SubjectIconTile(
+                        icon: resolveAppIcon(topic.iconKey),
+                        color: tint,
+                        size: 28,
+                        iconSize: 12.5,
+                      ),
+                      const Spacer(),
+                      Text(
+                        '${topic.mcqs.length}Q',
+                        style: AppText.monoMeta(
+                          size: 10.5,
+                          color: AppColors.textMuted,
+                          weight: FontWeight.w600,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const Spacer(),
+                  Text(
+                    topic.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.display(
+                      size: 14.5,
+                      weight: FontWeight.w700,
+                      letterSpacing: -0.25,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    topic.subjectType.label.toUpperCase(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppText.monoMeta(
+                      size: 9.5,
+                      color: AppColors.textMuted,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
+                ],
               ),
             ),
           ],
@@ -612,13 +868,13 @@ class _SubjectRow extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
         child: Row(
           children: [
             SubjectIconTile(
               icon: resolveAppIcon(subject.iconKey),
               color: AppColors.subjectTint(subject.id),
-              size: 32,
+              size: 34,
               iconSize: 15,
             ),
             const SizedBox(width: 14),
@@ -629,7 +885,7 @@ class _SubjectRow extends StatelessWidget {
                   Text(
                     subject.label,
                     style: const TextStyle(
-                      fontSize: 15.5,
+                      fontSize: 15,
                       fontWeight: FontWeight.w600,
                       letterSpacing: -0.2,
                       color: AppColors.textPrimary,
@@ -647,12 +903,16 @@ class _SubjectRow extends StatelessWidget {
             ),
             Text(
               '$count',
-              style: AppText.monoMeta(size: 13, color: AppColors.textMuted),
+              style: AppText.monoMeta(
+                size: 12.5,
+                color: AppColors.textMuted,
+                weight: FontWeight.w500,
+              ),
             ),
             const SizedBox(width: 8),
             const FaIcon(
               FontAwesomeIcons.chevronRight,
-              size: 12,
+              size: 11,
               color: AppColors.textMuted,
             ),
           ],

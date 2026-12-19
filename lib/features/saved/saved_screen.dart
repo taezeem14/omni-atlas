@@ -24,6 +24,10 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
     final depth = ref.watch(depthLevelProvider);
     final solved = ref.watch(mcqProgressProvider);
     final wikiService = ref.watch(wikiServiceProvider);
+    final totalMcqs = repo.totalMcqCount;
+    final pct = totalMcqs == 0
+        ? 0.0
+        : (solved.length / totalMcqs).clamp(0.0, 1.0);
 
     final savedTopics = bookmarks
         .map(repo.getById)
@@ -36,8 +40,77 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
           padding: const EdgeInsets.fromLTRB(20, 14, 20, 32),
           physics: const BouncingScrollPhysics(),
           children: [
+            Text(
+              'YOUR LIBRARY',
+              style: AppText.monoMeta(
+                size: 10.5,
+                weight: FontWeight.w600,
+                letterSpacing: 0.7,
+                color: AppColors.textMuted,
+              ),
+            ),
+            const SizedBox(height: 3),
             Text('Saved', style: Theme.of(context).textTheme.displaySmall),
-            const SizedBox(height: 20),
+            const SizedBox(height: 18),
+
+            // Mastery Progress Card
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                border: Border.all(color: AppColors.borderSubtle, width: 0.7),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text(
+                        'MCQ MASTERY',
+                        style: AppText.monoMeta(
+                          size: 10.5,
+                          weight: FontWeight.w600,
+                          letterSpacing: 0.65,
+                          color: AppColors.textMuted,
+                        ),
+                      ),
+                      const Spacer(),
+                      Text(
+                        '${(pct * 100).round()}%',
+                        style: AppText.monoMeta(
+                          size: 13,
+                          weight: FontWeight.w700,
+                          color: AppColors.textPrimary,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                    child: LinearProgressIndicator(
+                      value: pct == 0 ? 0.015 : pct,
+                      minHeight: 5,
+                      backgroundColor: AppColors.surfaceElevated,
+                      valueColor: const AlwaysStoppedAnimation<Color>(
+                        AppColors.primary,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '${solved.length} of $totalMcqs offline exam questions completed',
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      color: AppColors.textMuted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const SizedBox(height: 24),
 
             // Bookmarks
             Text(
@@ -47,30 +120,27 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
             const SizedBox(height: 10),
             if (savedTopics.isEmpty)
               Container(
-                padding: const EdgeInsets.all(22),
+                padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
                   color: AppColors.surface,
                   borderRadius: BorderRadius.circular(AppRadius.md),
+                  border: Border.all(color: AppColors.borderSubtle, width: 0.7),
                 ),
-                child: const Column(
+                child: Column(
                   children: [
-                    FaIcon(
+                    const FaIcon(
                       FontAwesomeIcons.bookmark,
-                      size: 22,
+                      size: 20,
                       color: AppColors.textMuted,
                     ),
-                    SizedBox(height: 10),
+                    const SizedBox(height: 10),
                     Text(
                       'No bookmarks yet',
-                      style: TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.textPrimary,
-                      ),
+                      style: AppText.display(size: 15, weight: FontWeight.w700),
                     ),
-                    SizedBox(height: 4),
-                    Text(
-                      'Bookmark any topic inside the reader sheet to pin it here for instant revision.',
+                    const SizedBox(height: 4),
+                    const Text(
+                      'Tap the bookmark button in any reader sheet to save topics for quick revision.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 13,
@@ -145,7 +215,6 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
 
             const SizedBox(height: 28),
 
-            // Preferences (iOS Settings grouped list)
             Text('PREFERENCES', style: Theme.of(context).textTheme.labelSmall),
             const SizedBox(height: 10),
             GroupedCard(
@@ -227,7 +296,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                   child: Row(
                     children: [
                       const Text(
-                        'Offline MCQs Mastered',
+                        'Typography',
                         style: TextStyle(
                           fontSize: 15,
                           color: AppColors.textPrimary,
@@ -235,10 +304,10 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                       ),
                       const Spacer(),
                       Text(
-                        '${solved.length} / ${repo.totalMcqCount}',
+                        'Jakarta · Inter · Newsreader',
                         style: AppText.monoMeta(
-                          size: 14,
-                          color: AppColors.textSecondary,
+                          size: 11,
+                          color: AppColors.textMuted,
                         ),
                       ),
                     ],
@@ -275,7 +344,7 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
                         Text(
                           '${wikiService.cachedEntryCount} saved',
                           style: AppText.monoMeta(
-                            size: 13.5,
+                            size: 12.5,
                             color: AppColors.textMuted,
                           ),
                         ),
@@ -289,8 +358,8 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
             const SizedBox(height: 24),
             Center(
               child: Text(
-                'OmniAtlas v2.0 · Offline + Wikipedia + Open Trivia DB',
-                style: AppText.monoMeta(size: 11.5, color: AppColors.textMuted),
+                'OmniAtlas v2.1 · Offline + Wikipedia + Open Trivia DB',
+                style: AppText.monoMeta(size: 11, color: AppColors.textMuted),
               ),
             ),
           ],

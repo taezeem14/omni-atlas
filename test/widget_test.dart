@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:omni_atlas/core/data/topic_repository.dart';
 import 'package:omni_atlas/core/models/topic_model.dart';
 import 'package:omni_atlas/core/services/wiki_service.dart';
@@ -15,6 +16,7 @@ void main() {
   testWidgets('OmniAtlas v2 shell renders Explore, tabs, and Canvases', (
     WidgetTester tester,
   ) async {
+    GoogleFonts.config.allowRuntimeFetching = false;
     tester.view.physicalSize = const Size(430, 980);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
@@ -38,6 +40,7 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
           topicRepositoryProvider.overrideWithValue(repo),
           onThisDayProvider.overrideWith((_) async => const <OnThisDayEvent>[]),
+          wikiSummaryProvider.overrideWith((_, _) async => null),
         ],
         child: const OmniAtlasApp(),
       ),

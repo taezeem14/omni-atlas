@@ -10,7 +10,7 @@ import '../home/explore_screen.dart';
 import '../quiz/live_quiz_screen.dart';
 import '../saved/saved_screen.dart';
 
-/// Native 4-tab OLED app shell inspired by Apple Books & Linear Mobile.
+/// Native 4-tab OLED app shell with crisp indicator pills and hairline top edge.
 class AppShell extends ConsumerWidget {
   const AppShell({super.key});
 
@@ -37,13 +37,13 @@ class AppShell extends ConsumerWidget {
       ),
       bottomNavigationBar: Container(
         decoration: const BoxDecoration(
-          color: Color(0xFF0A0A0C),
+          color: Color(0xF50A0A0C),
           border: Border(top: BorderSide(color: AppColors.border, width: 0.5)),
         ),
         child: SafeArea(
           top: false,
           child: SizedBox(
-            height: 60,
+            height: 62,
             child: Row(
               children: List.generate(_tabs.length, (i) {
                 final tab = _tabs[i];
@@ -64,8 +64,21 @@ class AppShell extends ConsumerWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        FaIcon(tab.icon, size: 18, color: color),
-                        const SizedBox(height: 5),
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 180),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 4,
+                          ),
+                          decoration: BoxDecoration(
+                            color: selected
+                                ? Colors.white.withValues(alpha: 0.1)
+                                : Colors.transparent,
+                            borderRadius: BorderRadius.circular(AppRadius.pill),
+                          ),
+                          child: FaIcon(tab.icon, size: 16, color: color),
+                        ),
+                        const SizedBox(height: 3),
                         Text(
                           tab.label,
                           style: TextStyle(

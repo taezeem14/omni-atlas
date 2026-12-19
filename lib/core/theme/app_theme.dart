@@ -1,28 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-/// OmniAtlas Design System — Apple Books / Linear / Raycast Dark OLED.
-/// Zero purple glows, zero nested bordered card soup.
+/// OmniAtlas v2.1 Design System — Apple Books / Linear / Raycast Dark OLED.
+/// Typography pairing:
+///   • Display & UI Titles : Plus Jakarta Sans
+///   • Body Copy           : Inter
+///   • Editorial Prose     : Newsreader
+///   • Data / Meta / Codes : JetBrains Mono (tabular-nums)
 abstract final class AppColors {
   // Pure neutral dark surfaces (OLED-friendly)
   static const Color background = Color(0xFF000000);
-  static const Color surface = Color(0xFF111113);
-  static const Color surfaceElevated = Color(0xFF1A1A1E);
-  static const Color surfaceActive = Color(0xFF26262B);
+  static const Color surface = Color(0xFF101012);
+  static const Color surfaceElevated = Color(0xFF18181B);
+  static const Color surfaceActive = Color(0xFF242429);
 
-  // Subtle hairlines (iOS / Linear style)
-  static const Color border = Color(0x1FFFFFFF); // ~12% white
-  static const Color borderStrong = Color(0x33FFFFFF); // ~20% white
+  // Subtle machined rim highlights & hairlines
+  static const Color border = Color(0x1CFFFFFF); // ~11% white
+  static const Color borderSubtle = Color(0x12FFFFFF); // ~7% white
+  static const Color borderStrong = Color(0x2EFFFFFF); // ~18% white
 
   // Typography hierarchy
   static const Color textPrimary = Color(0xFFF5F5F7);
-  static const Color textSecondary = Color(0xFF98989F);
-  static const Color textMuted = Color(0xFF63636A);
+  static const Color textSecondary = Color(0xFFA1A1AA);
+  static const Color textMuted = Color(0xFF6B6B73);
 
   // Crisp monochrome primary + restrained Apple/Linear link blue
   static const Color primary = Color(0xFFFFFFFF);
   static const Color onPrimary = Color(0xFF000000);
-  static const Color link = Color(0xFF3B82F6);
+  static const Color link = Color(0xFF60A5FA);
   static const Color linkSoft = Color(0x1F3B82F6);
 
   // Semantic feedback states
@@ -72,22 +78,54 @@ abstract final class AppColors {
 
 abstract final class AppRadius {
   static const double xs = 6;
-  static const double sm = 8;
-  static const double md = 12;
-  static const double lg = 16;
-  static const double xl = 22;
+  static const double sm = 9;
+  static const double md = 14;
+  static const double lg = 18;
+  static const double xl = 24;
   static const double pill = 999;
 }
 
 abstract final class AppText {
   static const List<FontFeature> tabular = [FontFeature.tabularFigures()];
 
+  /// Sharp geometric headings (Plus Jakarta Sans).
+  static TextStyle display({
+    double size = 30,
+    FontWeight weight = FontWeight.w700,
+    Color color = AppColors.textPrimary,
+    double letterSpacing = -0.9,
+    double height = 1.12,
+  }) => GoogleFonts.plusJakartaSans(
+    fontSize: size,
+    fontWeight: weight,
+    color: color,
+    letterSpacing: letterSpacing,
+    height: height,
+  );
+
+  /// Refined editorial serif prose for reading TL;DRs & Wikipedia extracts.
+  static TextStyle editorial({
+    double size = 16.5,
+    FontWeight weight = FontWeight.w400,
+    Color color = AppColors.textPrimary,
+    double height = 1.52,
+    FontStyle style = FontStyle.normal,
+  }) => GoogleFonts.newsreader(
+    fontSize: size,
+    fontWeight: weight,
+    fontStyle: style,
+    color: color,
+    height: height,
+    letterSpacing: -0.1,
+  );
+
+  /// Crisp technical monospace for atomic numbers, years, telemetry & tags.
   static TextStyle monoMeta({
     double size = 12,
     Color color = AppColors.textSecondary,
     FontWeight weight = FontWeight.w500,
     double letterSpacing = 0.0,
-  }) => TextStyle(
+  }) => GoogleFonts.jetBrainsMono(
     fontSize: size,
     color: color,
     fontWeight: weight,
@@ -112,14 +150,13 @@ abstract final class AppTheme {
       surfaceContainer: AppColors.surfaceElevated,
       surfaceContainerHigh: AppColors.surfaceActive,
       outline: AppColors.border,
-      outlineVariant: AppColors.border,
+      outlineVariant: AppColors.borderSubtle,
       error: AppColors.danger,
       onError: AppColors.textPrimary,
     );
 
-    final baseText = Typography.material2021().white.apply(
-      bodyColor: AppColors.textPrimary,
-      displayColor: AppColors.textPrimary,
+    final interBase = GoogleFonts.interTextTheme(
+      Typography.material2021().white,
     );
 
     return ThemeData(
@@ -130,94 +167,85 @@ abstract final class AppTheme {
       canvasColor: AppColors.background,
       dividerColor: AppColors.border,
       splashFactory: InkSparkle.splashFactory,
-      textTheme: baseText.copyWith(
-        displaySmall: const TextStyle(
-          fontSize: 30,
-          fontWeight: FontWeight.w700,
-          letterSpacing: -0.9,
-          color: AppColors.textPrimary,
-          height: 1.15,
+      textTheme: interBase.copyWith(
+        displaySmall: AppText.display(
+          size: 31,
+          weight: FontWeight.w800,
+          letterSpacing: -1.0,
         ),
-        headlineMedium: const TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.w700,
-          letterSpacing: -0.6,
-          color: AppColors.textPrimary,
-          height: 1.2,
+        headlineMedium: AppText.display(
+          size: 24,
+          weight: FontWeight.w700,
+          letterSpacing: -0.65,
         ),
-        headlineSmall: const TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w700,
-          letterSpacing: -0.4,
-          color: AppColors.textPrimary,
-          height: 1.25,
+        headlineSmall: AppText.display(
+          size: 20,
+          weight: FontWeight.w700,
+          letterSpacing: -0.45,
         ),
-        titleLarge: const TextStyle(
-          fontSize: 17,
-          fontWeight: FontWeight.w600,
+        titleLarge: AppText.display(
+          size: 17.5,
+          weight: FontWeight.w700,
           letterSpacing: -0.3,
-          color: AppColors.textPrimary,
-          height: 1.3,
         ),
-        titleMedium: const TextStyle(
+        titleMedium: GoogleFonts.inter(
           fontSize: 15,
           fontWeight: FontWeight.w600,
           letterSpacing: -0.2,
           color: AppColors.textPrimary,
           height: 1.3,
         ),
-        bodyLarge: const TextStyle(
+        bodyLarge: GoogleFonts.inter(
           fontSize: 15.5,
           fontWeight: FontWeight.w400,
           color: AppColors.textPrimary,
-          height: 1.55,
+          height: 1.56,
         ),
-        bodyMedium: const TextStyle(
+        bodyMedium: GoogleFonts.inter(
           fontSize: 14,
           fontWeight: FontWeight.w400,
           color: AppColors.textSecondary,
-          height: 1.48,
+          height: 1.5,
         ),
-        bodySmall: const TextStyle(
+        bodySmall: GoogleFonts.inter(
           fontSize: 12.5,
           fontWeight: FontWeight.w400,
           color: AppColors.textMuted,
           height: 1.35,
         ),
-        labelLarge: const TextStyle(
+        labelLarge: GoogleFonts.inter(
           fontSize: 13.5,
           fontWeight: FontWeight.w600,
           color: AppColors.textPrimary,
         ),
-        labelMedium: const TextStyle(
+        labelMedium: GoogleFonts.inter(
           fontSize: 12,
           fontWeight: FontWeight.w500,
           color: AppColors.textSecondary,
         ),
-        labelSmall: const TextStyle(
-          fontSize: 11.5,
-          fontWeight: FontWeight.w600,
-          letterSpacing: 0.3,
+        labelSmall: AppText.monoMeta(
+          size: 10.5,
+          weight: FontWeight.w600,
+          letterSpacing: 0.7,
           color: AppColors.textMuted,
         ),
       ),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: AppColors.background,
         foregroundColor: AppColors.textPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        systemOverlayStyle: SystemUiOverlayStyle(
+        systemOverlayStyle: const SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
           statusBarIconBrightness: Brightness.light,
           systemNavigationBarColor: AppColors.background,
           systemNavigationBarIconBrightness: Brightness.light,
         ),
-        titleTextStyle: TextStyle(
-          fontSize: 18,
-          fontWeight: FontWeight.w700,
-          letterSpacing: -0.4,
-          color: AppColors.textPrimary,
+        titleTextStyle: AppText.display(
+          size: 19,
+          weight: FontWeight.w700,
+          letterSpacing: -0.45,
         ),
       ),
       dividerTheme: const DividerThemeData(
@@ -226,7 +254,7 @@ abstract final class AppTheme {
         space: 0.5,
       ),
       bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: AppColors.surface,
+        backgroundColor: AppColors.background,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.xl)),
@@ -257,8 +285,19 @@ class SubjectIconTile extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(size * 0.25),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [
+            Color.lerp(color, Colors.white, 0.14)!,
+            color,
+          ],
+        ),
+        borderRadius: BorderRadius.circular(size * 0.27),
+        border: Border.all(
+          color: Colors.white.withValues(alpha: 0.16),
+          width: 0.5,
+        ),
       ),
       child: Center(
         child: Icon(icon, size: iconSize, color: Colors.white),
@@ -267,7 +306,7 @@ class SubjectIconTile extends StatelessWidget {
   }
 }
 
-/// Reusable iOS/Linear grouped inset container with single subtle surface.
+/// Reusable machined dark aluminum grouped inset card with 0.5px rim highlight.
 class GroupedCard extends StatelessWidget {
   const GroupedCard({
     super.key,
@@ -287,6 +326,7 @@ class GroupedCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppRadius.md),
+        border: Border.all(color: AppColors.borderSubtle, width: 0.7),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(

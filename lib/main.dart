@@ -12,8 +12,9 @@ import 'features/shell/app_shell.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Keep font resolution offline-safe while live data APIs enrich content asynchronously.
-  GoogleFonts.config.allowRuntimeFetching = false;
+  // Download and persistently cache Plus Jakarta Sans, Inter, Newsreader,
+  // and JetBrains Mono on first online launch; gracefully falls back offline.
+  GoogleFonts.config.allowRuntimeFetching = true;
 
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,

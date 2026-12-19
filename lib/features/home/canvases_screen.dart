@@ -56,10 +56,26 @@ class CanvasesScreen extends ConsumerWidget {
           physics: const BouncingScrollPhysics(),
           children: [
             Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(
-                  'Canvases',
-                  style: Theme.of(context).textTheme.displaySmall,
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'REFERENCE LIBRARY',
+                      style: AppText.monoMeta(
+                        size: 10.5,
+                        weight: FontWeight.w600,
+                        letterSpacing: 0.7,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      'Canvases',
+                      style: Theme.of(context).textTheme.displaySmall,
+                    ),
+                  ],
                 ),
                 const Spacer(),
                 GestureDetector(
@@ -67,14 +83,18 @@ class CanvasesScreen extends ConsumerWidget {
                   child: Container(
                     width: 36,
                     height: 36,
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       color: AppColors.surfaceElevated,
                       shape: BoxShape.circle,
+                      border: Border.all(
+                        color: AppColors.borderSubtle,
+                        width: 0.7,
+                      ),
                     ),
                     child: const Center(
                       child: FaIcon(
                         FontAwesomeIcons.magnifyingGlass,
-                        size: 14,
+                        size: 13.5,
                         color: AppColors.textPrimary,
                       ),
                     ),
@@ -82,11 +102,33 @@ class CanvasesScreen extends ConsumerWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 6),
-            Text(
-              '${repo.totalCount} curated topics across 6 subjects, enriched live via Wikipedia.',
-              style: Theme.of(context).textTheme.bodyMedium,
+            const SizedBox(height: 18),
+
+            // Linear/Stripe-style compact metrics strip
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 14),
+              decoration: BoxDecoration(
+                color: AppColors.surface,
+                borderRadius: BorderRadius.circular(AppRadius.md),
+                border: Border.all(color: AppColors.borderSubtle, width: 0.7),
+              ),
+              child: Row(
+                children: [
+                  _MetricCell(value: '${repo.totalCount}', label: 'TOPICS'),
+                  Container(width: 0.5, height: 28, color: AppColors.border),
+                  _MetricCell(
+                    value: '${repo.totalMcqCount}',
+                    label: 'MCQS',
+                  ),
+                  Container(width: 0.5, height: 28, color: AppColors.border),
+                  _MetricCell(
+                    value: '${SubjectType.values.length}',
+                    label: 'CANVASES',
+                  ),
+                ],
+              ),
             ),
+
             const SizedBox(height: 24),
 
             Text(
@@ -140,6 +182,41 @@ class CanvasesScreen extends ConsumerWidget {
   }
 }
 
+class _MetricCell extends StatelessWidget {
+  const _MetricCell({required this.value, required this.label});
+
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: Column(
+        children: [
+          Text(
+            value,
+            style: AppText.display(
+              size: 20,
+              weight: FontWeight.w800,
+              letterSpacing: -0.5,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            style: AppText.monoMeta(
+              size: 9.5,
+              color: AppColors.textMuted,
+              letterSpacing: 0.7,
+              weight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _CanvasRow extends StatelessWidget {
   const _CanvasRow({
     required this.subject,
@@ -165,7 +242,7 @@ class _CanvasRow extends StatelessWidget {
               icon: resolveAppIcon(subject.iconKey),
               color: AppColors.subjectTint(subject.id),
               size: 40,
-              iconSize: 18,
+              iconSize: 17,
             ),
             const SizedBox(width: 14),
             Expanded(
@@ -174,18 +251,17 @@ class _CanvasRow extends StatelessWidget {
                 children: [
                   Text(
                     subject.label,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
+                    style: AppText.display(
+                      size: 15.5,
+                      weight: FontWeight.w700,
                       letterSpacing: -0.25,
-                      color: AppColors.textPrimary,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     detail,
                     style: const TextStyle(
-                      fontSize: 13,
+                      fontSize: 12.5,
                       color: AppColors.textMuted,
                     ),
                   ),
@@ -194,12 +270,12 @@ class _CanvasRow extends StatelessWidget {
             ),
             Text(
               '$count',
-              style: AppText.monoMeta(size: 13, color: AppColors.textMuted),
+              style: AppText.monoMeta(size: 12.5, color: AppColors.textMuted),
             ),
             const SizedBox(width: 8),
             const FaIcon(
               FontAwesomeIcons.chevronRight,
-              size: 12,
+              size: 11,
               color: AppColors.textMuted,
             ),
           ],
