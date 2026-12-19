@@ -3,7 +3,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/topic_repository.dart';
 import '../models/topic_model.dart';
+import '../services/trivia_service.dart';
 import '../services/tts_service.dart';
+import '../services/wiki_service.dart';
 
 /// Overridden in `main()` after SharedPreferences initializes.
 final sharedPreferencesProvider = Provider<SharedPreferences>((ref) {
@@ -21,6 +23,33 @@ final ttsServiceProvider = Provider<TtsService>((ref) {
   ref.onDispose(service.dispose);
   return service;
 });
+
+/// Live Wikipedia REST API v1 + MediaWiki Search client with local caching.
+final wikiServiceProvider = Provider<WikiService>((ref) {
+  final prefs = ref.watch(sharedPreferencesProvider);
+  return WikiService(prefs: prefs);
+});
+
+/// Live Open Trivia DB quiz client.
+final triviaServiceProvider = Provider<TriviaService>((ref) {
+  return TriviaService();
+});
+
+/// Cached Wikipedia summary lookup for any topic title.
+final wikiSummaryProvider = FutureProvider.family<WikiSummary?, String>((
+  ref,
+  title,
+) async {
+  return ref.watch(wikiServiceProvider).fetchSummary(title);
+});
+
+/// Live historical "On This Day" feed from Wikipedia for the Explore hero card.
+final onThisDayProvider = FutureProvider<List<OnThisDayEvent>>((ref) async {
+  return ref.watch(wikiServiceProvider).fetchOnThisDay();
+});
+
+/// Active bottom-navigation tab index.
+final navIndexProvider = StateProvider<int>((ref) => 0);
 
 /// Active TTS topic ID so only the currently spoken topic shows "Stop".
 final speakingTopicIdProvider = StateProvider<String?>((ref) => null);
@@ -93,9 +122,6 @@ class McqProgressNotifier extends Notifier<Set<String>> {
     final prefs = ref.read(sharedPreferencesProvider);
     await prefs.setStringList(_prefKey, updated.toList(growable: false));
   }
-
-  bool isSolved(String topicId, int index) =>
-      state.contains(keyFor(topicId, index));
 }
 
 final mcqProgressProvider =

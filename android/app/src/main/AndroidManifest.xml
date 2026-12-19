@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Required for live Wikipedia REST API & Open Trivia DB quiz enrichment -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+
     <application
         android:label="OmniAtlas"
         android:name="${applicationName}"

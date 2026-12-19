@@ -1,54 +1,54 @@
 import 'package:flutter/widgets.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-/// Maps JSON `iconKey` strings to crisp Lucide icons.
+/// Maps JSON `iconKey` strings and subject identifiers to crisp Font Awesome icons.
 IconData resolveAppIcon(String key) => switch (key) {
   // Subjects
-  'heart_pulse' => LucideIcons.heartPulse,
-  'atom' => LucideIcons.atom,
-  'zap' => LucideIcons.zap,
-  'sigma' => LucideIcons.sigma,
-  'landmark' => LucideIcons.landmark,
-  'cpu' => LucideIcons.cpu,
+  'heart_pulse' => FontAwesomeIcons.heartPulse,
+  'atom' => FontAwesomeIcons.atom,
+  'zap' => FontAwesomeIcons.bolt,
+  'sigma' => FontAwesomeIcons.squareRootVariable,
+  'landmark' => FontAwesomeIcons.landmark,
+  'cpu' => FontAwesomeIcons.microchip,
 
   // Biology
-  'brain' => LucideIcons.brain,
-  'wind' => LucideIcons.wind,
-  'heart' => LucideIcons.heart,
-  'shield' => LucideIcons.shield,
-  'flame' => LucideIcons.flame,
-  'droplets' => LucideIcons.droplets,
+  'brain' => FontAwesomeIcons.brain,
+  'wind' => FontAwesomeIcons.lungs,
+  'heart' => FontAwesomeIcons.heartPulse,
+  'shield' => FontAwesomeIcons.shieldHalved,
+  'flame' => FontAwesomeIcons.fireFlameCurved,
+  'droplets' => FontAwesomeIcons.droplet,
 
   // Chemistry
-  'flask_conical' => LucideIcons.flaskConical,
-  'link_2' => LucideIcons.link2,
+  'flask_conical' => FontAwesomeIcons.flask,
+  'link_2' => FontAwesomeIcons.link,
 
   // Physics
-  'activity' => LucideIcons.activity,
-  'sun' => LucideIcons.sun,
-  'gauge' => LucideIcons.gauge,
-  'orbit' => LucideIcons.orbit,
+  'activity' => FontAwesomeIcons.gaugeHigh,
+  'sun' => FontAwesomeIcons.sun,
+  'gauge' => FontAwesomeIcons.tachographDigital,
+  'orbit' => FontAwesomeIcons.earthAmericas,
 
   // Math
-  'triangle' => LucideIcons.triangle,
-  'box' => LucideIcons.box,
-  'compass' => LucideIcons.compass,
-  'superscript' => LucideIcons.superscript,
-  'list_ordered' => LucideIcons.listOrdered,
+  'triangle' => FontAwesomeIcons.drawPolygon,
+  'box' => FontAwesomeIcons.cube,
+  'compass' => FontAwesomeIcons.compassDrafting,
+  'superscript' => FontAwesomeIcons.superscript,
+  'list_ordered' => FontAwesomeIcons.arrowDown19,
 
   // Humanities
-  'columns_2' => LucideIcons.columns2,
-  'telescope' => LucideIcons.telescope,
-  'factory' => LucideIcons.factory,
-  'shield_alert' => LucideIcons.shieldAlert,
-  'flag' => LucideIcons.flag,
+  'columns_2' => FontAwesomeIcons.monument,
+  'telescope' => FontAwesomeIcons.satellite,
+  'factory' => FontAwesomeIcons.industry,
+  'shield_alert' => FontAwesomeIcons.shield,
+  'flag' => FontAwesomeIcons.flag,
 
   // CS & Languages
-  'binary' => LucideIcons.binary,
-  'layers' => LucideIcons.layers,
-  'globe' => LucideIcons.globe,
-  'book_open' => LucideIcons.bookOpen,
-  'message_square' => LucideIcons.messageSquare,
+  'binary' => FontAwesomeIcons.code,
+  'layers' => FontAwesomeIcons.layerGroup,
+  'globe' => FontAwesomeIcons.globe,
+  'book_open' => FontAwesomeIcons.bookOpen,
+  'message_square' => FontAwesomeIcons.comments,
 
-  _ => LucideIcons.sparkles,
+  _ => FontAwesomeIcons.compass,
 };

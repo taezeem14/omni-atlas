@@ -7,12 +7,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'core/data/topic_repository.dart';
 import 'core/state/app_providers.dart';
 import 'core/theme/app_theme.dart';
-import 'features/home/home_screen.dart';
+import 'features/shell/app_shell.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Strictly offline-first: never block or fail on runtime font downloads.
+  // Keep font resolution offline-safe while live data APIs enrich content asynchronously.
   GoogleFonts.config.allowRuntimeFetching = false;
 
   await SystemChrome.setPreferredOrientations([
@@ -24,7 +24,7 @@ Future<void> main() async {
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.light,
-      systemNavigationBarColor: AppColors.background,
+      systemNavigationBarColor: Color(0xFF0A0A0C),
       systemNavigationBarIconBrightness: Brightness.light,
     ),
   );
@@ -53,7 +53,7 @@ class OmniAtlasApp extends StatelessWidget {
       title: 'OmniAtlas',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark(),
-      home: const HomeScreen(),
+      home: const AppShell(),
     );
   }
 }

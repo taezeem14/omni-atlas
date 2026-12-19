@@ -6,12 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:omni_atlas/core/data/topic_repository.dart';
 import 'package:omni_atlas/core/models/topic_model.dart';
+import 'package:omni_atlas/core/services/wiki_service.dart';
 import 'package:omni_atlas/core/state/app_providers.dart';
 import 'package:omni_atlas/main.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('OmniAtlas Home Hub renders all 6 subject canvases', (
+  testWidgets('OmniAtlas v2 shell renders Explore, tabs, and Canvases', (
     WidgetTester tester,
   ) async {
     tester.view.physicalSize = const Size(430, 980);
@@ -36,6 +37,7 @@ void main() {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
           topicRepositoryProvider.overrideWithValue(repo),
+          onThisDayProvider.overrideWith((_) async => const <OnThisDayEvent>[]),
         ],
         child: const OmniAtlasApp(),
       ),
@@ -43,18 +45,19 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('OmniAtlas'), findsOneWidget);
+    expect(find.text('Explore'), findsOneWidget);
+    expect(find.text('Canvases'), findsAtLeastNWidgets(1));
+    expect(find.text('Quiz'), findsOneWidget);
+    expect(find.text('Saved'), findsOneWidget);
+
+    // Navigate to Canvases tab and verify all 6 subjects render.
+    await tester.tap(find.text('Canvases').last);
+    await tester.pumpAndSettle();
+
     expect(find.text('Biology'), findsOneWidget);
     expect(find.text('Chemistry'), findsOneWidget);
     expect(find.text('Physics'), findsOneWidget);
     expect(find.text('Mathematics'), findsOneWidget);
-
-    await tester.scrollUntilVisible(
-      find.text('CS & Languages'),
-      200,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.pumpAndSettle();
-
     expect(find.text('History & Geo'), findsOneWidget);
     expect(find.text('CS & Languages'), findsOneWidget);
   });
