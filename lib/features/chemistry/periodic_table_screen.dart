@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../core/models/topic_model.dart';
 import '../../core/state/app_providers.dart';
@@ -37,21 +37,19 @@ class _PeriodicTableScreenState extends ConsumerState<PeriodicTableScreen> {
     final repo = ref.watch(topicRepositoryProvider);
     final chemTopics = repo.getBySubject(SubjectType.chemistry.id);
 
-    final elements =
-        chemTopics.where((t) => t.atomicNumber != null).toList()
-          ..sort((a, b) => a.atomicNumber!.compareTo(b.atomicNumber!));
+    final elements = chemTopics.where((t) => t.atomicNumber != null).toList()
+      ..sort((a, b) => a.atomicNumber!.compareTo(b.atomicNumber!));
     final concepts = chemTopics
         .where((t) => t.atomicNumber == null)
         .toList(growable: false);
 
-    // Map period-group coordinates to element for an authentic 18-column grid.
     final gridMap = <String, TopicItem>{
       for (final el in elements)
         if (el.period != null && el.group != null)
           '${el.period}_${el.group}': el,
     };
 
-    final filteredElements = _selectedCategory == 'all'
+    final filtered = _selectedCategory == 'all'
         ? elements
         : elements
               .where((e) => e.category == _selectedCategory)
@@ -59,12 +57,12 @@ class _PeriodicTableScreenState extends ConsumerState<PeriodicTableScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Chemistry Lab'),
+        title: const Text('Chemistry'),
         actions: [
           IconButton(
-            tooltip: 'Search topics',
+            tooltip: 'Search',
             onPressed: () => showGlobalSearchSheet(context),
-            icon: const Icon(LucideIcons.search, size: 19),
+            icon: const FaIcon(FontAwesomeIcons.magnifyingGlass, size: 16),
           ),
           const SizedBox(width: 4),
         ],
@@ -74,9 +72,8 @@ class _PeriodicTableScreenState extends ConsumerState<PeriodicTableScreen> {
           padding: const EdgeInsets.only(bottom: 32),
           physics: const BouncingScrollPhysics(),
           children: [
-            // Category filter strip
             SizedBox(
-              height: 40,
+              height: 34,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -86,65 +83,61 @@ class _PeriodicTableScreenState extends ConsumerState<PeriodicTableScreen> {
                 itemBuilder: (context, idx) {
                   final cat = _categories[idx];
                   final selected = cat == _selectedCategory;
-                  final dotColor = cat == 'all'
-                      ? AppColors.accentBright
-                      : AppColors.elementCategoryColor(cat);
                   final label = cat == 'all'
-                      ? 'All Elements'
+                      ? 'All'
                       : AppColors.elementCategoryLabel(cat);
-
-                  return ChoiceChip(
-                    selected: selected,
-                    showCheckmark: false,
-                    avatar: Container(
-                      width: 8,
-                      height: 8,
-                      decoration: BoxDecoration(
-                        color: dotColor,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    label: Text(label),
-                    onSelected: (_) {
+                  return GestureDetector(
+                    onTap: () {
                       HapticFeedback.selectionClick();
                       setState(() => _selectedCategory = cat);
                     },
-                    selectedColor: AppColors.surfaceElevated,
-                    backgroundColor: AppColors.surface,
-                    side: BorderSide(
-                      color: selected
-                          ? dotColor.withValues(alpha: 0.7)
-                          : AppColors.border,
-                    ),
-                    labelStyle: TextStyle(
-                      fontSize: 12,
-                      fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                      color: selected
-                          ? AppColors.textPrimary
-                          : AppColors.textSecondary,
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 140),
+                      padding: const EdgeInsets.symmetric(horizontal: 13),
+                      decoration: BoxDecoration(
+                        color: selected
+                            ? AppColors.primary
+                            : AppColors.surfaceElevated,
+                        borderRadius: BorderRadius.circular(AppRadius.pill),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (cat != 'all') ...[
+                            Container(
+                              width: 7,
+                              height: 7,
+                              decoration: BoxDecoration(
+                                color: AppColors.elementCategoryColor(cat),
+                                shape: BoxShape.circle,
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                          ],
+                          Text(
+                            label,
+                            style: TextStyle(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                              color: selected
+                                  ? AppColors.onPrimary
+                                  : AppColors.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   );
                 },
               ),
             ),
 
-            const SizedBox(height: 16),
-
-            // Authentic Scrollable 18-Column Periodic Table (Periods 1–4, H–Ca)
+            const SizedBox(height: 18),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Row(
-                children: [
-                  Text(
-                    'PERIODIC TABLE · H TO CA (1–20)',
-                    style: Theme.of(context).textTheme.labelSmall,
-                  ),
-                  const Spacer(),
-                  const Text(
-                    'Scroll ↔',
-                    style: TextStyle(fontSize: 11, color: AppColors.textMuted),
-                  ),
-                ],
+              child: Text(
+                'PERIODIC TABLE · H TO CA',
+                style: Theme.of(context).textTheme.labelSmall,
               ),
             ),
             const SizedBox(height: 10),
@@ -154,7 +147,6 @@ class _PeriodicTableScreenState extends ConsumerState<PeriodicTableScreen> {
               decoration: BoxDecoration(
                 color: AppColors.surface,
                 borderRadius: BorderRadius.circular(AppRadius.lg),
-                border: Border.all(color: AppColors.border),
               ),
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
@@ -162,14 +154,13 @@ class _PeriodicTableScreenState extends ConsumerState<PeriodicTableScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Group headers 1..18
                     Row(
-                      children: List.generate(18, (colIdx) {
+                      children: List.generate(18, (col) {
                         return Container(
                           width: 52,
                           margin: const EdgeInsets.only(right: 4, bottom: 6),
                           child: Text(
-                            '${colIdx + 1}',
+                            '${col + 1}',
                             textAlign: TextAlign.center,
                             style: AppText.monoMeta(
                               size: 10,
@@ -179,26 +170,76 @@ class _PeriodicTableScreenState extends ConsumerState<PeriodicTableScreen> {
                         );
                       }),
                     ),
-                    // Periods 1..4
                     for (var period = 1; period <= 4; period++)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 4),
                         child: Row(
-                          children: List.generate(18, (colIdx) {
-                            final group = colIdx + 1;
-                            final el = gridMap['${period}_$group'];
+                          children: List.generate(18, (col) {
+                            final el = gridMap['${period}_${col + 1}'];
                             if (el == null) {
                               return const SizedBox(width: 56, height: 60);
                             }
                             final matches =
                                 _selectedCategory == 'all' ||
                                 el.category == _selectedCategory;
+                            final tint = AppColors.elementCategoryColor(
+                              el.category,
+                            );
                             return Padding(
                               padding: const EdgeInsets.only(right: 4),
-                              child: _PeriodicTile(
-                                element: el,
-                                highlighted: matches,
-                                onTap: () => showOneGoSheet(context, el),
+                              child: AnimatedOpacity(
+                                duration: const Duration(milliseconds: 160),
+                                opacity: matches ? 1 : 0.2,
+                                child: GestureDetector(
+                                  onTap: () => showOneGoSheet(context, el),
+                                  child: Container(
+                                    width: 52,
+                                    height: 60,
+                                    padding: const EdgeInsets.all(5),
+                                    decoration: BoxDecoration(
+                                      color: tint.withValues(alpha: 0.14),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Text(
+                                          '${el.atomicNumber}',
+                                          style: AppText.monoMeta(
+                                            size: 9,
+                                            color: tint,
+                                            weight: FontWeight.w600,
+                                          ),
+                                        ),
+                                        Center(
+                                          child: Text(
+                                            el.elementSymbol ?? '',
+                                            style: const TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.w700,
+                                              color: AppColors.textPrimary,
+                                              height: 1.0,
+                                            ),
+                                          ),
+                                        ),
+                                        Center(
+                                          child: Text(
+                                            el.title,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              fontSize: 7.5,
+                                              color: AppColors.textSecondary,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
                               ),
                             );
                           }),
@@ -209,281 +250,152 @@ class _PeriodicTableScreenState extends ConsumerState<PeriodicTableScreen> {
               ),
             ),
 
-            const SizedBox(height: 22),
-
-            // Core Reaction Concepts
             if (concepts.isNotEmpty) ...[
+              const SizedBox(height: 24),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
-                  'CORE REACTION CONCEPTS',
+                  'CORE CONCEPTS',
                   style: Theme.of(context).textTheme.labelSmall,
                 ),
               ),
               const SizedBox(height: 10),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
+                child: GroupedCard(
+                  dividerIndent: 58,
                   children: [
-                    for (var i = 0; i < concepts.length; i++) ...[
-                      _ConceptCard(
-                        topic: concepts[i],
-                        onTap: () => showOneGoSheet(context, concepts[i]),
+                    for (final c in concepts)
+                      InkWell(
+                        onTap: () => showOneGoSheet(context, c),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 12,
+                          ),
+                          child: Row(
+                            children: [
+                              SubjectIconTile(
+                                icon: resolveAppIcon(c.iconKey),
+                                color: AppColors.subjectTint('chemistry'),
+                                size: 32,
+                                iconSize: 14,
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      c.title,
+                                      style: const TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w600,
+                                        color: AppColors.textPrimary,
+                                      ),
+                                    ),
+                                    Text(
+                                      c.tldr,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 12.5,
+                                        color: AppColors.textMuted,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const FaIcon(
+                                FontAwesomeIcons.chevronRight,
+                                size: 11,
+                                color: AppColors.textMuted,
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
-                      if (i < concepts.length - 1) const SizedBox(height: 10),
-                    ],
                   ],
                 ),
               ),
-              const SizedBox(height: 22),
             ],
 
-            // Quick Element Index Grid (Filtered)
+            const SizedBox(height: 24),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(
-                'ELEMENT INDEX (${filteredElements.length})',
+                'ELEMENTS (${filtered.length})',
                 style: Theme.of(context).textTheme.labelSmall,
               ),
             ),
             const SizedBox(height: 10),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: GridView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 8,
-                  crossAxisSpacing: 8,
-                  childAspectRatio: 2.35,
-                ),
-                itemCount: filteredElements.length,
-                itemBuilder: (context, idx) {
-                  final el = filteredElements[idx];
-                  final tint = AppColors.elementCategoryColor(el.category);
-                  return InkWell(
-                    borderRadius: BorderRadius.circular(AppRadius.md),
-                    onTap: () => showOneGoSheet(context, el),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 10,
-                      ),
-                      decoration: BoxDecoration(
-                        color: AppColors.surface,
-                        borderRadius: BorderRadius.circular(AppRadius.md),
-                        border: Border.all(color: AppColors.border),
-                      ),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 34,
-                            height: 34,
-                            decoration: BoxDecoration(
-                              color: tint.withValues(alpha: 0.14),
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: tint.withValues(alpha: 0.4),
-                              ),
-                            ),
-                            child: Center(
-                              child: Text(
-                                el.elementSymbol ?? '',
-                                style: AppText.monoMeta(
-                                  size: 13.5,
-                                  color: tint,
-                                  weight: FontWeight.w700,
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  el.title,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.textPrimary,
-                                  ),
-                                ),
-                                Text(
-                                  '#${el.atomicNumber} · ${el.atomicMass ?? ''} u',
-                                  style: AppText.monoMeta(
-                                    size: 10.5,
-                                    color: AppColors.textMuted,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _PeriodicTile extends StatelessWidget {
-  const _PeriodicTile({
-    required this.element,
-    required this.highlighted,
-    required this.onTap,
-  });
-
-  final TopicItem element;
-  final bool highlighted;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final tint = AppColors.elementCategoryColor(element.category);
-
-    return AnimatedOpacity(
-      duration: const Duration(milliseconds: 180),
-      opacity: highlighted ? 1.0 : 0.22,
-      child: InkWell(
-        borderRadius: BorderRadius.circular(AppRadius.xs + 2),
-        onTap: onTap,
-        child: Container(
-          width: 52,
-          height: 60,
-          padding: const EdgeInsets.all(5),
-          decoration: BoxDecoration(
-            color: highlighted
-                ? tint.withValues(alpha: 0.11)
-                : AppColors.background,
-            borderRadius: BorderRadius.circular(AppRadius.xs + 2),
-            border: Border.all(
-              color: highlighted
-                  ? tint.withValues(alpha: 0.48)
-                  : AppColors.border,
-              width: 1,
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                '${element.atomicNumber}',
-                style: AppText.monoMeta(
-                  size: 9,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-              Center(
-                child: Text(
-                  element.elementSymbol ?? '',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.textPrimary,
-                    height: 1.0,
-                    fontFeatures: AppText.tabular,
-                  ),
-                ),
-              ),
-              Center(
-                child: Text(
-                  element.title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 7.5,
-                    color: AppColors.textMuted,
-                    height: 1.0,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ConceptCard extends StatelessWidget {
-  const _ConceptCard({required this.topic, required this.onTap});
-
-  final TopicItem topic;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(AppRadius.md),
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: AppColors.accentSoft,
-                borderRadius: BorderRadius.circular(AppRadius.sm),
-                border: Border.all(color: AppColors.accentBorder),
-              ),
-              child: Icon(
-                resolveAppIcon(topic.iconKey),
-                size: 18,
-                color: AppColors.accentBright,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: GroupedCard(
+                dividerIndent: 58,
                 children: [
-                  Text(
-                    topic.title,
-                    style: const TextStyle(
-                      fontSize: 14.5,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.textPrimary,
+                  for (final el in filtered)
+                    InkWell(
+                      onTap: () => showOneGoSheet(context, el),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 10,
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 34,
+                              height: 34,
+                              decoration: BoxDecoration(
+                                color: AppColors.elementCategoryColor(
+                                  el.category,
+                                ).withValues(alpha: 0.16),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  el.elementSymbol ?? '',
+                                  style: AppText.monoMeta(
+                                    size: 13.5,
+                                    color: AppColors.elementCategoryColor(
+                                      el.category,
+                                    ),
+                                    weight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                el.title,
+                                style: const TextStyle(
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColors.textPrimary,
+                                ),
+                              ),
+                            ),
+                            Text(
+                              '#${el.atomicNumber} · ${el.atomicMass ?? ''} u',
+                              style: AppText.monoMeta(
+                                size: 12.5,
+                                color: AppColors.textMuted,
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            const FaIcon(
+                              FontAwesomeIcons.chevronRight,
+                              size: 11,
+                              color: AppColors.textMuted,
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    topic.tldr,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 12.5,
-                      color: AppColors.textSecondary,
-                      height: 1.38,
-                    ),
-                  ),
                 ],
               ),
-            ),
-            const SizedBox(width: 6),
-            const Icon(
-              LucideIcons.chevronRight,
-              size: 16,
-              color: AppColors.textMuted,
             ),
           ],
         ),

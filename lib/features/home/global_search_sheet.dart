@@ -1,15 +1,18 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../core/models/topic_model.dart';
+import '../../core/services/wiki_service.dart';
 import '../../core/state/app_providers.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/app_icons.dart';
 import '../../core/widgets/one_go_sheet.dart';
 
-/// Opens the instant Ctrl+K style multi-subject search overlay.
+/// Instant hybrid search sheet: offline library + live Wikipedia search.
 Future<void> showGlobalSearchSheet(
   BuildContext context, {
   bool initialBookmarksOnly = false,
@@ -20,7 +23,7 @@ Future<void> showGlobalSearchSheet(
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    barrierColor: Colors.black.withValues(alpha: 0.78),
+    barrierColor: Colors.black.withValues(alpha: 0.72),
     builder: (_) =>
         GlobalSearchSheet(initialBookmarksOnly: initialBookmarksOnly),
   );
@@ -37,6 +40,9 @@ class GlobalSearchSheet extends ConsumerStatefulWidget {
 
 class _GlobalSearchSheetState extends ConsumerState<GlobalSearchSheet> {
   final TextEditingController _controller = TextEditingController();
+  Timer? _debounce;
+  List<WikiSearchHit> _wikiHits = const [];
+  bool _wikiLoading = false;
   late bool _bookmarksOnly;
   String? _subjectFilter;
 
@@ -48,8 +54,56 @@ class _GlobalSearchSheetState extends ConsumerState<GlobalSearchSheet> {
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _controller.dispose();
     super.dispose();
+  }
+
+  void _onQueryChanged(String value) {
+    setState(() {});
+    _debounce?.cancel();
+    if (value.trim().length < 2) {
+      setState(() {
+        _wikiHits = const [];
+        _wikiLoading = false;
+      });
+      return;
+    }
+    _debounce = Timer(const Duration(milliseconds: 350), () async {
+      if (!mounted) return;
+      setState(() => _wikiLoading = true);
+      final hits = await ref.read(wikiServiceProvider).searchArticles(value);
+      if (!mounted) return;
+      setState(() {
+        _wikiHits = hits;
+        _wikiLoading = false;
+      });
+    });
+  }
+
+  Future<void> _openWikiHit(WikiSearchHit hit) async {
+    HapticFeedback.lightImpact();
+    final summary = await ref
+        .read(wikiServiceProvider)
+        .fetchSummary(hit.title);
+    if (!mounted) return;
+    final topic =
+        summary?.toTopicItem() ??
+        TopicItem(
+          id: 'wiki_${hit.title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '_')}',
+          subject: 'humanities',
+          title: hit.title,
+          subtitle: 'Wikipedia Reference',
+          tldr: hit.snippet,
+          iconKey: 'globe',
+          levels: DepthLevels(
+            eli5: hit.snippet,
+            ncert: hit.snippet,
+            pro: hit.snippet,
+          ),
+        );
+    Navigator.of(context).pop();
+    showOneGoSheet(context, topic);
   }
 
   @override
@@ -58,15 +112,15 @@ class _GlobalSearchSheetState extends ConsumerState<GlobalSearchSheet> {
     final bookmarks = ref.watch(bookmarksProvider);
     final query = _controller.text;
 
-    var results = repo.search(query, subjectFilter: _subjectFilter);
+    var localResults = repo.search(query, subjectFilter: _subjectFilter);
     if (_bookmarksOnly) {
-      results = results
-          .where((topic) => bookmarks.contains(topic.id))
+      localResults = localResults
+          .where((t) => bookmarks.contains(t.id))
           .toList(growable: false);
     }
 
     return DraggableScrollableSheet(
-      initialChildSize: 0.9,
+      initialChildSize: 0.92,
       minChildSize: 0.6,
       maxChildSize: 0.96,
       expand: false,
@@ -77,18 +131,14 @@ class _GlobalSearchSheetState extends ConsumerState<GlobalSearchSheet> {
             borderRadius: BorderRadius.vertical(
               top: Radius.circular(AppRadius.xl),
             ),
-            border: Border(
-              top: BorderSide(color: AppColors.borderStrong),
-              left: BorderSide(color: AppColors.border),
-              right: BorderSide(color: AppColors.border),
-            ),
           ),
           child: Column(
             children: [
+              // Handle
               Padding(
-                padding: const EdgeInsets.only(top: 10, bottom: 6),
+                padding: const EdgeInsets.only(top: 10, bottom: 8),
                 child: Container(
-                  width: 38,
+                  width: 36,
                   height: 4,
                   decoration: BoxDecoration(
                     color: AppColors.borderStrong,
@@ -96,98 +146,114 @@ class _GlobalSearchSheetState extends ConsumerState<GlobalSearchSheet> {
                   ),
                 ),
               ),
+              // Spotlight Search Field
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 6, 16, 10),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: AppColors.surface,
-                    borderRadius: BorderRadius.circular(AppRadius.md),
-                    border: Border.all(color: AppColors.borderStrong),
-                  ),
-                  child: TextField(
-                    controller: _controller,
-                    autofocus: !widget.initialBookmarksOnly,
-                    onChanged: (_) => setState(() {}),
-                    style: const TextStyle(
-                      fontSize: 15,
-                      color: AppColors.textPrimary,
-                    ),
-                    decoration: InputDecoration(
-                      hintText: 'Search organs, elements, formulas, eras…',
-                      hintStyle: const TextStyle(
-                        color: AppColors.textMuted,
-                        fontSize: 14,
-                      ),
-                      prefixIcon: const Icon(
-                        LucideIcons.search,
-                        size: 18,
-                        color: AppColors.textMuted,
-                      ),
-                      suffixIcon: query.isNotEmpty
-                          ? IconButton(
-                              onPressed: () {
-                                _controller.clear();
-                                setState(() {});
-                              },
-                              icon: const Icon(
-                                LucideIcons.x,
-                                size: 16,
-                                color: AppColors.textSecondary,
+                padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        height: 42,
+                        decoration: BoxDecoration(
+                          color: AppColors.surfaceElevated,
+                          borderRadius: BorderRadius.circular(11),
+                        ),
+                        child: TextField(
+                          controller: _controller,
+                          autofocus: !widget.initialBookmarksOnly,
+                          onChanged: _onQueryChanged,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            color: AppColors.textPrimary,
+                          ),
+                          decoration: InputDecoration(
+                            hintText: 'Search library or any Wikipedia topic…',
+                            hintStyle: const TextStyle(
+                              color: AppColors.textMuted,
+                              fontSize: 14.5,
+                            ),
+                            prefixIcon: const Padding(
+                              padding: EdgeInsets.only(left: 12, right: 8),
+                              child: FaIcon(
+                                FontAwesomeIcons.magnifyingGlass,
+                                size: 14,
+                                color: AppColors.textMuted,
                               ),
-                            )
-                          : null,
-                      border: InputBorder.none,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 14,
+                            ),
+                            prefixIconConstraints: const BoxConstraints(
+                              minWidth: 34,
+                              minHeight: 34,
+                            ),
+                            suffixIcon: query.isNotEmpty
+                                ? IconButton(
+                                    onPressed: () {
+                                      _controller.clear();
+                                      _onQueryChanged('');
+                                    },
+                                    icon: const FaIcon(
+                                      FontAwesomeIcons.circleXmark,
+                                      size: 15,
+                                      color: AppColors.textMuted,
+                                    ),
+                                  )
+                                : null,
+                            border: InputBorder.none,
+                            contentPadding: const EdgeInsets.symmetric(
+                              vertical: 10,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                    const SizedBox(width: 10),
+                    GestureDetector(
+                      onTap: () => Navigator.of(context).pop(),
+                      child: const Text(
+                        'Cancel',
+                        style: TextStyle(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.link,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
 
-              // Filter chips row
+              // Filter Strip
               SizedBox(
-                height: 36,
+                height: 32,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   physics: const BouncingScrollPhysics(),
                   children: [
                     _FilterPill(
-                      label: 'Saved (${bookmarks.length})',
-                      icon: LucideIcons.bookmark,
-                      selected: _bookmarksOnly,
-                      onTap: () {
-                        HapticFeedback.selectionClick();
-                        setState(() => _bookmarksOnly = !_bookmarksOnly);
-                      },
+                      label: 'All',
+                      selected: _subjectFilter == null && !_bookmarksOnly,
+                      onTap: () => setState(() {
+                        _subjectFilter = null;
+                        _bookmarksOnly = false;
+                      }),
                     ),
                     const SizedBox(width: 8),
                     _FilterPill(
-                      label: 'All',
-                      selected: _subjectFilter == null && !_bookmarksOnly,
-                      onTap: () {
-                        HapticFeedback.selectionClick();
-                        setState(() {
-                          _subjectFilter = null;
-                          _bookmarksOnly = false;
-                        });
-                      },
+                      label: 'Saved',
+                      selected: _bookmarksOnly,
+                      onTap: () =>
+                          setState(() => _bookmarksOnly = !_bookmarksOnly),
                     ),
                     for (final s in SubjectType.values) ...[
                       const SizedBox(width: 8),
                       _FilterPill(
                         label: s.label.split(' ').first,
                         selected: _subjectFilter == s.id,
-                        onTap: () {
-                          HapticFeedback.selectionClick();
-                          setState(() {
-                            _subjectFilter = _subjectFilter == s.id
-                                ? null
-                                : s.id;
-                          });
-                        },
+                        onTap: () => setState(
+                          () => _subjectFilter = _subjectFilter == s.id
+                              ? null
+                              : s.id,
+                        ),
                       ),
                     ],
                   ],
@@ -195,80 +261,189 @@ class _GlobalSearchSheetState extends ConsumerState<GlobalSearchSheet> {
               ),
 
               const SizedBox(height: 10),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Row(
-                  children: [
-                    Text(
-                      '${results.length} ${results.length == 1 ? 'RESULT' : 'RESULTS'}',
-                      style: Theme.of(context).textTheme.labelSmall,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 8),
-              const Divider(height: 1),
+              const Divider(height: 0.5),
 
               Expanded(
-                child: results.isEmpty
-                    ? Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(32),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                _bookmarksOnly
-                                    ? LucideIcons.bookmark
-                                    : LucideIcons.searchX,
-                                size: 32,
-                                color: AppColors.textMuted,
-                              ),
-                              const SizedBox(height: 12),
-                              Text(
-                                _bookmarksOnly
-                                    ? 'No bookmarked topics yet'
-                                    : 'No matches found',
-                                style: const TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.textPrimary,
-                                ),
-                              ),
-                              const SizedBox(height: 4),
-                              Text(
-                                _bookmarksOnly
-                                    ? 'Tap the bookmark icon inside any topic sheet to pin it here for offline revision.'
-                                    : 'Try searching by symbol (Fe, Na, O), organ, formula, or year.',
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  fontSize: 13,
-                                  color: AppColors.textMuted,
-                                ),
-                              ),
-                            ],
+                child: ListView(
+                  controller: scrollController,
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
+                  physics: const BouncingScrollPhysics(),
+                  children: [
+                    // Local Offline Matches
+                    Text(
+                      'LIBRARY (${localResults.length})',
+                      style: Theme.of(context).textTheme.labelSmall,
+                    ),
+                    const SizedBox(height: 8),
+                    if (localResults.isEmpty)
+                      const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 14),
+                        child: Text(
+                          'No matching offline topics.',
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            color: AppColors.textMuted,
                           ),
                         ),
                       )
-                    : ListView.separated(
-                        controller: scrollController,
-                        padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
-                        physics: const BouncingScrollPhysics(),
-                        itemCount: results.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 8),
-                        itemBuilder: (context, index) {
-                          final topic = results[index];
-                          final isSaved = bookmarks.contains(topic.id);
-                          return _SearchResultRow(
-                            topic: topic,
-                            isSaved: isSaved,
-                            onTap: () {
-                              Navigator.of(context).pop();
-                              showOneGoSheet(context, topic);
-                            },
-                          );
-                        },
+                    else
+                      GroupedCard(
+                        dividerIndent: 58,
+                        children: [
+                          for (final topic in localResults)
+                            InkWell(
+                              onTap: () {
+                                Navigator.of(context).pop();
+                                showOneGoSheet(context, topic);
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 11,
+                                ),
+                                child: Row(
+                                  children: [
+                                    SubjectIconTile(
+                                      icon: resolveAppIcon(topic.iconKey),
+                                      color: AppColors.subjectTint(
+                                        topic.subject,
+                                      ),
+                                      size: 32,
+                                      iconSize: 14,
+                                    ),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            topic.title,
+                                            style: const TextStyle(
+                                              fontSize: 14.5,
+                                              fontWeight: FontWeight.w600,
+                                              color: AppColors.textPrimary,
+                                            ),
+                                          ),
+                                          Text(
+                                            topic.tldr,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              fontSize: 12.5,
+                                              color: AppColors.textMuted,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    const FaIcon(
+                                      FontAwesomeIcons.chevronRight,
+                                      size: 11,
+                                      color: AppColors.textMuted,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
+
+                    // Live Wikipedia Results
+                    if (query.trim().length >= 2) ...[
+                      const SizedBox(height: 22),
+                      Row(
+                        children: [
+                          Text(
+                            'WIKIPEDIA LIVE',
+                            style: Theme.of(context).textTheme.labelSmall,
+                          ),
+                          const SizedBox(width: 8),
+                          if (_wikiLoading)
+                            const SizedBox(
+                              width: 11,
+                              height: 11,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 1.5,
+                                color: AppColors.textMuted,
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      if (!_wikiLoading && _wikiHits.isEmpty)
+                        const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12),
+                          child: Text(
+                            'No live Wikipedia hits (or device is offline).',
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: AppColors.textMuted,
+                            ),
+                          ),
+                        )
+                      else if (_wikiHits.isNotEmpty)
+                        GroupedCard(
+                          dividerIndent: 52,
+                          children: [
+                            for (final hit in _wikiHits)
+                              InkWell(
+                                onTap: () => _openWikiHit(hit),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 11,
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      const SubjectIconTile(
+                                        icon: FontAwesomeIcons.wikipediaW,
+                                        color: Color(0xFF2C2C30),
+                                        size: 30,
+                                        iconSize: 13,
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              hit.title,
+                                              style: const TextStyle(
+                                                fontSize: 14.5,
+                                                fontWeight: FontWeight.w600,
+                                                color: AppColors.textPrimary,
+                                              ),
+                                            ),
+                                            Text(
+                                              hit.snippet,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                fontSize: 12,
+                                                color: AppColors.textMuted,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(width: 6),
+                                      const FaIcon(
+                                        FontAwesomeIcons.arrowUpRightFromSquare,
+                                        size: 11,
+                                        color: AppColors.link,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                    ],
+                  ],
+                ),
               ),
             ],
           ),
@@ -283,166 +458,30 @@ class _FilterPill extends StatelessWidget {
     required this.label,
     required this.selected,
     required this.onTap,
-    this.icon,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
-  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+        duration: const Duration(milliseconds: 140),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
         decoration: BoxDecoration(
-          color: selected ? AppColors.accentSoft : AppColors.surface,
+          color: selected ? AppColors.primary : AppColors.surfaceElevated,
           borderRadius: BorderRadius.circular(AppRadius.pill),
-          border: Border.all(
-            color: selected ? AppColors.accentBorder : AppColors.border,
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 12.5,
+            fontWeight: FontWeight.w600,
+            color: selected ? AppColors.onPrimary : AppColors.textSecondary,
           ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (icon != null) ...[
-              Icon(
-                icon,
-                size: 12,
-                color: selected
-                    ? AppColors.accentBright
-                    : AppColors.textSecondary,
-              ),
-              const SizedBox(width: 5),
-            ],
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
-                color: selected
-                    ? AppColors.accentBright
-                    : AppColors.textSecondary,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _SearchResultRow extends StatelessWidget {
-  const _SearchResultRow({
-    required this.topic,
-    required this.isSaved,
-    required this.onTap,
-  });
-
-  final TopicItem topic;
-  final bool isSaved;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(AppRadius.md),
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: AppColors.background,
-                borderRadius: BorderRadius.circular(AppRadius.sm),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: Center(
-                child: topic.elementSymbol != null
-                    ? Text(
-                        topic.elementSymbol!,
-                        style: AppText.monoMeta(
-                          size: 14,
-                          color: AppColors.elementCategoryColor(topic.category),
-                          weight: FontWeight.w700,
-                        ),
-                      )
-                    : Icon(
-                        resolveAppIcon(topic.iconKey),
-                        size: 18,
-                        color: AppColors.accentBright,
-                      ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          topic.title,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.textPrimary,
-                          ),
-                        ),
-                      ),
-                      if (isSaved) ...[
-                        const SizedBox(width: 6),
-                        const Icon(
-                          LucideIcons.bookmarkCheck,
-                          size: 13,
-                          color: AppColors.accentBright,
-                        ),
-                      ],
-                    ],
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    topic.tldr,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 12.5,
-                      color: AppColors.textMuted,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: 8),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(
-                color: AppColors.surfaceElevated,
-                borderRadius: BorderRadius.circular(AppRadius.pill),
-                border: Border.all(color: AppColors.border),
-              ),
-              child: Text(
-                topic.subjectType.label.split(' ').first,
-                style: AppText.monoMeta(
-                  size: 10.5,
-                  color: AppColors.textSecondary,
-                ),
-              ),
-            ),
-          ],
         ),
       ),
     );
