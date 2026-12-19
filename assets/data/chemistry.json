@@ -1,0 +1,1453 @@
+[
+  {
+    "id": "chem_h",
+    "subject": "chemistry",
+    "title": "Hydrogen",
+    "subtitle": "Element 1 · Nonmetal · 1.008 u",
+    "tldr": "The lightest and most abundant element in the universe, consisting of a single proton and electron in its common isotope (protium). It powers stars via nuclear fusion and forms water and organic compounds.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "h", "nonmetal", "period 1", "group 1", "protium", "deuterium", "tritium"],
+    "levels": {
+      "eli5": "Hydrogen is the tiniest building block in the universe—like a single marble orbited by one tiny speck. When lots of hydrogen atoms squeeze together inside the Sun, they light up the whole sky. On Earth, two hydrogen atoms team up with one oxygen atom to make the water you drink.",
+      "ncert": "Hydrogen (Z = 1) is the first element of the periodic table and exists naturally as diatomic H₂ gas, which is colourless, odourless, and highly combustible. It shares properties with both alkali metals (loses 1e⁻ to form H⁺) and halogens (gains 1e⁻ to form H⁻), giving it a unique anomalous position. Its three isotopes are protium (¹H), deuterium (²H), and radioactive tritium (³H). Industrially, hydrogen is manufactured by steam reforming of methane (water-gas shift) and is used in the Haber process for ammonia and hydrogenation of oils.",
+      "pro": "Hydrogen's 1s¹ configuration yields an exceptionally high first ionization enthalpy (1312 kJ/mol), so bare H⁺ never exists free in condensed phases; it is always solvated (e.g., H₃O⁺). The strong H–H bond (436 kJ/mol) gives H₂ high kinetic inertness at room temperature despite exothermic combustion. Isotopes exhibit pronounced kinetic isotope effects (KIE) because doubling mass from H to D drastically lowers zero-point vibrational energy. Hydrogen also forms classical 2c-2e covalent bonds, ionic hydrides (NaH), interstitial metallic hydrides, and 3c-2e banana bonds in electron-deficient systems like B₂H₆."
+    },
+    "flowsOrFormulas": [
+      "Combustion: 2H₂ + O₂ → 2H₂O (ΔH = -572 kJ/mol)",
+      "Active metal + acid: Zn + 2HCl → ZnCl₂ + H₂↑",
+      "Water-gas shift: CO + H₂O → CO₂ + H₂ (Fe₂O₃/Cr₂O₃ catalyst)",
+      "Isotopes: ¹H (protium, 99.98%), ²H (deuterium), ³H (tritium, β⁻ emitter)"
+    ],
+    "latexFormulas": [
+      "2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}",
+      "E_n = -\\frac{13.6}{n^2}\\,\\text{eV}"
+    ],
+    "keyFacts": [
+      "Protium (¹H) is the only stable atom whose nucleus contains zero neutrons.",
+      "H₂ gives a characteristic 'pop' sound when tested with a burning splint.",
+      "Hydrogen bonding in H₂O, NH₃, and HF raises their boiling points far above heavier hydrides."
+    ],
+    "disordersOrMistakes": [
+      "Confusing hydrogen's placement: although placed above Group 1, it is a nonmetal—not an alkali metal.",
+      "Forgetting that H⁺ in aqueous solution always exists hydrated as H₃O⁺ (hydronium), never as a naked proton."
+    ],
+    "relatedIds": ["chem_o", "chem_he", "chem_acids_bases", "phy_work_energy"],
+    "mcqs": [
+      {
+        "question": "Which isotope of hydrogen is radioactive and emits beta particles?",
+        "options": ["Protium (¹H)", "Deuterium (²H)", "Tritium (³H)", "Hydride (H⁻)"],
+        "correctIndex": 2,
+        "explanation": "Tritium (³H) has 1 proton and 2 neutrons, making it unstable and radioactive (β⁻ emitter with a half-life of ~12.3 years)."
+      },
+      {
+        "question": "Which gas produces a 'pop' sound when ignited near a burning splint in the lab?",
+        "options": ["Oxygen", "Hydrogen", "Carbon dioxide", "Nitrogen"],
+        "correctIndex": 1,
+        "explanation": "Hydrogen reacts explosively with atmospheric oxygen to form water vapor, creating a characteristic 'pop' sound."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 1,
+      "symbol": "H",
+      "atomicMass": "1.008",
+      "category": "nonmetal",
+      "period": 1,
+      "group": 1,
+      "electronConfig": "1s¹"
+    }
+  },
+  {
+    "id": "chem_he",
+    "subject": "chemistry",
+    "title": "Helium",
+    "subtitle": "Element 2 · Noble Gas · 4.0026 u",
+    "tldr": "The second lightest and second most abundant element, a completely inert monatomic noble gas with a filled 1s² shell. It has the lowest boiling point of any element (4.2 K) and makes balloons float.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "he", "noble gas", "period 1", "group 18", "duplet", "inert"],
+    "levels": {
+      "eli5": "Helium is the floaty gas inside party balloons that makes your voice sound squeaky if you inhale a tiny bit. It is super shy and refuses to stick to any other atoms, so it drifts around all by itself. Inside the Sun, hydrogen atoms squeeze together to make helium.",
+      "ncert": "Helium (Z = 2) belongs to Group 18 (noble gases) and has a complete duplet configuration (1s²), making it chemically unreactive under normal conditions. It is a colourless, odourless, non-flammable monatomic gas with the lowest melting and boiling points of all elements. Helium is produced naturally by alpha decay of radioactive minerals like pitchblende and monazite and extracted from natural gas. It is used to fill meteorological balloons, cool MRI superconducting magnets, and dilute oxygen for deep-sea divers to prevent nitrogen narcosis ('the bends').",
+      "pro": "With only two tightly bound 1s electrons, helium possesses the highest first ionization enthalpy of all elements (2372 kJ/mol) and virtually zero polarizability, yielding ultra-weak London dispersion forces. Because zero-point energy exceeds the shallow He–He van der Waals well, ⁴He remains liquid down to 0 K at 1 atm and requires ~25 atm to solidify. Below the lambda point (2.17 K), ⁴He becomes a Bose-Einstein superfluid (He-II) exhibiting zero viscosity and the fountain effect. Unlike heavier noble gases (Xe, Kr), no stable neutral covalent helium compound exists at ambient pressure."
+    },
+    "flowsOrFormulas": [
+      "Duplet stability: 1s² filled shell → zero stable bonds at STP",
+      "Alpha particle equivalence: α = ⁴₂He²⁺ nucleus",
+      "Natural source: radioactive α-decay trapped in natural gas wells"
+    ],
+    "latexFormulas": [
+      "{}^2_1\\text{H} + {}^3_1\\text{H} \\rightarrow {}^4_2\\text{He} + {}^1_0\\text{n}",
+      "{}^4_2\\text{He} + {}^4_2\\text{He} \\rightleftharpoons {}^8_4\\text{Be}"
+    ],
+    "keyFacts": [
+      "Helium has the highest first ionization energy (2372 kJ/mol) of any element in the periodic table.",
+      "It is the only element that cannot be solidified at 1 atm pressure, even at absolute zero.",
+      "A helium-oxygen mixture (heliox) is used in deep-sea diving because He is far less soluble in blood than N₂."
+    ],
+    "disordersOrMistakes": [
+      "Saying helium follows the octet rule—it is stable with a duplet (2 electrons), not an octet (8).",
+      "Assuming helium is safe to inhale repeatedly; it displaces oxygen and can cause rapid asphyxiation."
+    ],
+    "relatedIds": ["chem_h", "chem_ne", "chem_ar", "bio_lungs"],
+    "mcqs": [
+      {
+        "question": "Why is helium mixed with oxygen for deep-sea divers instead of using normal air?",
+        "options": [
+          "Helium reacts with CO₂ in the lungs",
+          "Helium has very low solubility in blood, preventing decompression sickness",
+          "Helium increases oxygen binding to hemoglobin",
+          "Helium is denser than nitrogen"
+        ],
+        "correctIndex": 1,
+        "explanation": "Under high underwater pressure, N₂ dissolves in blood and forms painful bubbles upon ascent ('the bends'). Helium is far less soluble in blood."
+      },
+      {
+        "question": "Which element has the highest first ionization enthalpy in the periodic table?",
+        "options": ["Hydrogen", "Fluorine", "Helium", "Neon"],
+        "correctIndex": 2,
+        "explanation": "Helium's two electrons reside in the tiny 1s orbital closest to the 2+ nucleus with minimal shielding, requiring 2372 kJ/mol to remove one electron."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 2,
+      "symbol": "He",
+      "atomicMass": "4.0026",
+      "category": "noble_gas",
+      "period": 1,
+      "group": 18,
+      "electronConfig": "1s²"
+    }
+  },
+  {
+    "id": "chem_li",
+    "subject": "chemistry",
+    "title": "Lithium",
+    "subtitle": "Element 3 · Alkali Metal · 6.94 u",
+    "tldr": "The lightest solid element and least dense metal (0.534 g/cm³), a soft reactive alkali metal stored under oil. It powers modern rechargeable lithium-ion batteries and has the most negative standard electrode potential.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "li", "alkali", "metal", "period 2", "group 1", "battery"],
+    "levels": {
+      "eli5": "Lithium is a super-light silvery metal—so light it floats on water while fizzing gently! It loves giving away one tiny electron to other atoms, which makes it awesome for storing electricity inside phones, laptops, and electric cars.",
+      "ncert": "Lithium (Z = 3, [He] 2s¹) is the first alkali metal in Group 1. It is soft, silvery-white, and reacts steadily with water to form LiOH and H₂ gas, though less violently than Na or K. Because of its small size and high polarizing power, lithium shows anomalous behaviour and a diagonal relationship with magnesium (Mg): both form nitrides (Li₃N, Mg₃N₂), sparingly soluble carbonates/phosphates, and covalent organometallic compounds. It gives a crimson-red flame colour and is essential in Li-ion batteries.",
+      "pro": "Despite having the highest ionization enthalpy among alkali metals, lithium possesses the most negative standard reduction potential (E° = -3.04 V). This arises from the exceptionally exothermic hydration enthalpy of the tiny Li⁺ ion (ΔH_hyd ≈ -520 kJ/mol), which overcompensates for sublimation and ionization costs. Li is the only alkali metal that reacts directly with N₂ at room temperature to form Li₃N and yields primarily normal oxide Li₂O on combustion rather than peroxide or superoxide. Its strong covalent character is exploited in organolithium reagents (e.g., n-BuLi) and LiAlH₄."
+    },
+    "flowsOrFormulas": [
+      "Water reaction: 2Li + 2H₂O → 2LiOH + H₂↑",
+      "Air combustion: 4Li + O₂ → 2Li₂O (normal oxide)",
+      "Nitride formation: 6Li + N₂ → 2Li₃N (unique in Group 1)",
+      "Diagonal pair: Li ↔ Mg (similar charge/radius polarizing power)"
+    ],
+    "latexFormulas": [
+      "2\\text{Li} + 2\\text{H}_2\\text{O} \\rightarrow 2\\text{LiOH} + \\text{H}_2",
+      "4\\text{Li} + \\text{O}_2 \\rightarrow 2\\text{Li}_2\\text{O}"
+    ],
+    "keyFacts": [
+      "Lithium has the lowest density (0.534 g/cm³) of any solid element and even floats on kerosene/mineral oil.",
+      "It is the strongest reducing agent in aqueous solution (E°(Li⁺/Li) = -3.04 V).",
+      "Lithium imparts a bright crimson-red colour to a Bunsen flame."
+    ],
+    "disordersOrMistakes": [
+      "Predicting K or Cs as the strongest aqueous reducing agent based only on ionization energy—Li wins because of its huge hydration enthalpy.",
+      "Assuming Li reacts with O₂ to form peroxide or superoxide; Li mainly forms normal oxide Li₂O."
+    ],
+    "relatedIds": ["chem_na", "chem_mg", "chem_redox", "chem_k"],
+    "mcqs": [
+      {
+        "question": "Why does lithium have the most negative standard electrode potential (E° = -3.04 V) among alkali metals?",
+        "options": [
+          "Lowest ionization enthalpy",
+          "Very high hydration enthalpy of the small Li⁺ ion",
+          "Highest atomic mass",
+          "Lowest sublimation enthalpy"
+        ],
+        "correctIndex": 1,
+        "explanation": "Because Li⁺ has a very small radius and high charge density, its hydration enthalpy is hugely exothermic, driving oxidation in aqueous solution."
+      },
+      {
+        "question": "Lithium exhibits a diagonal relationship with which Period 3 element?",
+        "options": ["Sodium (Na)", "Magnesium (Mg)", "Aluminium (Al)", "Silicon (Si)"],
+        "correctIndex": 1,
+        "explanation": "Li and Mg have similar ionic radii and charge-to-radius ratios (polarizing power), so both form nitrides, normal oxides, and thermally unstable carbonates."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 3,
+      "symbol": "Li",
+      "atomicMass": "6.94",
+      "category": "alkali",
+      "period": 2,
+      "group": 1,
+      "electronConfig": "[He] 2s¹"
+    }
+  },
+  {
+    "id": "chem_be",
+    "subject": "chemistry",
+    "title": "Beryllium",
+    "subtitle": "Element 4 · Alkaline Earth · 9.0122 u",
+    "tldr": "A lightweight, stiff, steel-grey alkaline earth metal that forms predominantly covalent compounds and amphoteric oxides. It is used in aerospace alloys and X-ray windows, though its dust is toxic.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "be", "alkaline", "metal", "period 2", "group 2", "amphoteric"],
+    "levels": {
+      "eli5": "Beryllium is a super-stiff, featherlight metal found in sparkling green emeralds! Unlike its cousin metals that love dissolving in water, beryllium is stubborn and prefers holding tightly onto its electrons. X-rays pass right through thin sheets of it like glass.",
+      "ncert": "Beryllium (Z = 4, [He] 2s²) is the first member of Group 2 (alkaline earth metals). It differs markedly from Ca, Sr, and Ba because of its very small size and high ionization enthalpy: it does not react with water even on heating, and its oxide BeO and hydroxide Be(OH)₂ are amphoteric. It displays a diagonal relationship with aluminium (Al), as both form protective oxide layers, covalent chlorides with bridged structures, and dissolve in alkalis. Beryllium is a key component of emerald (beryl) and X-ray tube windows.",
+      "pro": "Because the Be²⁺ ion has an extremely high charge density, it polarizes anions strongly (Fajans' rules), making halides like BeCl₂ largely covalent. In the gas phase BeCl₂ is linear (sp), but in the solid state it forms infinite polymeric chains via 3c-4e chloride bridges so each Be achieves coordination number 4 (sp³). Be has a higher first ionization enthalpy (899 kJ/mol) than B (801 kJ/mol) because removing an electron disrupts the filled, more penetrating 2s² subshell. Beryllium lacks d-orbitals, strictly capping its maximum covalency at 4 (e.g., [Be(OH)₄]²⁻)."
+    },
+    "flowsOrFormulas": [
+      "Amphoteric with acid: BeO + 2HCl → BeCl₂ + H₂O",
+      "Amphoteric with base: BeO + 2NaOH + H₂O → Na₂[Be(OH)₄]",
+      "Solid BeCl₂: polymeric chloro-bridged chains (coordination number 4)",
+      "Diagonal pair: Be ↔ Al (amphoteric oxides & covalent chlorides)"
+    ],
+    "latexFormulas": [
+      "\\text{BeO} + 2\\text{HCl} \\rightarrow \\text{BeCl}_2 + \\text{H}_2\\text{O}",
+      "\\text{BeO} + 2\\text{NaOH} + \\text{H}_2\\text{O} \\rightarrow \\text{Na}_2[\\text{Be(OH)}_4]"
+    ],
+    "keyFacts": [
+      "Beryllium has a higher first ionization enthalpy than Boron due to its stable, filled 2s² subshell.",
+      "BeO and Be(OH)₂ are amphoteric—unlike the basic oxides of Mg, Ca, Sr, and Ba.",
+      "Inhaling beryllium dust causes chronic beryllium disease (berylliosis), a severe lung granuloma."
+    ],
+    "disordersOrMistakes": [
+      "Assuming BeCl₂ is linear in the solid state—it is linear only as a monomer in the vapour phase; in the solid state it is polymeric.",
+      "Writing [Be(H₂O)₆]²⁺—Be²⁺ has no 2d orbitals, so its maximum coordination number is 4 ([Be(H₂O)₄]²⁺)."
+    ],
+    "relatedIds": ["chem_mg", "chem_al", "chem_b", "chem_bonding"],
+    "mcqs": [
+      {
+        "question": "Which alkaline earth metal oxide is amphoteric in nature?",
+        "options": ["MgO", "CaO", "BeO", "BaO"],
+        "correctIndex": 2,
+        "explanation": "Due to beryllium's small size and high polarizing power, BeO exhibits covalent/amphoteric character and reacts with both acids and strong bases."
+      },
+      {
+        "question": "Why is the first ionization enthalpy of Be greater than that of B?",
+        "options": [
+          "Be has a larger atomic radius",
+          "Be loses an electron from a completely filled, penetrating 2s orbital whereas B loses a shielded 2p electron",
+          "B has greater nuclear charge",
+          "Be is a nonmetal"
+        ],
+        "correctIndex": 1,
+        "explanation": "A 2s electron penetrates closer to the nucleus and is part of a filled subshell, making it harder to remove than the single 2p electron in boron."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 4,
+      "symbol": "Be",
+      "atomicMass": "9.0122",
+      "category": "alkaline",
+      "period": 2,
+      "group": 2,
+      "electronConfig": "[He] 2s²"
+    }
+  },
+  {
+    "id": "chem_b",
+    "subject": "chemistry",
+    "title": "Boron",
+    "subtitle": "Element 5 · Metalloid · 10.81 u",
+    "tldr": "A hard, dark metalloid in Group 13 whose compounds are famously electron-deficient (like BF₃ and B₂H₆). It strengthens borosilicate glass (Pyrex) and acts as a classic Lewis acid.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "b", "metalloid", "period 2", "group 13", "lewis acid", "borax"],
+    "levels": {
+      "eli5": "Boron is a team-player element that often sits with an empty chair around its table, eager to borrow a pair of electrons from neighbors. Mixed into glass, it creates super-tough kitchen glassware that won't crack when it gets hot or cold!",
+      "ncert": "Boron (Z = 5, [He] 2s² 2p¹) is the only nonmetal/metalloid in Group 13. Its high ionization enthalpy prevents formation of B³⁺ ions, so boron forms exclusively covalent compounds. In BF₃, boron has only 6 valence electrons (incomplete octet), making it a strong Lewis acid that readily accepts a lone pair from NH₃. Borax (Na₂B₄O₇·10H₂O) and boric acid (H₃BO₃) are its most important compounds, used in heat-resistant borosilicate glass, fibreglass, and antiseptics.",
+      "pro": "Electron deficiency defines boron chemistry: in diborane (B₂H₆), four terminal H atoms use standard 2c-2e bonds while two bridging H atoms form delocalized 3c-2e 'banana bonds'. Remarkably, Lewis acidity of boron trihalides increases as BF₃ < BCl₃ < BBr₃—opposite to electronegativity—because strong 2pπ–2pπ back-bonding from F to B stabilizes planar BF₃ and raises the energy cost of pyramidalization. Boric acid H₃BO₃ is a monobasic Lewis acid (not a proton donor) that accepts OH⁻ from water to release H⁺."
+    },
+    "flowsOrFormulas": [
+      "Lewis acid-base adduct: BF₃ + :NH₃ → F₃B←NH₃",
+      "Borax hydrolysis: Na₂B₄O₇ + 2HCl + 5H₂O → 4H₃BO₃ + 2NaCl",
+      "Halide Lewis acidity order: BF₃ < BCl₃ < BBr₃ (due to π back-bonding)"
+    ],
+    "latexFormulas": [
+      "2\\text{B} + 3\\text{F}_2 \\rightarrow 2\\text{BF}_3",
+      "\\text{Na}_2\\text{B}_4\\text{O}_7 + 2\\text{HCl} + 5\\text{H}_2\\text{O} \\rightarrow 4\\text{H}_3\\text{BO}_3 + 2\\text{NaCl}"
+    ],
+    "keyFacts": [
+      "Diborane (B₂H₆) contains two three-centre two-electron (3c-2e) bridging 'banana bonds'.",
+      "Boric acid (H₃BO₃) is a weak monobasic Lewis acid, not a tribasic Brønsted acid.",
+      "Borosilicate glass (Pyrex) resists thermal shock because boron lowers its thermal expansion coefficient."
+    ],
+    "disordersOrMistakes": [
+      "Ranking BF₃ as a stronger Lewis acid than BBr₃—2pπ–2pπ back-bonding makes BF₃ the weakest Lewis acid among the trihalides.",
+      "Calling H₃BO₃ a tribasic acid—it releases only one H⁺ per molecule by accepting OH⁻ from water."
+    ],
+    "relatedIds": ["chem_al", "chem_si", "chem_f", "chem_acids_bases"],
+    "mcqs": [
+      {
+        "question": "Which order correctly represents the Lewis acid strength of boron trihalides?",
+        "options": [
+          "BF₃ > BCl₃ > BBr₃",
+          "BF₃ < BCl₃ < BBr₃",
+          "BCl₃ > BF₃ > BBr₃",
+          "All have equal Lewis acidity"
+        ],
+        "correctIndex": 1,
+        "explanation": "Stronger 2pπ–2pπ back-bonding in BF₃ reduces electron deficiency on boron, making BF₃ the weakest Lewis acid and BBr₃ the strongest."
+      },
+      {
+        "question": "How many H⁺ ions does one molecule of boric acid (H₃BO₃) effectively generate in water?",
+        "options": ["0", "1 (monobasic Lewis acid)", "2 (dibasic)", "3 (tribasic)"],
+        "correctIndex": 1,
+        "explanation": "H₃BO₃ accepts an OH⁻ ion from H₂O to form [B(OH)₄]⁻, releasing a single H⁺ proton."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 5,
+      "symbol": "B",
+      "atomicMass": "10.81",
+      "category": "metalloid",
+      "period": 2,
+      "group": 13,
+      "electronConfig": "[He] 2s² 2p¹"
+    }
+  },
+  {
+    "id": "chem_c",
+    "subject": "chemistry",
+    "title": "Carbon",
+    "subtitle": "Element 6 · Nonmetal · 12.011 u",
+    "tldr": "The chemical backbone of all known life, famous for tetravalency and catenation (forming endless chains and rings). Its allotropes include ultra-hard diamond, conductive graphite, graphene, and fullerenes.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "c", "nonmetal", "period 2", "group 14", "organic", "allotrope", "catenation"],
+    "levels": {
+      "eli5": "Carbon is nature's ultimate LEGO brick! It has four sticky hooks, so it can snap together into giant chains, rings, and cages with itself and other atoms. Depending on how you stack carbon atoms, you get soft pencil lead (graphite) or the hardest sparkle on Earth (diamond)!",
+      "ncert": "Carbon (Z = 6, [He] 2s² 2p²) exhibits two extraordinary properties: tetravalency (4 covalent bonds) and catenation (strong C–C self-linking). It exists in crystalline allotropes—diamond (sp³, 3D rigid lattice, insulator), graphite (sp², layered hexagons with delocalized π electrons, conductor), and buckminsterfullerene (C₆₀, soccer-ball cage). Carbon forms the foundation of organic chemistry, spanning hydrocarbons, carbohydrates, proteins, lipids, and DNA.",
+      "pro": "The exceptional strength of the C–C single bond (~348 kJ/mol) combined with strong pπ–pπ multiple bonding (C=C, C≡C) and absence of low-lying d-orbitals explains carbon's unmatched catenation and stability compared to silicon. Hybridization (sp³, sp², sp) cleanly governs molecular geometry, bond lengths, and acidity (sp C–H pK_a ≈ 25 vs. sp³ ≈ 50). Because carbon lacks d-orbitals, CCl₄ is kinetically inert to hydrolysis, unlike SiCl₄ which hydrolyzes violently via an associative pentacoordinate intermediate."
+    },
+    "flowsOrFormulas": [
+      "Methane combustion: CH₄ + 2O₂ → CO₂ + 2H₂O",
+      "Hybridization geometries: sp³ (tetrahedral 109.5°), sp² (trigonal planar 120°), sp (linear 180°)",
+      "Allotropes: diamond (sp³, insulator), graphite (sp², conductor), C₆₀ fullerene, graphene"
+    ],
+    "latexFormulas": [
+      "\\text{CH}_4 + 2\\text{O}_2 \\rightarrow \\text{CO}_2 + 2\\text{H}_2\\text{O}",
+      "\\text{C}_n\\text{H}_{2n+2}"
+    ],
+    "keyFacts": [
+      "Graphite conducts electricity because each sp² carbon has one delocalized π electron free to move along sheets.",
+      "Carbon-14 (¹⁴C, half-life 5730 years) is used in radiocarbon dating of ancient biological artifacts.",
+      "Catenation power in Group 14 drops sharply as C >> Si > Ge ≈ Sn >> Pb."
+    ],
+    "disordersOrMistakes": [
+      "Forgetting why CCl₄ resists hydrolysis while SiCl₄ hydrolyzes instantly—carbon has no vacant d-orbitals to accept a water lone pair.",
+      "Assuming diamond is thermodynamically more stable than graphite—at 298 K and 1 atm, graphite is actually the standard, slightly more stable allotrope."
+    ],
+    "relatedIds": ["chem_si", "chem_h", "chem_o", "chem_bonding"],
+    "mcqs": [
+      {
+        "question": "Why does graphite conduct electricity while diamond does not?",
+        "options": [
+          "Graphite contains metallic ions",
+          "Each carbon in graphite is sp²-hybridized with a delocalized electron free to move between layers",
+          "Diamond has weaker covalent bonds",
+          "Graphite has a tetrahedral lattice"
+        ],
+        "correctIndex": 1,
+        "explanation": "In graphite, 3 valence electrons form σ bonds and the 4th occupies a delocalized π system across the hexagonal sheet, enabling electrical conduction."
+      },
+      {
+        "question": "Which carbon allotrope is thermodynamically most stable at 298 K and 1 atm?",
+        "options": ["Diamond", "Graphite", "Fullerene (C₆₀)", "Lonsdaleite"],
+        "correctIndex": 1,
+        "explanation": "Graphite is the standard reference state of carbon (Δ_f H° = 0); diamond is slightly higher in energy (+1.9 kJ/mol) and only persists due to a huge activation barrier."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 6,
+      "symbol": "C",
+      "atomicMass": "12.011",
+      "category": "nonmetal",
+      "period": 2,
+      "group": 14,
+      "electronConfig": "[He] 2s² 2p²"
+    }
+  },
+  {
+    "id": "chem_n",
+    "subject": "chemistry",
+    "title": "Nitrogen",
+    "subtitle": "Element 7 · Nonmetal · 14.007 u",
+    "tldr": "Making up 78% of Earth's atmosphere as ultra-stable N₂ (linked by a triple bond), nitrogen is essential for amino acids, proteins, and DNA. It is converted to fertilizers via the Haber-Bosch process.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "n", "nonmetal", "period 2", "group 15", "haber", "protein", "ammonia"],
+    "levels": {
+      "eli5": "Nearly four out of every five breaths you take are nitrogen gas! Two nitrogen atoms hold hands so tightly—with three arms at once—that they barely ever react with anything. Special soil bacteria and lightning help break them apart so plants can grow.",
+      "ncert": "Nitrogen (Z = 7, [He] 2s² 2p³) forms 78% of air by volume as diatomic N₂. Its very high bond dissociation enthalpy (945 kJ/mol) from the N≡N triple bond makes it chemically inert at room temperature. It exhibits oxidation states from -3 (NH₃) to +5 (HNO₃). Ammonia (NH₃) is synthesized industrially by the Haber process (Fe catalyst, 450°C, 200 atm) and oxidized in the Ostwald process to nitric acid (HNO₃), vital for fertilizers and explosives.",
+      "pro": "Nitrogen's exact half-filled 2p³ subshell yields extra exchange energy stability, raising its first ionization enthalpy (1402 kJ/mol) above that of oxygen (1314 kJ/mol). Unlike phosphorus (which expands its octet to form PCl₅), nitrogen lacks 2d orbitals and is strictly limited to a maximum covalency of 4 (e.g., NH₄⁺). The N–N single bond is weak (163 kJ/mol) due to lone-pair repulsion on small atoms, explaining why N favours pπ–pπ triple bonding (N≡N) over catenation. In liquid form (77 K), N₂ serves as a standard cryogen."
+    },
+    "flowsOrFormulas": [
+      "Haber-Bosch process: N₂ + 3H₂ ⇌ 2NH₃ (ΔH = -92.4 kJ/mol, Fe/K₂O/Al₂O₃)",
+      "Ostwald step 1: 4NH₃ + 5O₂ → 4NO + 6H₂O (Pt/Rh gauze, 800°C)",
+      "Oxidation states range: -3 (NH₃) to +5 (HNO₃, N₂O₅)"
+    ],
+    "latexFormulas": [
+      "\\text{N}_2 + 3\\text{H}_2 \\rightleftharpoons 2\\text{NH}_3",
+      "4\\text{NH}_3 + 5\\text{O}_2 \\rightarrow 4\\text{NO} + 6\\text{H}_2\\text{O}"
+    ],
+    "keyFacts": [
+      "The N≡N triple bond (945 kJ/mol) is one of the strongest covalent bonds in chemistry.",
+      "Nitrogen has a higher first ionization enthalpy than oxygen due to its half-filled 2p³ configuration.",
+      "Because it lacks d-orbitals, nitrogen cannot form pentahalides like NCl₅."
+    ],
+    "disordersOrMistakes": [
+      "Writing NCl₅ or predicting 5 covalent bonds around nitrogen—maximum covalency of N is 4 (as in NH₄⁺); its maximum oxidation state is +5 (as in HNO₃).",
+      "Confusing covalent bond strength (N≡N triple bond is super strong) with single bond strength (N–N is actually very weak)."
+    ],
+    "relatedIds": ["chem_p", "chem_h", "chem_o", "hum_industrial_revolution"],
+    "mcqs": [
+      {
+        "question": "Why does nitrogen NOT form a pentachloride (NCl₅) while phosphorus forms PCl₅?",
+        "options": [
+          "Nitrogen is a gas",
+          "Nitrogen lacks vacant d-orbitals to expand its octet",
+          "Nitrogen has lower electronegativity",
+          "Chlorine cannot bond to nitrogen"
+        ],
+        "correctIndex": 1,
+        "explanation": "Being a Period 2 element, nitrogen only has 2s and 2p orbitals (max 8 electrons / covalency 4). Phosphorus can utilize 3d orbitals."
+      },
+      {
+        "question": "What catalyst is used in the industrial Haber process for manufacturing ammonia?",
+        "options": ["Platinum", "Finely divided iron (with promoters)", "Vanadium pentoxide", "Nickel"],
+        "correctIndex": 1,
+        "explanation": "Finely divided iron promoted with Mo or K₂O/Al₂O₃ catalyzes N₂ + 3H₂ ⇌ 2NH₃ at ~450°C and ~200 atm."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 7,
+      "symbol": "N",
+      "atomicMass": "14.007",
+      "category": "nonmetal",
+      "period": 2,
+      "group": 15,
+      "electronConfig": "[He] 2s² 2p³"
+    }
+  },
+  {
+    "id": "chem_o",
+    "subject": "chemistry",
+    "title": "Oxygen",
+    "subtitle": "Element 8 · Nonmetal · 15.999 u",
+    "tldr": "The second most electronegative element (3.44), comprising ~21% of air as dioxygen (O₂) and nearly half of Earth's crust by mass. It drives cellular respiration, combustion, and the protective ozone layer (O₃).",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "o", "nonmetal", "period 2", "group 16", "ozone", "respiration", "combustion"],
+    "levels": {
+      "eli5": "Oxygen is the breath of life! Your lungs pull it from the air and pass it to every cell so your body can burn food for energy. Without oxygen, candles go out and campfires fizzle—and high up in the sky, three oxygens join together into ozone to block harmful sunrays.",
+      "ncert": "Oxygen (Z = 8, [He] 2s² 2p⁴) is the most abundant element in Earth's crust (~46.6% by mass) and makes up 20.9% of the atmosphere as O₂. It is strongly electronegative (second only to fluorine) and usually displays a -2 oxidation state, except in peroxides (-1), superoxides (-½), and fluorides like OF₂ (+2). It is essential for aerobic respiration and combustion. Its allotrope ozone (O₃) is a bent molecule in the stratosphere that absorbs dangerous UV radiation.",
+      "pro": "Molecular orbital (MO) theory famously explains what Lewis structures fail to predict: ground-state triplet O₂ has two unpaired electrons in degenerate π*₂p antibonding orbitals (bond order = 2), making liquid O₂ strongly paramagnetic! Oxygen's first ionization enthalpy (1314 kJ/mol) is lower than nitrogen's (1402 kJ/mol) because removing one electron eliminates spin-pairing repulsion in the doubly occupied 2p orbital. Ozone (O₃) is diamagnetic and bent (117°), with equal O–O bond lengths (128 pm) due to resonance (bond order 1.5)."
+    },
+    "flowsOrFormulas": [
+      "H₂O₂ decomposition: 2H₂O₂ → 2H₂O + O₂ (MnO₂ catalyst)",
+      "Ozone equilibrium: 3O₂ ⇌ 2O₃ (ΔH = +284 kJ/mol, UV driven)",
+      "Oxidation states: -2 (H₂O), -1 (H₂O₂), -½ (KO₂), +2 (OF₂)"
+    ],
+    "latexFormulas": [
+      "2\\text{H}_2\\text{O}_2 \\xrightarrow{\\text{MnO}_2} 2\\text{H}_2\\text{O} + \\text{O}_2",
+      "3\\text{O}_2 \\rightleftharpoons 2\\text{O}_3"
+    ],
+    "keyFacts": [
+      "O₂ is paramagnetic with bond order 2 because it has two unpaired electrons in π*₂p antibonding orbitals.",
+      "Oxygen exhibits a rare positive oxidation state (+2) in oxygen difluoride (OF₂).",
+      "Ozone (O₃) absorbs harmful UV-B and UV-C radiation in the stratosphere."
+    ],
+    "disordersOrMistakes": [
+      "Using simple Lewis dot structure (O=O with all electrons paired) to claim O₂ is diamagnetic—MO theory proves O₂ is paramagnetic.",
+      "Assigning oxygen an oxidation state of -2 in peroxides like H₂O₂ (it is -1) or OF₂ (it is +2)."
+    ],
+    "relatedIds": ["chem_h", "chem_s", "bio_lungs", "chem_redox"],
+    "mcqs": [
+      {
+        "question": "According to Molecular Orbital theory, why is O₂ gas paramagnetic?",
+        "options": [
+          "It has an odd number of total electrons",
+          "It has two unpaired electrons in its π*₂p antibonding orbitals",
+          "It has a bond order of 1.5",
+          "It contains ionic bonds"
+        ],
+        "correctIndex": 1,
+        "explanation": "O₂ has 16 electrons; the last two occupy degenerate π*₂p orbitals singly with parallel spins (Hund's rule), causing paramagnetism."
+      },
+      {
+        "question": "What is the oxidation state of oxygen in OF₂?",
+        "options": ["-2", "-1", "+1", "+2"],
+        "correctIndex": 3,
+        "explanation": "Because fluorine (EN = 3.98) is more electronegative than oxygen (EN = 3.44), each F is assigned -1, giving O an oxidation state of +2."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 8,
+      "symbol": "O",
+      "atomicMass": "15.999",
+      "category": "nonmetal",
+      "period": 2,
+      "group": 16,
+      "electronConfig": "[He] 2s² 2p⁴"
+    }
+  },
+  {
+    "id": "chem_f",
+    "subject": "chemistry",
+    "title": "Fluorine",
+    "subtitle": "Element 9 · Halogen · 18.998 u",
+    "tldr": "The most electronegative (3.98) and most chemically reactive nonmetal on the periodic table. It forms exceptionally strong bonds with carbon (Teflon) and shows strictly a -1 oxidation state in compounds.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "f", "halogen", "nonmetal", "period 2", "group 17", "electronegative"],
+    "levels": {
+      "eli5": "Fluorine is the hungriest electron-grabber in the whole atom playground! It is just one electron short of a cozy full shell, so it snatches electrons from almost anything—even water and glass. Tiny safe amounts in toothpaste (fluoride) harden your tooth enamel.",
+      "ncert": "Fluorine (Z = 9, [He] 2s² 2p⁵) is a pale yellow, intensely corrosive halogen gas. It is the most electronegative element (Pauling value 3.98) and the strongest chemical oxidizing agent, capable of oxidizing water to oxygen. Because it has no d-orbitals and is the most electronegative element, it exhibits only the -1 oxidation state and forms no oxoacids (except fleeting HOF). Fluoride ions strengthen dental enamel (converting hydroxyapatite to fluorapatite), and fluoropolymers like PTFE (Teflon) are famously non-stick.",
+      "pro": "Remarkably, fluorine has a LESS negative electron gain enthalpy (-328 kJ/mol) than chlorine (-349 kJ/mol) due to strong inter-electronic repulsion inside its compact 2p subshell. Yet F₂ is a far stronger oxidizing agent (E° = +2.87 V vs. +1.36 V for Cl₂) because of its unusually low F–F bond dissociation enthalpy (158 kJ/mol, caused by lone-pair repulsion) and the very high hydration enthalpy of small F⁻. HF is a weak acid in dilute water despite H–F polarity because the H–F bond is extremely strong (567 kJ/mol) and F⁻ strongly H-bonds with H₃O⁺."
+    },
+    "flowsOrFormulas": [
+      "Water oxidation: 2F₂ + 2H₂O → 4HF + O₂↑",
+      "Direct synthesis: H₂ + F₂ → 2HF (explosive even in dark/cold)",
+      "Halogen oxidizing power: F₂ > Cl₂ > Br₂ > I₂",
+      "Electron gain enthalpy trap: Cl (-349 kJ/mol) > F (-328 kJ/mol)"
+    ],
+    "latexFormulas": [
+      "2\\text{F}_2 + 2\\text{H}_2\\text{O} \\rightarrow 4\\text{HF} + \\text{O}_2",
+      "\\text{H}_2 + \\text{F}_2 \\rightarrow 2\\text{HF}"
+    ],
+    "keyFacts": [
+      "Fluorine has the highest Pauling electronegativity (3.98) of all elements.",
+      "The F–F single bond (158 kJ/mol) is weaker than Cl–Cl (243 kJ/mol) due to intense lone-pair repulsion.",
+      "HF is a weak acid in dilute aqueous solution, while HCl, HBr, and HI are strong acids."
+    ],
+    "disordersOrMistakes": [
+      "Thinking fluorine has the most negative electron affinity—chlorine actually does because the compact 2p subshell in F repels the incoming electron.",
+      "Assuming HF is a strong acid because F is most electronegative—strong H–F bond energy actually makes HF a weak acid."
+    ],
+    "relatedIds": ["chem_cl", "chem_na", "chem_redox", "chem_bonding"],
+    "mcqs": [
+      {
+        "question": "Which halogen has the most negative electron gain enthalpy (highest electron affinity)?",
+        "options": ["Fluorine (F)", "Chlorine (Cl)", "Bromine (Br)", "Iodine (I)"],
+        "correctIndex": 1,
+        "explanation": "Although F is more electronegative, its tiny 2p subshell suffers strong electron-electron repulsion, so Cl (-349 kJ/mol) releases more energy upon gaining an electron than F (-328 kJ/mol)."
+      },
+      {
+        "question": "Which of the following hydrogen halides is the WEAKEST acid in dilute aqueous solution?",
+        "options": ["HF", "HCl", "HBr", "HI"],
+        "correctIndex": 0,
+        "explanation": "HF has the highest H–X bond dissociation enthalpy (567 kJ/mol), making proton release much less favourable than in HCl, HBr, or HI."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 9,
+      "symbol": "F",
+      "atomicMass": "18.998",
+      "category": "halogen",
+      "period": 2,
+      "group": 17,
+      "electronConfig": "[He] 2s² 2p⁵"
+    }
+  },
+  {
+    "id": "chem_ne",
+    "subject": "chemistry",
+    "title": "Neon",
+    "subtitle": "Element 10 · Noble Gas · 20.180 u",
+    "tldr": "A completely inert noble gas with a closed 2s² 2p⁶ octet that glows an unmistakable brilliant reddish-orange when energized by high voltage inside glass discharge tubes.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "ne", "noble gas", "period 2", "group 18", "octet", "discharge"],
+    "levels": {
+      "eli5": "Neon is the glowing star of bright city signs! Normally it is totally invisible and refuses to react with any other atom because its outer shell is completely full and happy. When electricity zaps it inside a glass tube, it lights up bright reddish-orange.",
+      "ncert": "Neon (Z = 10, [He] 2s² 2p⁶) is a Period 2 noble gas possessing a complete octet in its valence shell. Because of this stable closed-shell configuration, neon has a very high first ionization enthalpy (2080 kJ/mol) and positive electron gain enthalpy (+116 kJ/mol). It is obtained by fractional distillation of liquid air and used in glowing discharge signs, high-voltage indicators, lightning arrestors, and helium-neon (He-Ne) red lasers.",
+      "pro": "Neon has the smallest liquid range of any element (24.6 K to 27.1 K at 1 atm), reflecting weak monatomic London dispersion forces. Its first ionization enthalpy (2080 kJ/mol) is second only to helium, and no neutral stable compound of neon has ever been isolated in bulk—only transient van der Waals clusters and gas-phase ions like [NeAr]⁺. The bright 632.8 nm red emission of a He–Ne laser relies on resonant collisional energy transfer from metastable excited He (2³S/2¹S) atoms to Ne."
+    },
+    "flowsOrFormulas": [
+      "Electronic excitation: Ne + e⁻(fast) → Ne* → Ne + hν (orange-red glow)",
+      "He-Ne laser line: λ = 632.8 nm (red coherent emission)",
+      "Industrial source: fractional distillation of liquid air (~18 ppm by volume)"
+    ],
+    "latexFormulas": [
+      "PV = nRT",
+      "\\text{Ne}(g) \\rightarrow \\text{Ne}^+(g) + \\text{e}^- \\quad (\\Delta_i H_1 = 2080\\,\\text{kJ mol}^{-1})"
+    ],
+    "keyFacts": [
+      "Only pure neon glows reddish-orange in discharge tubes; other 'neon sign' colours use argon, mercury, or phosphors.",
+      "Neon has a positive electron gain enthalpy because an added electron must enter the higher-energy 3s shell.",
+      "Neon is the second-lightest noble gas and has the narrowest liquid temperature range (2.5 K at 1 atm)."
+    ],
+    "disordersOrMistakes": [
+      "Thinking blue, green, or purple 'neon' signs contain neon—those usually use argon plus mercury vapour and phosphor coatings.",
+      "Forgetting that noble gases have positive electron gain enthalpy (energy must be supplied to add an electron)."
+    ],
+    "relatedIds": ["chem_he", "chem_ar", "chem_f", "phy_optics_refraction"],
+    "mcqs": [
+      {
+        "question": "What colour does pure neon gas emit in a high-voltage discharge tube?",
+        "options": ["Blue", "Green", "Reddish-orange", "Bright white"],
+        "correctIndex": 2,
+        "explanation": "Excited neon atoms release photons predominantly in the red-orange region of the visible spectrum."
+      },
+      {
+        "question": "Why is the electron gain enthalpy of neon positive?",
+        "options": [
+          "It is a metal",
+          "Its 2p subshell is completely filled, so an extra electron must enter the much higher-energy 3s orbital",
+          "It has no neutrons",
+          "It easily forms Ne²⁻ ions"
+        ],
+        "correctIndex": 1,
+        "explanation": "With a closed 1s² 2s² 2p⁶ octet, forcing an extra electron into the next principal shell (n = 3) requires a large input of energy."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 10,
+      "symbol": "Ne",
+      "atomicMass": "20.180",
+      "category": "noble_gas",
+      "period": 2,
+      "group": 18,
+      "electronConfig": "[He] 2s² 2p⁶"
+    }
+  },
+  {
+    "id": "chem_na",
+    "subject": "chemistry",
+    "title": "Sodium",
+    "subtitle": "Element 11 · Alkali Metal · 22.990 u",
+    "tldr": "A soft, highly reactive silvery alkali metal stored under kerosene that vigorously reacts with water to produce NaOH and H₂. Together with chlorine it forms table salt (NaCl) and drives nerve impulses.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "na", "alkali", "metal", "period 3", "group 1", "salt", "nerve"],
+    "levels": {
+      "eli5": "Sodium is a shiny, butter-soft metal that hates touching water—if you drop a tiny piece in a bowl, it zooms around fizzing and bursting into a yellow flame! When sodium marries green poison gas chlorine, they calm down and turn into everyday yummy table salt.",
+      "ncert": "Sodium (Z = 11, [Ne] 3s¹) is an alkali metal in Group 1 that is so soft it can be cut with a knife. Because it oxidizes rapidly in air and reacts violently with water (2Na + 2H₂O → 2NaOH + H₂), it is stored immersed in kerosene or paraffin oil. Its flame test produces a bright golden-yellow colour. Major industrial compounds include NaCl, NaOH (caustic soda via chlor-alkali process), Na₂CO₃ (washing soda via Solvay process), and NaHCO₃ (baking soda).",
+      "pro": "Sodium's single 3s¹ valence electron is strongly shielded by the [Ne] core, giving a low first ionization enthalpy (496 kJ/mol) and a huge jump to IE₂ (4562 kJ/mol), locking its chemistry exclusively in the +1 state. On burning in excess O₂, sodium forms predominantly sodium peroxide (Na₂O₂), which is used in breathing masks to release O₂ from CO₂. Biologically, the Na⁺/K⁺-ATPase pump exports 3 Na⁺ ions and imports 2 K⁺ ions per ATP hydrolyzed, establishing the resting membrane potential essential for action potentials in neurons."
+    },
+    "flowsOrFormulas": [
+      "Water reaction: 2Na + 2H₂O → 2NaOH + H₂↑ (strongly exothermic)",
+      "Table salt synthesis: 2Na + Cl₂ → 2NaCl",
+      "Chlor-alkali brine electrolysis: 2NaCl + 2H₂O → 2NaOH + H₂↑ + Cl₂↑",
+      "Peroxide combustion: 2Na + O₂ → Na₂O₂"
+    ],
+    "latexFormulas": [
+      "2\\text{Na} + 2\\text{H}_2\\text{O} \\rightarrow 2\\text{NaOH} + \\text{H}_2",
+      "2\\text{Na} + \\text{Cl}_2 \\rightarrow 2\\text{NaCl}"
+    ],
+    "keyFacts": [
+      "Sodium is stored under kerosene oil to prevent reaction with atmospheric moisture and oxygen.",
+      "It imparts an intense golden-yellow colour (D-lines at 589 nm) to a flame.",
+      "The Na⁺/K⁺-ATPase pump maintains nerve impulse transmission across cell membranes."
+    ],
+    "disordersOrMistakes": [
+      "Attempting to extinguish a burning sodium fire with water—water reacts explosively with Na to generate flammable H₂ gas.",
+      "Assuming NaCl is made of molecules; it is a giant 3D face-centred cubic (FCC) ionic lattice."
+    ],
+    "relatedIds": ["chem_cl", "chem_k", "chem_li", "bio_brain"],
+    "mcqs": [
+      {
+        "question": "Why is metallic sodium stored immersed in kerosene oil?",
+        "options": [
+          "To keep it shiny forever",
+          "It is denser than water and would sink",
+          "It reacts vigorously with atmospheric oxygen and moisture",
+          "To absorb UV light"
+        ],
+        "correctIndex": 2,
+        "explanation": "Sodium rapidly tarnishes in air and reacts exothermically with water/moisture to release flammable H₂ gas; kerosene seals it away."
+      },
+      {
+        "question": "Which characteristic flame colour is produced by sodium salts?",
+        "options": ["Crimson-red", "Golden-yellow", "Lilac-violet", "Brick-red"],
+        "correctIndex": 1,
+        "explanation": "Excited sodium atoms emit intense yellow light (the iconic sodium D-doublet around 589 nm)."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 11,
+      "symbol": "Na",
+      "atomicMass": "22.990",
+      "category": "alkali",
+      "period": 3,
+      "group": 1,
+      "electronConfig": "[Ne] 3s¹"
+    }
+  },
+  {
+    "id": "chem_mg",
+    "subject": "chemistry",
+    "title": "Magnesium",
+    "subtitle": "Element 12 · Alkaline Earth · 24.305 u",
+    "tldr": "A lightweight silvery alkaline earth metal that burns with a dazzling white flame to form MgO. It sits at the heart of every chlorophyll molecule in green plants and powers enzymes using ATP.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "mg", "alkaline", "metal", "period 3", "group 2", "chlorophyll", "grignard"],
+    "levels": {
+      "eli5": "Magnesium is the green secret inside plant leaves! Every tiny chlorophyll molecule holds one magnesium atom at its center to catch sunlight. As a metal ribbon, magnesium burns with a blindingly bright white sparkle—just like fireworks!",
+      "ncert": "Magnesium (Z = 12, [Ne] 3s²) is a light Group 2 metal that forms a thin, protective MgO surface layer in air. When ignited, a magnesium ribbon burns with a dazzling white flame producing basic MgO ash, which forms alkaline Mg(OH)₂ ('milk of magnesia', an antacid) in water. Mg reacts slowly with hot water and readily with dilute acids to release H₂ gas. It is central to chlorophyll and used in lightweight alloys for aircraft and racing cars.",
+      "pro": "Magnesium displays higher first ionization enthalpy (738 kJ/mol) than aluminium (578 kJ/mol) because removing an electron disrupts its filled 3s² subshell rather than a higher-energy, shielded 3p¹ electron. In organic synthesis, magnesium reacts with alkyl halides in dry ether to form Grignard reagents (RMgX), potent carbon nucleophiles essential for forming C–C bonds. Biochemically, Mg²⁺ coordinates the negatively charged phosphate groups of ATP, making Mg-ATP²⁻ the true active substrate for nearly all kinase and polymerase enzymes."
+    },
+    "flowsOrFormulas": [
+      "Ribbon combustion: 2Mg + O₂ → 2MgO (dazzling white light)",
+      "Acid displacement: Mg + 2HCl → MgCl₂ + H₂↑",
+      "Milk of magnesia antacid: Mg(OH)₂ + 2HCl → MgCl₂ + 2H₂O",
+      "Grignard synthesis: R–X + Mg → R–MgX (dry ether)"
+    ],
+    "latexFormulas": [
+      "2\\text{Mg} + \\text{O}_2 \\rightarrow 2\\text{MgO}",
+      "\\text{Mg} + 2\\text{HCl} \\rightarrow \\text{MgCl}_2 + \\text{H}_2"
+    ],
+    "keyFacts": [
+      "Mg²⁺ is the central coordinating metal ion in the porphyrin-like ring of chlorophyll.",
+      "MgO ribbon burning is a classic demonstration of a synthesis reaction—sandpaper is used first to strip the oxide layer.",
+      "Mg(OH)₂ (milk of magnesia) is a gentle base used as an antacid to neutralize stomach HCl."
+    ],
+    "disordersOrMistakes": [
+      "Forgetting to clean magnesium ribbon with sandpaper before burning—the invisible MgO coating blocks ignition.",
+      "Trying to extinguish a magnesium fire with CO₂ or water—burning Mg reduces both CO₂ (2Mg + CO₂ → 2MgO + C) and H₂O."
+    ],
+    "relatedIds": ["chem_ca", "chem_li", "chem_al", "bio_stomach"],
+    "mcqs": [
+      {
+        "question": "Which metal atom sits at the centre of every chlorophyll molecule?",
+        "options": ["Iron (Fe)", "Calcium (Ca)", "Magnesium (Mg)", "Sodium (Na)"],
+        "correctIndex": 2,
+        "explanation": "Magnesium (Mg²⁺) coordinates four nitrogen atoms at the centre of chlorophyll's chlorin ring to absorb sunlight for photosynthesis."
+      },
+      {
+        "question": "Why should a magnesium fire NOT be put out using a carbon dioxide (CO₂) extinguisher?",
+        "options": [
+          "CO₂ freezes the ribbon",
+          "Hot Mg strips oxygen from CO₂, continuing to burn into MgO and carbon",
+          "CO₂ turns into methane",
+          "MgO explodes in CO₂"
+        ],
+        "correctIndex": 1,
+        "explanation": "Magnesium is such a strong reducing agent at high temperature that it reacts exothermically with CO₂ (2Mg + CO₂ → 2MgO + C)."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 12,
+      "symbol": "Mg",
+      "atomicMass": "24.305",
+      "category": "alkaline",
+      "period": 3,
+      "group": 2,
+      "electronConfig": "[Ne] 3s²"
+    }
+  },
+  {
+    "id": "chem_al",
+    "subject": "chemistry",
+    "title": "Aluminium",
+    "subtitle": "Element 13 · Post-Transition Metal · 26.982 u",
+    "tldr": "The most abundant metal in Earth's crust (~8.1% by mass), prized for low density, strength, and corrosion resistance from its self-sealing Al₂O₃ oxide skin. Extracted from bauxite via the Hall-Héroult process.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "al", "post_transition", "metal", "period 3", "group 13", "bauxite", "thermite"],
+    "levels": {
+      "eli5": "Aluminium is the super-light shiny metal used in soda cans, kitchen foil, and airplane wings! Even though it's eager to rust in air, it immediately grows a razor-thin invisible shield of oxide skin that stops any more rusting.",
+      "ncert": "Aluminium (Z = 13, [Ne] 3s² 3p¹) is the most abundant metal in Earth's crust, extracted mainly from bauxite ore (Al₂O₃·xH₂O) by electrolysis in molten cryolite (Hall-Héroult process). Its oxide Al₂O₃ is amphoteric, dissolving in both acids and strong alkalis (NaOH) to liberate H₂ from metallic Al. Aluminium forms a tough, self-passivating oxide layer that prevents further corrosion (enhanced by anodizing). The highly exothermic thermite reaction reduces Fe₂O₃ using Al powder to weld railway tracks.",
+      "pro": "AlCl₃ behaves as a classic Lewis acid and dimerizes in the vapour/nonpolar state into Al₂Cl₆ via two 3c-4e chloro bridges to complete each Al octet; in water, [Al(H₂O)₆]³⁺ acts as a weak Brønsted acid (pK_a ≈ 5) due to high charge density polarizing O–H bonds. Metallic Al is rendered passive by concentrated HNO₃ (protecting the metal inside an oxide film). Its high electrical conductivity-to-weight ratio rivals copper for overhead high-voltage transmission lines."
+    },
+    "flowsOrFormulas": [
+      "Thermite welding: 2Al + Fe₂O₃ → Al₂O₃ + 2Fe + heat (~2500°C)",
+      "Passivation oxide: 4Al + 3O₂ → 2Al₂O₃ (impervious protective film)",
+      "Amphoteric with base: 2Al + 2NaOH + 2H₂O → 2NaAlO₂ + 3H₂↑",
+      "Hall-Héroult: Al₂O₃ dissolved in Na₃AlF₆ (cryolite) lowers melting point"
+    ],
+    "latexFormulas": [
+      "4\\text{Al} + 3\\text{O}_2 \\rightarrow 2\\text{Al}_2\\text{O}_3",
+      "2\\text{Al} + \\text{Fe}_2\\text{O}_3 \\rightarrow \\text{Al}_2\\text{O}_3 + 2\\text{Fe}"
+    ],
+    "keyFacts": [
+      "Aluminium is the most abundant metal (and 3rd most abundant element overall) in Earth's crust.",
+      "Adding cryolite (Na₃AlF₆) lowers the melting point of Al₂O₃ from ~2070°C to ~950°C and boosts conductivity.",
+      "The thermite reaction generates molten iron hot enough to weld cracked railway tracks."
+    ],
+    "disordersOrMistakes": [
+      "Assuming aluminium is unreactive because cans don't rust—Al is actually very reactive, but protected by its tight Al₂O₃ passivation layer.",
+      "Thinking Al only reacts with acids—Al and Al₂O₃ are amphoteric and react readily with strong bases like NaOH."
+    ],
+    "relatedIds": ["chem_be", "chem_b", "chem_redox", "chem_o"],
+    "mcqs": [
+      {
+        "question": "Why is cryolite (Na₃AlF₆) added to alumina (Al₂O₃) in the Hall-Héroult process?",
+        "options": [
+          "To bleach the aluminium white",
+          "To lower the melting point and increase electrical conductivity of the molten electrolyte",
+          "To oxidize Al to Al³⁺",
+          "To remove iron impurities"
+        ],
+        "correctIndex": 1,
+        "explanation": "Pure Al₂O₃ melts above 2000°C and conducts poorly. Dissolving it in cryolite drops the operating temperature below 1000°C and boosts conductivity."
+      },
+      {
+        "question": "What reaction is used to weld broken railway tracks using aluminium powder and iron(III) oxide?",
+        "options": ["Haber reaction", "Thermite reaction", "Solvay reaction", "Neutralization"],
+        "correctIndex": 1,
+        "explanation": "The thermite reaction (2Al + Fe₂O₃ → Al₂O₃ + 2Fe) is strongly exothermic, releasing molten iron to fuse rails together."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 13,
+      "symbol": "Al",
+      "atomicMass": "26.982",
+      "category": "post_transition",
+      "period": 3,
+      "group": 13,
+      "electronConfig": "[Ne] 3s² 3p¹"
+    }
+  },
+  {
+    "id": "chem_si",
+    "subject": "chemistry",
+    "title": "Silicon",
+    "subtitle": "Element 14 · Metalloid · 28.085 u",
+    "tldr": "The second most abundant element in Earth's crust (~27.7%), forming sand, quartz, and silicate rocks. Ultra-pure crystalline silicon is the semiconductor bedrock of modern microchips and solar panels.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "si", "metalloid", "period 3", "group 14", "semiconductor", "chip", "sand"],
+    "levels": {
+      "eli5": "Silicon is hiding right under your feet inside beach sand and glass! Engineers purify it into shiny dark crystals and carve microscopic circuits inside them to build the brains of phones, computers, and solar panels.",
+      "ncert": "Silicon (Z = 14, [Ne] 3s² 3p²) is a classic metalloid/semiconductor in Group 14 and the second most abundant element in Earth's crust after oxygen. It occurs chiefly as silica (SiO₂, quartz/sand) and silicate minerals. Unlike CO₂ (a discrete linear gas with C=O double bonds), SiO₂ is a hard, high-melting 3D covalent network solid of Si–O–Si tetrahedra. Silicones (organosilicon polymers) are heat-stable, water-repellent elastomers, while doped Si (n-type with P, p-type with B) powers transistors and solar cells.",
+      "pro": "Because 3p–2p π overlap is far weaker than 2p–2p overlap, silicon avoids forming stable Si=O double bonds and instead satisfies valency via infinite sp³ tetrahedral SiO₄ networks. Silicon's moderate band gap (1.11 eV at 300 K) allows controlled conductivity via trace substitutional doping (Group 15 donor P or Group 13 acceptor B). Unlike CCl₄, SiCl₄ hydrolyzes vigorously to SiO₂·xH₂O and HCl because vacant 3d orbitals accommodate nucleophilic attack by water in a 5-coordinate transition state."
+    },
+    "flowsOrFormulas": [
+      "Carbothermic reduction: SiO₂ + 2C → Si + 2CO (~1900°C)",
+      "Glass etching: SiO₂ + 4HF → SiF₄↑ + 2H₂O",
+      "Doping: Si + P (n-type, extra e⁻); Si + B (p-type, holes)",
+      "Contrast: CO₂ (molecular gas) vs. SiO₂ (3D network solid)"
+    ],
+    "latexFormulas": [
+      "\\text{SiO}_2 + 2\\text{C} \\rightarrow \\text{Si} + 2\\text{CO}",
+      "\\text{SiO}_2 + 4\\text{HF} \\rightarrow \\text{SiF}_4 + 2\\text{H}_2\\text{O}"
+    ],
+    "keyFacts": [
+      "SiO₂ is a giant 3D covalent network solid melting at ~1710°C, whereas CO₂ is a gas at room temperature.",
+      "Hydrofluoric acid (HF) is the only common acid that dissolves glass (SiO₂).",
+      "Doping silicon with phosphorus creates n-type semiconductors; doping with boron creates p-type."
+    ],
+    "disordersOrMistakes": [
+      "Confusing silicon (the hard metalloid element in microchips) with silicone (synthetic rubbery Si–O–Si polymers).",
+      "Drawing SiO₂ as discrete O=Si=O molecules like CO₂—it is an extended tetrahedral 3D network."
+    ],
+    "relatedIds": ["chem_c", "chem_b", "chem_p", "hum_information_age"],
+    "mcqs": [
+      {
+        "question": "Why is SiO₂ a high-melting solid while CO₂ is a gas at room temperature?",
+        "options": [
+          "SiO₂ is ionic while CO₂ is covalent",
+          "Si forms weak 3p–2p π bonds, so SiO₂ adopts a 3D covalent network rather than discrete double-bonded molecules",
+          "CO₂ is much heavier than SiO₂",
+          "Silicon is a noble metal"
+        ],
+        "correctIndex": 1,
+        "explanation": "Poor 3p–2p π overlap disfavours O=Si=O molecules, so each Si forms 4 single Si–O bonds in a massive tetrahedral network."
+      },
+      {
+        "question": "Which acid is famously capable of etching and dissolving silica glass (SiO₂)?",
+        "options": ["HCl", "H₂SO₄", "HNO₃", "HF"],
+        "correctIndex": 3,
+        "explanation": "Hydrofluoric acid reacts with silica to produce volatile silicon tetrafluoride gas (SiO₂ + 4HF → SiF₄ + 2H₂O)."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 14,
+      "symbol": "Si",
+      "atomicMass": "28.085",
+      "category": "metalloid",
+      "period": 3,
+      "group": 14,
+      "electronConfig": "[Ne] 3s² 3p²"
+    }
+  },
+  {
+    "id": "chem_p",
+    "subject": "chemistry",
+    "title": "Phosphorus",
+    "subtitle": "Element 15 · Nonmetal · 30.974 u",
+    "tldr": "A reactive nonmetal forming the sugar-phosphate backbone of DNA and the energy currency ATP. Its allotropes range from waxy, spontaneously flammable white phosphorus (P₄) to stable red phosphorus on matchboxes.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "p", "nonmetal", "period 3", "group 15", "atp", "dna", "matchstick"],
+    "levels": {
+      "eli5": "Phosphorus is your body's battery builder—it helps make ATP, the tiny energy coin that lets your muscles move! It also sits on the rough strip on the side of a matchbox (red phosphorus) to help spark a flame safely.",
+      "ncert": "Phosphorus (Z = 15, [Ne] 3s² 3p³) exists in several allotropes: white phosphorus (discrete tetrahedral P₄ molecules with severe 60° angle strain, waxy, glows in dark/chemiluminescence, stored under water), red phosphorus (polymeric chains, less reactive, used on matchbox strikers), and black phosphorus (most stable, layered). It forms acids such as orthophosphoric acid (H₃PO₄, tribasic) and expanded-octet halides like PCl₅. Biologically, it is indispensable in DNA, RNA, phospholipids, bones (calcium phosphate), and ATP.",
+      "pro": "The extreme reactivity of white P₄ stems from strained 60° bond angles in its tetrahedral cage; heating to 573 K in an inert atmosphere polymerizes it into cross-linked red phosphorus. Using vacant 3d orbitals, phosphorus achieves pentavalency in PCl₅ (trigonal bipyramidal in gas phase, but ionic [PCl₄]⁺[PCl₆]⁻ in solid state!). Phosphorus oxoacid basicity equals ONLY the number of P–OH groups: H₃PO₄ is tribasic (3 OH), H₃PO₃ is dibasic (2 OH + 1 P–H), and H₃PO₂ is monobasic (1 OH + 2 P–H)."
+    },
+    "flowsOrFormulas": [
+      "Combustion: P₄ + 5O₂ → P₄O₁₀",
+      "Acid hydration: P₄O₁₀ + 6H₂O → 4H₃PO₄ (orthophosphoric acid)",
+      "Oxoacid basicity: H₃PO₄ (3), H₃PO₃ (2), H₃PO₂ (1) — count only P–OH bonds!"
+    ],
+    "latexFormulas": [
+      "\\text{P}_4 + 5\\text{O}_2 \\rightarrow \\text{P}_4\\text{O}_{10}",
+      "\\text{P}_4\\text{O}_{10} + 6\\text{H}_2\\text{O} \\rightarrow 4\\text{H}_3\\text{PO}_4"
+    ],
+    "keyFacts": [
+      "White phosphorus (P₄) is stored under water because it ignites spontaneously in air (chemiluminescence).",
+      "In the solid state, PCl₅ exists as the ionic pair [PCl₄]⁺ (tetrahedral) and [PCl₆]⁻ (octahedral).",
+      "H₃PO₃ is dibasic and H₃PO₂ is monobasic—not all H atoms are ionizable."
+    ],
+    "disordersOrMistakes": [
+      "Counting total H atoms to find basicity of phosphorus oxoacids—H attached directly to P (P–H) is NOT acidic; it acts as a reducing group.",
+      "Storing white phosphorus in kerosene like sodium—P₄ is stored under water (it is insoluble in water)."
+    ],
+    "relatedIds": ["chem_n", "chem_ca", "chem_o", "chem_acids_bases"],
+    "mcqs": [
+      {
+        "question": "What is the basicity of orthophosphorous acid (H₃PO₃)?",
+        "options": ["1 (monobasic)", "2 (dibasic)", "3 (tribasic)", "0"],
+        "correctIndex": 1,
+        "explanation": "H₃PO₃ has two ionizable –OH groups and one non-ionizable P–H bond, making it dibasic."
+      },
+      {
+        "question": "Why is white phosphorus (P₄) much more reactive than red phosphorus?",
+        "options": [
+          "It is a metal",
+          "Its discrete tetrahedral P₄ molecule has severe 60° bond-angle strain",
+          "It dissolves in water",
+          "It lacks lone pairs"
+        ],
+        "correctIndex": 1,
+        "explanation": "The compressed 60° P–P–P angle creates intense angle strain, making P₄ unstable and pyrophoric in air."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 15,
+      "symbol": "P",
+      "atomicMass": "30.974",
+      "category": "nonmetal",
+      "period": 3,
+      "group": 15,
+      "electronConfig": "[Ne] 3s² 3p³"
+    }
+  },
+  {
+    "id": "chem_s",
+    "subject": "chemistry",
+    "title": "Sulfur",
+    "subtitle": "Element 16 · Nonmetal · 32.06 u",
+    "tldr": "A bright yellow crystalline nonmetal (crown-shaped S₈ rings) used to vulcanize rubber and manufacture sulfuric acid (H₂SO₄), the 'king of chemicals'. It forms vital disulfide bridges stabilizing protein shapes.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "s", "nonmetal", "period 3", "group 16", "sulfuric", "contact process"],
+    "levels": {
+      "eli5": "Sulfur is the bright yellow rock found near steaming volcanoes! It is famous for giving rotten eggs and skunks their stinky smell. Factories turn it into super-strong stretchy car tires and sulfuric acid—the most widely used chemical in industry.",
+      "ncert": "Sulfur (Z = 16, [Ne] 3s² 3p⁴) forms puckered crown-shaped S₈ rings in its two main crystalline allotropes: rhombic (α-sulfur, stable below 369 K) and monoclinic (β-sulfur, stable above 369 K). It is essential for synthesizing sulfuric acid (H₂SO₄) via the Contact Process using V₂O₅ catalyst. Sulfur also vulcanizes natural rubber (forming cross-links that make it tough and elastic) and is present in amino acids cysteine and methionine.",
+      "pro": "Sulfur exhibits strong catenation (second only to carbon among nonmetals, forming S₈ chains/rings) because the S–S single bond (265 kJ/mol) avoids the lone-pair repulsion that weakens O–O bonds (142 kJ/mol). Sulfur's first ionization enthalpy (1000 kJ/mol) is lower than phosphorus's (1012 kJ/mol) because the 4th 3p electron pairs up. In SF₆, sulfur uses octahedral expansion (3d orbitals) and steric crowding around tiny S makes SF₆ extraordinarily inert kinetically—despite favourable hydrolysis thermodynamics—and widely used as an electrical insulator."
+    },
+    "flowsOrFormulas": [
+      "Contact Process step: 2SO₂ + O₂ ⇌ 2SO₃ (V₂O₅ catalyst, 450°C, 2 bar)",
+      "Oleum route: SO₃ + H₂SO₄ → H₂S₂O₇; H₂S₂O₇ + H₂O → 2H₂SO₄",
+      "Transition temperature: α-rhombic ⇌ β-monoclinic at 369 K"
+    ],
+    "latexFormulas": [
+      "2\\text{SO}_2 + \\text{O}_2 \\rightleftharpoons 2\\text{SO}_3",
+      "\\text{SO}_3 + \\text{H}_2\\text{O} \\rightarrow \\text{H}_2\\text{SO}_4"
+    ],
+    "keyFacts": [
+      "Sulfur forms puckered crown-shaped S₈ rings in both rhombic and monoclinic allotropes.",
+      "In the Contact process, SO₃ is absorbed in H₂SO₄ (forming oleum) rather than directly in water to avoid corrosive acid mist.",
+      "Disulfide (–S–S–) bridges between cysteine residues lock 3D folded protein structures in place."
+    ],
+    "disordersOrMistakes": [
+      "Adding water to concentrated H₂SO₄—always add ACID slowly to WATER with stirring to prevent violent boiling/splashing.",
+      "Assuming SF₆ is inert because it is thermodynamically stable—it is actually inert for kinetic/steric reasons."
+    ],
+    "relatedIds": ["chem_o", "chem_acids_bases", "chem_f", "hum_industrial_revolution"],
+    "mcqs": [
+      {
+        "question": "Which catalyst is used to oxidize SO₂ to SO₃ in the industrial Contact process?",
+        "options": ["Finely divided iron", "Vanadium pentoxide (V₂O₅)", "Nickel", "Manganese dioxide"],
+        "correctIndex": 1,
+        "explanation": "V₂O₅ efficiently catalyzes the reversible oxidation 2SO₂ + O₂ ⇌ 2SO₃ at ~450°C without being easily poisoned."
+      },
+      {
+        "question": "Why is SO₃ NOT dissolved directly into pure water during H₂SO₄ manufacture?",
+        "options": [
+          "SO₃ is insoluble in water",
+          "It forms a dense, corrosive mist of sulfuric acid droplets that is hard to condense",
+          "It produces poisonous H₂S gas",
+          "Water destroys the SO₃ catalyst"
+        ],
+        "correctIndex": 1,
+        "explanation": "Direct dissolution is violently exothermic and creates a fine H₂SO₄ fog; absorbing SO₃ in concentrated H₂SO₄ produces oleum (H₂S₂O₇) safely."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 16,
+      "symbol": "S",
+      "atomicMass": "32.06",
+      "category": "nonmetal",
+      "period": 3,
+      "group": 16,
+      "electronConfig": "[Ne] 3s² 3p⁴"
+    }
+  },
+  {
+    "id": "chem_cl",
+    "subject": "chemistry",
+    "title": "Chlorine",
+    "subtitle": "Element 17 · Halogen · 35.45 u",
+    "tldr": "A greenish-yellow pungent halogen with the most negative electron gain enthalpy of any element (-349 kJ/mol). It disinfects drinking water, makes PVC plastics, and forms table salt (NaCl) and stomach acid (HCl).",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "cl", "halogen", "nonmetal", "period 3", "group 17", "bleach", "hcl"],
+    "levels": {
+      "eli5": "Chlorine is the clean-smelling helper that keeps swimming pools germ-free! As a pure gas it's pale green and toxic, but when it grabs an electron from sodium it turns into safe table salt you sprinkle on fries.",
+      "ncert": "Chlorine (Z = 17, [Ne] 3s² 3p⁵) is a greenish-yellow gas with a sharp choking odour. It is manufactured by the chlor-alkali electrolysis of brine (aqueous NaCl). Chlorine dissolves slightly in water to form HCl and hypochlorous acid (HClO), which releases nascent oxygen [O] to bleach coloured fabrics and kill microbes. With cold dilute NaOH it forms sodium hypochlorite (bleach); with hot concentrated NaOH it forms sodium chlorate (NaClO₃).",
+      "pro": "Chlorine holds the periodic table's most negative electron gain enthalpy (-349 kJ/mol) because its larger 3p subshell avoids the severe inter-electronic repulsion present in fluorine's 2p shell. Using vacant 3d orbitals, chlorine expands its valence shell to display oxidation states from -1 (HCl) up to +7 (HClO₄, perchloric acid—one of the strongest known Brønsted acids). The acid strength of its oxoacids increases strictly with oxidation state: HClO < HClO₂ < HClO₃ < HClO₄ due to enhanced resonance stabilization of the conjugate base."
+    },
+    "flowsOrFormulas": [
+      "Water disinfection: Cl₂ + H₂O ⇌ HCl + HClO (hypochlorous acid)",
+      "Cold dilute alkali: Cl₂ + 2NaOH → NaCl + NaClO + H₂O",
+      "Oxoacid strength: HClO < HClO₂ < HClO₃ < HClO₄"
+    ],
+    "latexFormulas": [
+      "\\text{Cl}_2 + \\text{H}_2\\text{O} \\rightleftharpoons \\text{HCl} + \\text{HClO}",
+      "\\text{Cl}_2 + 2\\text{NaOH} \\rightarrow \\text{NaCl} + \\text{NaClO} + \\text{H}_2\\text{O}"
+    ],
+    "keyFacts": [
+      "Chlorine has the most negative electron gain enthalpy (-349 kJ/mol) of ALL elements.",
+      "Its bleaching action is permanent (oxidative), unlike SO₂ bleaching which is temporary (reductive).",
+      "HCl (hydrochloric acid) is secreted by parietal cells in the human stomach to digest food."
+    ],
+    "disordersOrMistakes": [
+      "Mixing bleach (NaClO) with acidic cleaners (HCl) or ammonia—this releases lethal Cl₂ gas or toxic chloramines.",
+      "Confusing Cl₂ bleaching (permanent oxidation) with SO₂ bleaching (temporary reduction that air slowly reverses)."
+    ],
+    "relatedIds": ["chem_na", "chem_f", "chem_acids_bases", "bio_stomach"],
+    "mcqs": [
+      {
+        "question": "Which oxoacid of chlorine is the STRONGEST acid in aqueous solution?",
+        "options": ["HClO", "HClO₂", "HClO₃", "HClO₄"],
+        "correctIndex": 3,
+        "explanation": "In perchloric acid (HClO₄), Cl has oxidation state +7 and the negative charge on ClO₄⁻ is delocalized across four oxygen atoms, strongly stabilizing the conjugate base."
+      },
+      {
+        "question": "What products form when Cl₂ reacts with cold, dilute NaOH solution?",
+        "options": [
+          "NaCl + NaClO₃ + H₂O",
+          "NaCl + NaClO + H₂O",
+          "Only NaCl + O₂",
+          "HCl + Na₂O"
+        ],
+        "correctIndex": 1,
+        "explanation": "Cl₂ undergoes disproportionation: cold dilute NaOH yields NaCl and NaClO (bleach), whereas hot concentrated NaOH yields NaCl and NaClO₃."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 17,
+      "symbol": "Cl",
+      "atomicMass": "35.45",
+      "category": "halogen",
+      "period": 3,
+      "group": 17,
+      "electronConfig": "[Ne] 3s² 3p⁵"
+    }
+  },
+  {
+    "id": "chem_ar",
+    "subject": "chemistry",
+    "title": "Argon",
+    "subtitle": "Element 18 · Noble Gas · 39.948 u",
+    "tldr": "The most abundant noble gas in Earth's atmosphere (~0.93% by volume), providing an inexpensive inert blanket for tungsten light bulbs, arc welding, and air-sensitive chemistry.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "ar", "noble gas", "period 3", "group 18", "inert", "welding"],
+    "levels": {
+      "eli5": "Argon is the invisible bodyguard gas! Nearly 1% of the air around you is argon, and its name literally means 'lazy' because it refuses to react. Engineers pump it into old-fashioned light bulbs and welding torches so hot glowing metals won't catch fire.",
+      "ncert": "Argon (Z = 18, [Ne] 3s² 3p⁶) is the third most abundant gas in dry air (~0.93%) after nitrogen and oxygen. Its closed 3p⁶ octet gives it exceptional chemical stability. Argon is mainly produced from the radioactive decay of potassium-40 (⁴⁰K) in rocks over billions of years. It is used to provide an inert atmosphere in arc welding (preventing metal oxidation), tungsten filament bulbs (slowing evaporation), and metallurgical furnaces.",
+      "pro": "Argon's atomic mass (39.948 u) is famously greater than potassium's (39.098 u), an anomaly resolved only when Moseley's X-ray work ordered the periodic table by atomic number (Z) rather than atomic mass. Over 99.6% of atmospheric Ar is ⁴⁰Ar produced by electron-capture decay of primordial ⁴⁰K—the basis for potassium–argon (K–Ar) geological dating. Only one transient covalent compound, argon fluorohydride (HArF), has been detected, existing only inside solid argon matrices below 27 K."
+    },
+    "flowsOrFormulas": [
+      "Air composition: N₂ (78.1%), O₂ (20.9%), Ar (0.93%), CO₂ (0.04%)",
+      "Radiometric origin: ⁴⁰K + e⁻ → ⁴⁰Ar + ν_e (t½ = 1.25 billion years)",
+      "Inverted mass pair: Ar (Z=18, 39.95 u) before K (Z=19, 39.10 u)"
+    ],
+    "latexFormulas": [
+      "PV = nRT",
+      "\\text{Ar}(g) \\rightarrow \\text{Ar}^+(g) + \\text{e}^- \\quad (\\Delta_i H_1 = 1520\\,\\text{kJ mol}^{-1})"
+    ],
+    "keyFacts": [
+      "Argon makes up nearly 1% (0.93%) of Earth's atmosphere—making it the most common noble gas on Earth.",
+      "Its atomic mass (39.948 u) is higher than potassium's (39.098 u), proving ordering must use Z, not mass.",
+      "Almost all Earth argon is ⁴⁰Ar generated over billions of years from potassium-40 decay."
+    ],
+    "disordersOrMistakes": [
+      "Forgetting argon's role in the periodic table history—ordering strictly by atomic mass would erroneously swap Ar and K.",
+      "Assuming CO₂ is the 3rd most abundant gas in dry air—argon (0.93%) is over 20× more abundant than CO₂ (~0.04%)."
+    ],
+    "relatedIds": ["chem_k", "chem_ne", "chem_he", "phy_pressure"],
+    "mcqs": [
+      {
+        "question": "Which gas is the THIRD most abundant component of dry Earth air?",
+        "options": ["Carbon dioxide (CO₂)", "Argon (Ar)", "Helium (He)", "Hydrogen (H₂)"],
+        "correctIndex": 1,
+        "explanation": "Dry air contains ~78.1% N₂, ~20.9% O₂, and ~0.93% Argon—over 20 times more than CO₂ (~0.04%)."
+      },
+      {
+        "question": "Why is Argon (Z = 18) placed before Potassium (Z = 19) despite having a higher average atomic mass?",
+        "options": [
+          "Argon is a solid at room temperature",
+          "The modern periodic law orders elements by atomic number (Z), not atomic mass",
+          "Potassium is a noble gas",
+          "Argon has more valence electrons than K"
+        ],
+        "correctIndex": 1,
+        "explanation": "Moseley established that chemical periodicity depends on atomic number (nuclear charge Z): Ar has 18 protons (stable octet), while K has 19 protons (alkali metal)."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 18,
+      "symbol": "Ar",
+      "atomicMass": "39.948",
+      "category": "noble_gas",
+      "period": 3,
+      "group": 18,
+      "electronConfig": "[Ne] 3s² 3p⁶"
+    }
+  },
+  {
+    "id": "chem_k",
+    "subject": "chemistry",
+    "title": "Potassium",
+    "subtitle": "Element 19 · Alkali Metal · 39.098 u",
+    "tldr": "An ultra-reactive silvery alkali metal that ignites spontaneously with a lilac flame when dropped in water. As K⁺ it is the principal intracellular cation essential for heart rhythm, nerves, and plant fertilizers (NPK).",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "k", "alkali", "metal", "period 4", "group 1", "fertilizer", "heart"],
+    "levels": {
+      "eli5": "Potassium is a super-excitable metal that bursts into a pretty purple flame the instant it touches water! Inside bananas, potatoes, and your body, safe potassium ions help your heart beat steadily and stop your muscles from cramping.",
+      "ncert": "Potassium (Z = 19, [Ar] 4s¹) begins Period 4 and is significantly more reactive than sodium because its single 4s¹ electron is farther from the nucleus and easily lost (IE₁ = 419 kJ/mol). It floats on water and reacts violently, igniting the released H₂ gas with a lilac-violet flame. Potassium salts (KCl, K₂SO₄) are indispensable fertilizers ('potash' — the K in NPK). In human physiology, K⁺ is the primary ion inside cells and is critical for heartbeat regulation and nerve signalling.",
+      "pro": "According to the Aufbau principle and Madelung (n + l) rule, the 4s orbital (n+l = 4) fills before 3d (n+l = 5) in neutral potassium, giving [Ar] 4s¹. On burning in excess oxygen, potassium uniquely prefers forming potassium superoxide (KO₂), which contains the paramagnetic O₂⁻ ion (bond order 1.5) and is deployed in submarines/spacecraft as a CO₂ scrubber and O₂ generator (4KO₂ + 2CO₂ → 2K₂CO₃ + 3O₂). Trace natural ⁴⁰K makes bananas very slightly radioactive."
+    },
+    "flowsOrFormulas": [
+      "Water reaction: 2K + 2H₂O → 2KOH + H₂↑ (ignites with lilac flame)",
+      "Superoxide formation: K + O₂ → KO₂ (contains paramagnetic O₂⁻)",
+      "CO₂ scrubber: 4KO₂ + 2CO₂ → 2K₂CO₃ + 3O₂↑"
+    ],
+    "latexFormulas": [
+      "2\\text{K} + 2\\text{H}_2\\text{O} \\rightarrow 2\\text{KOH} + \\text{H}_2",
+      "\\text{K} + \\text{O}_2 \\rightarrow \\text{KO}_2"
+    ],
+    "keyFacts": [
+      "Potassium fills the 4s orbital before 3d because (n + l) for 4s is 4, lower than 3d's 5.",
+      "K⁺ imparts a characteristic lilac/violet flame colour (masked by sodium yellow unless viewed through cobalt blue glass).",
+      "Burning K in excess O₂ yields potassium superoxide (KO₂), which regenerates O₂ from exhaled CO₂."
+    ],
+    "disordersOrMistakes": [
+      "Writing [Ar] 3d¹ for neutral potassium—4s fills first ([Ar] 4s¹).",
+      "Assuming K forms K₂O like lithium—larger K⁺ stabilizes the larger superoxide anion O₂⁻, forming KO₂."
+    ],
+    "relatedIds": ["chem_na", "chem_ar", "bio_heart", "chem_redox"],
+    "mcqs": [
+      {
+        "question": "Why does the 19th electron of potassium enter the 4s orbital instead of the 3d orbital?",
+        "options": [
+          "3d orbitals do not exist",
+          "4s has a lower (n + l) value (4) than 3d (5), so it is lower in energy",
+          "4s can hold 10 electrons",
+          "Potassium is a halogen"
+        ],
+        "correctIndex": 1,
+        "explanation": "By Madelung's (n + l) rule, 4s (4+0 = 4) lies lower in energy than 3d (3+2 = 5) in neutral atoms, so K is [Ar] 4s¹."
+      },
+      {
+        "question": "What major product forms when metallic potassium burns in excess oxygen?",
+        "options": ["Normal oxide (K₂O)", "Peroxide (K₂O₂)", "Superoxide (KO₂)", "Hydroxide (KOH)"],
+        "correctIndex": 2,
+        "explanation": "Large alkali cations like K⁺, Rb⁺, and Cs⁺ stabilize the large superoxide ion (O₂⁻) in the crystal lattice, yielding KO₂."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 19,
+      "symbol": "K",
+      "atomicMass": "39.098",
+      "category": "alkali",
+      "period": 4,
+      "group": 1,
+      "electronConfig": "[Ar] 4s¹"
+    }
+  },
+  {
+    "id": "chem_ca",
+    "subject": "chemistry",
+    "title": "Calcium",
+    "subtitle": "Element 20 · Alkaline Earth · 40.078 u",
+    "tldr": "A reactive alkaline earth metal that builds human bones, teeth, coral reefs, limestone, and marble. Its compounds—quicklime (CaO), slaked lime (Ca(OH)₂), and Plaster of Paris—are pillars of construction chemistry.",
+    "iconKey": "atom",
+    "svgAsset": null,
+    "tags": ["element", "ca", "alkaline", "metal", "period 4", "group 2", "bones", "limestone"],
+    "levels": {
+      "eli5": "Calcium is the tough builder mineral inside your bones and teeth—that's why milk and cheese help you grow strong! The exact same element forms seashells, chalk, white cliffs, marble statues, and cement.",
+      "ncert": "Calcium (Z = 20, [Ar] 4s²) is a Group 2 alkaline earth metal that reacts steadily with cold water to produce Ca(OH)₂ and H₂ gas, and burns with a brick-red flame. Its core industrial cycle starts with heating limestone (CaCO₃) to yield quicklime (CaO), which reacts exothermically with water to form slaked lime (Ca(OH)₂, limewater). Turning limewater milky is the classic test for CO₂. Plaster of Paris (CaSO₄·½H₂O) sets into hard gypsum (CaSO₄·2H₂O) when mixed with water.",
+      "pro": "Ca²⁺ is the dominant structural and signalling divalent cation in biology: hydroxyapatite (Ca₁₀(PO₄)₆(OH)₂) provides bone strength, while intracellular Ca²⁺ spikes (from nanomolar resting levels to micromolar) trigger muscle contraction (troponin binding), blood clotting cascades, and synaptic neurotransmitter release. Excess CO₂ bubbled through milky CaCO₃ suspension forms soluble calcium bicarbonate Ca(HCO₃)₂, turning the solution clear again—the exact chemistry behind limestone caves and stalactites."
+    },
+    "flowsOrFormulas": [
+      "Thermal decomposition: CaCO₃ → CaO + CO₂↑ (quicklime kiln)",
+      "Slaking of lime: CaO + H₂O → Ca(OH)₂ (strongly exothermic)",
+      "Limewater test for CO₂: Ca(OH)₂ + CO₂ → CaCO₃↓ (milky) + H₂O",
+      "Plaster of Paris setting: CaSO₄·½H₂O + 1½H₂O → CaSO₄·2H₂O (gypsum)"
+    ],
+    "latexFormulas": [
+      "\\text{CaCO}_3 \\xrightarrow{\\Delta} \\text{CaO} + \\text{CO}_2",
+      "\\text{CaO} + \\text{H}_2\\text{O} \\rightarrow \\text{Ca(OH)}_2"
+    ],
+    "keyFacts": [
+      "Calcium gives a characteristic brick-red colour in a flame test.",
+      "Plaster of Paris is calcium sulfate hemihydrate (CaSO₄·½H₂O), made by carefully heating gypsum at 373 K.",
+      "Passing excess CO₂ into milky limewater redissolves CaCO₃ into clear soluble Ca(HCO₃)₂."
+    ],
+    "disordersOrMistakes": [
+      "Overheating gypsum above 393 K—it loses all water of crystallization to form 'dead burnt plaster' (anhydrous CaSO₄) that will not set.",
+      "Assuming milkiness stays forever when excess CO₂ bubbles through limewater—it clears up again as soluble bicarbonate forms."
+    ],
+    "relatedIds": ["chem_mg", "chem_c", "bio_heart", "chem_acids_bases"],
+    "mcqs": [
+      {
+        "question": "What happens when excess CO₂ gas is bubbled continuously through limewater (Ca(OH)₂)?",
+        "options": [
+          "It turns blue",
+          "It turns milky first, then clears up as soluble Ca(HCO₃)₂ forms",
+          "It explodes",
+          "No reaction occurs"
+        ],
+        "correctIndex": 1,
+        "explanation": "Initial CO₂ precipitates white insoluble CaCO₃ (milkiness); excess CO₂ converts it into soluble calcium hydrogencarbonate, Ca(HCO₃)₂."
+      },
+      {
+        "question": "What is the chemical formula of Plaster of Paris?",
+        "options": ["CaSO₄·2H₂O", "CaSO₄·½H₂O", "CaCO₃", "Ca(OH)₂"],
+        "correctIndex": 1,
+        "explanation": "Plaster of Paris is calcium sulfate hemihydrate (CaSO₄·½H₂O), obtained by heating gypsum (CaSO₄·2H₂O) to 373 K."
+      }
+    ],
+    "meta": {
+      "atomicNumber": 20,
+      "symbol": "Ca",
+      "atomicMass": "40.078",
+      "category": "alkaline",
+      "period": 4,
+      "group": 2,
+      "electronConfig": "[Ar] 4s²"
+    }
+  },
+  {
+    "id": "chem_acids_bases",
+    "subject": "chemistry",
+    "title": "Acids, Bases & pH",
+    "subtitle": "Core Concept · Proton & Electron-Pair Chemistry",
+    "tldr": "Acids and bases drive neutralization, digestion, buffers, and titration chemistry across the logarithmic pH scale (0–14). Three complementary theories define them: Arrhenius, Brønsted-Lowry, and Lewis.",
+    "iconKey": "flask_conical",
+    "svgAsset": null,
+    "tags": ["concept", "acid", "base", "ph", "buffer", "neutralization", "titration"],
+    "levels": {
+      "eli5": "Acids taste sour like lemons and vinegar, while bases feel slippery like soap. The pH scale is like a ruler from 0 (super sour acid) to 14 (super strong base), with pure water sitting right in the middle at 7. Mix the right amount of acid and base together and they calm each other down into plain salt and water!",
+      "ncert": "Arrhenius defines acids as H⁺ donors and bases as OH⁻ donors in water; Brønsted-Lowry generalizes them to proton (H⁺) donors and acceptors (forming conjugate acid-base pairs); Lewis defines acids as electron-pair acceptors (e.g., BF₃, AlCl₃) and bases as electron-pair donors (e.g., NH₃). pH = -log₁₀[H⁺] measures acidity logarithmically, so each 1-unit drop means 10× higher [H⁺]. Neutralization combines an acid and base to yield salt and water, while indicators (litmus, phenolphthalein, methyl orange) signal equivalence points.",
+      "pro": "Water auto-ionizes with K_w = [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴ at 298 K, giving pH + pOH = 14 (note that K_w increases with temperature, so neutral water has pH < 7 at 100°C). Buffer solutions resist pH shifts upon modest acid/base addition and are quantified by the Henderson-Hasselbalch equation, maximizing capacity when pH = pK_a. Salt hydrolysis determines solution pH: strong acid + weak base yields acidic salts (NH₄Cl, pH < 7), whereas weak acid + strong base yields basic salts (CH₃COONa, pH > 7)."
+    },
+    "flowsOrFormulas": [
+      "Neutralization: Acid + Base → Salt + Water (ΔH ≈ -57.3 kJ/mol for strong pairs)",
+      "Three definitions: Arrhenius (H⁺/OH⁻) ⊂ Brønsted-Lowry (H⁺ donor/acceptor) ⊂ Lewis (e⁻-pair acceptor/donor)",
+      "Conjugate pairs: HA + B ⇌ A⁻ (conjugate base) + HB⁺ (conjugate acid)",
+      "Blood buffer: H₂CO₃ / HCO₃⁻ tightly holds blood pH at 7.35–7.45"
+    ],
+    "latexFormulas": [
+      "\\text{pH} = -\\log_{10}[\\text{H}^+], \\quad \\text{pH} + \\text{pOH} = 14",
+      "\\text{pH} = \\text{p}K_a + \\log_{10}\\left(\\frac{[\\text{A}^-]}{[\\text{HA}]}\\right)"
+    ],
+    "keyFacts": [
+      "Every 1-unit decrease on the pH scale represents a 10-fold increase in hydrogen ion concentration [H⁺].",
+      "Every Brønsted-Lowry acid is a Lewis acid, but some Lewis acids (like BF₃) contain no hydrogen at all.",
+      "Strong acid–strong base neutralizations always release nearly the same enthalpy (-57.3 kJ/mol)."
+    ],
+    "disordersOrMistakes": [
+      "Assuming neutral water always has pH = 7 at every temperature—at higher temperatures K_w rises, so pure neutral water has pH < 7 (e.g., ~6.14 at 100°C).",
+      "Assuming pH can never go below 0 or above 14—concentrated strong acids (e.g., 10 M HCl) have negative pH."
+    ],
+    "relatedIds": ["chem_h", "chem_cl", "chem_b", "bio_stomach"],
+    "mcqs": [
+      {
+        "question": "If the pH of a solution drops from 5 to 3, how does its [H⁺] concentration change?",
+        "options": [
+          "Increases by 2×",
+          "Decreases by 2×",
+          "Increases by 100×",
+          "Decreases by 100×"
+        ],
+        "correctIndex": 2,
+        "explanation": "Because pH is logarithmic (base 10), a drop of 2 pH units corresponds to a 10² = 100-fold increase in [H⁺]."
+      },
+      {
+        "question": "According to the Lewis definition, BF₃ behaves as an acid because it:",
+        "options": [
+          "Donates a proton (H⁺)",
+          "Produces OH⁻ in water",
+          "Accepts a lone pair of electrons",
+          "Has a pH below 7"
+        ],
+        "correctIndex": 2,
+        "explanation": "Boron in BF₃ has only 6 valence electrons (incomplete octet), so it readily accepts an electron pair—making it a classic Lewis acid."
+      },
+      {
+        "question": "An aqueous solution of ammonium chloride (NH₄Cl) is:",
+        "options": ["Strongly basic", "Neutral (pH = 7)", "Slightly acidic (pH < 7)", "Amphoteric"],
+        "correctIndex": 2,
+        "explanation": "NH₄Cl is the salt of a strong acid (HCl) and a weak base (NH₄OH); NH₄⁺ hydrolyzes slightly to produce H₃O⁺, giving pH < 7."
+      }
+    ],
+    "meta": {
+      "atomicNumber": null,
+      "symbol": "pH",
+      "atomicMass": null,
+      "category": "concept",
+      "period": null,
+      "group": null,
+      "electronConfig": null
+    }
+  },
+  {
+    "id": "chem_redox",
+    "subject": "chemistry",
+    "title": "Redox & Electrochemistry",
+    "subtitle": "Core Concept · Electron Transfer & Cells",
+    "tldr": "Oxidation-reduction (redox) reactions transfer electrons between species—driving batteries, rusting, combustion, photosynthesis, and industrial smelting. Remember OIL RIG: Oxidation Is Loss, Reduction Is Gain.",
+    "iconKey": "zap",
+    "svgAsset": null,
+    "tags": ["concept", "redox", "oxidation", "reduction", "battery", "electrochemistry"],
+    "levels": {
+      "eli5": "Redox is a game of catch played with electrons! One atom throws electrons away (oxidation) and another atom catches them (reduction)—they always happen together. Batteries are clever cages that force those flying electrons through wires to light up your phone!",
+      "ncert": "Oxidation is loss of electrons (increase in oxidation number), while reduction is gain of electrons (decrease in oxidation number). The oxidizing agent gets reduced itself, and the reducing agent gets oxidized. A galvanic (voltaic) cell converts spontaneous chemical energy into electricity (anode is negative, site of oxidation; cathode is positive, site of reduction). The salt bridge maintains electrical neutrality without mixing the half-cells. Disproportionation occurs when the same element is simultaneously oxidized and reduced (e.g., 2H₂O₂ → 2H₂O + O₂).",
+      "pro": "Standard cell potential E°_cell = E°_cathode - E°_anode connects directly to Gibbs free energy via ΔG° = -nFE°_cell; a positive E°_cell guarantees spontaneity at standard state. Under non-standard concentrations, the Nernst equation (E = E° - (0.0591/n) log Q at 298 K) governs cell voltage. In electrolytic cells, an external voltage drives non-spontaneous redox (Faraday's laws: m = ZIt); note that polarity flips relative to galvanic cells, though oxidation ALWAYS remains at the anode (AN OX) and reduction ALWAYS at the cathode (RED CAT)."
+    },
+    "flowsOrFormulas": [
+      "Mnemonics: OIL RIG (Oxidation Is Loss, Reduction Is Gain) · AN OX, RED CAT",
+      "Daniell cell: Zn(s) | Zn²⁺(aq) || Cu²⁺(aq) | Cu(s) (E°_cell = +1.10 V)",
+      "Thermodynamics: ΔG° = -nFE°_cell (spontaneous when E°_cell > 0)",
+      "Disproportionation example: Cl₂ + H₂O → HCl (-1) + HClO (+1)"
+    ],
+    "latexFormulas": [
+      "\\text{Zn} + \\text{Cu}^{2+} \\rightarrow \\text{Zn}^{2+} + \\text{Cu}",
+      "E^\\circ_{\\text{cell}} = E^\\circ_{\\text{cathode}} - E^\\circ_{\\text{anode}}"
+    ],
+    "keyFacts": [
+      "Oxidation ALWAYS occurs at the anode and reduction ALWAYS occurs at the cathode—in both galvanic and electrolytic cells.",
+      "The oxidizing agent is the species that gets REDUCED; the reducing agent gets OXIDIZED.",
+      "A salt bridge (e.g., KCl/agar) prevents charge build-up and completes the internal ionic circuit."
+    ],
+    "disordersOrMistakes": [
+      "Memorizing 'anode is always negative'—that holds only for galvanic cells; in electrolytic cells the anode is positive!",
+      "Confusing oxidation state with formal charge or actual ionic charge in covalent bonds."
+    ],
+    "relatedIds": ["chem_li", "chem_f", "chem_al", "phy_ohms_law"],
+    "mcqs": [
+      {
+        "question": "In the reaction Zn + Cu²⁺ → Zn²⁺ + Cu, which species acts as the OXIDIZING agent?",
+        "options": ["Zn", "Cu²⁺", "Zn²⁺", "Cu"],
+        "correctIndex": 1,
+        "explanation": "Cu²⁺ accepts electrons and is reduced to Cu, thereby oxidizing Zn to Zn²⁺—so Cu²⁺ is the oxidizing agent."
+      },
+      {
+        "question": "Which process ALWAYS occurs at the anode in ANY electrochemical cell?",
+        "options": ["Reduction", "Oxidation", "Precipitation", "Electron gain"],
+        "correctIndex": 1,
+        "explanation": "By universal definition (AN OX, RED CAT), oxidation occurs at the anode and reduction at the cathode in both galvanic and electrolytic cells."
+      },
+      {
+        "question": "A galvanic cell has E°_cell = +1.10 V. Which statement is true at standard conditions?",
+        "options": [
+          "ΔG° > 0 and the reaction is non-spontaneous",
+          "ΔG° < 0 and the reaction is spontaneous",
+          "ΔG° = 0 (at equilibrium)",
+          "No electrons flow"
+        ],
+        "correctIndex": 1,
+        "explanation": "Since ΔG° = -nFE°_cell, a positive E°_cell gives a negative ΔG°, indicating a thermodynamically spontaneous reaction."
+      }
+    ],
+    "meta": {
+      "atomicNumber": null,
+      "symbol": "e⁻",
+      "atomicMass": null,
+      "category": "concept",
+      "period": null,
+      "group": null,
+      "electronConfig": null
+    }
+  },
+  {
+    "id": "chem_bonding",
+    "subject": "chemistry",
+    "title": "Chemical Bonding",
+    "subtitle": "Core Concept · Ionic, Covalent, VSEPR & MO",
+    "tldr": "Atoms bond to lower their potential energy by transferring (ionic), sharing (covalent), or pooling (metallic) valence electrons. VSEPR predicts 3D shapes, while MO theory explains bond order and magnetism.",
+    "iconKey": "link_2",
+    "svgAsset": null,
+    "tags": ["concept", "bonding", "ionic", "covalent", "vsepr", "hybridization", "mo theory"],
+    "levels": {
+      "eli5": "Atoms don't like feeling lonely with half-empty outer shells! Some atoms give electrons away and snap together like magnets (ionic), some hold hands and share electrons (covalent), and metals throw their electrons into a giant shared swimming pool!",
+      "ncert": "Ionic (electrovalent) bonds form via electrostatic attraction after complete electron transfer (e.g., NaCl), yielding high-melting brittle solids that conduct when molten/dissolved. Covalent bonds share electron pairs (e.g., H₂O, CH₄, N₂); unequal sharing creates polar bonds measured by dipole moment (μ = q × d). VSEPR theory predicts shapes from electron-pair repulsions (LP–LP > LP–BP > BP–BP): CH₄ is tetrahedral (109.5°), NH₃ is trigonal pyramidal (107°), and H₂O is bent (104.5°). Hydrogen bonding gives water its abnormally high boiling point.",
+      "pro": "No bond is purely ionic or covalent: Fajans' rules state that small, highly charged cations and large, polarizable anions induce covalent character (e.g., LiI > LiF). Valence Bond (VB) theory invokes hybridization (sp, sp², sp³, sp³d, sp³d²) to explain directional geometry, while Molecular Orbital (MO) theory constructs bonding (σ, π) and antibonding (σ*, π*) orbitals across the whole molecule to compute bond order = ½(N_b − N_a) and predict magnetic behaviour (explaining paramagnetic O₂). For species with ≤14 electrons (like N₂), s–p mixing places π₂p below σ₂p."
+    },
+    "flowsOrFormulas": [
+      "Repulsion hierarchy (VSEPR): lone pair–lone pair > lone pair–bond pair > bond pair–bond pair",
+      "Bond angle contraction: CH₄ (109.5°, 0 LP) > NH₃ (107°, 1 LP) > H₂O (104.5°, 2 LP)",
+      "Fajans' rules: small cation + large anion → more covalent character",
+      "Bond order vs. length: higher bond order → shorter, stronger bond (C≡C < C=C < C–C)"
+    ],
+    "latexFormulas": [
+      "\\text{BO} = \\frac{1}{2}(N_b - N_a)",
+      "\\mu = q \\times d"
+    ],
+    "keyFacts": [
+      "Lone pairs occupy more space than bonding pairs, compressing bond angles from 109.5° (CH₄) to 107° (NH₃) and 104.5° (H₂O).",
+      "Symmetric molecules like CO₂, BF₃, and CCl₄ have zero net dipole moment (μ = 0) despite polar individual bonds.",
+      "Higher bond order yields greater bond dissociation enthalpy and shorter internuclear distance."
+    ],
+    "disordersOrMistakes": [
+      "Confusing electron-pair geometry with molecular shape—H₂O has tetrahedral electron geometry but a BENT molecular shape.",
+      "Assuming polar bonds automatically make a polar molecule—symmetry cancels dipoles in CO₂ (linear), BF₃ (planar), and CCl₄ (tetrahedral)."
+    ],
+    "relatedIds": ["chem_c", "chem_o", "chem_f", "chem_na"],
+    "mcqs": [
+      {
+        "question": "Why is the H–O–H bond angle in water (104.5°) smaller than the H–C–H angle in methane (109.5°)?",
+        "options": [
+          "Oxygen is heavier than carbon",
+          "Water has two lone pairs whose LP–LP and LP–BP repulsions compress the bonding angle",
+          "Water is sp hybridized",
+          "Methane is ionic"
+        ],
+        "correctIndex": 1,
+        "explanation": "According to VSEPR theory, lone pair–lone pair repulsion > lone pair–bond pair > bond pair–bond pair, squeezing the two O–H bonds closer together."
+      },
+      {
+        "question": "Which molecule has polar individual bonds yet a ZERO net dipole moment (μ = 0)?",
+        "options": ["H₂O", "NH₃", "CO₂", "HCl"],
+        "correctIndex": 2,
+        "explanation": "CO₂ is linear (O=C=O), so the two equal and opposite C=O bond dipoles cancel completely, yielding μ = 0."
+      },
+      {
+        "question": "What is the bond order of the N₂ molecule (14 electrons; N_b = 10, N_a = 4)?",
+        "options": ["1", "2", "2.5", "3"],
+        "correctIndex": 3,
+        "explanation": "Using MO theory: BO = ½(N_b − N_a) = ½(10 − 4) = 3, matching the ultra-strong N≡N triple bond."
+      }
+    ],
+    "meta": {
+      "atomicNumber": null,
+      "symbol": "≡",
+      "atomicMass": null,
+      "category": "concept",
+      "period": null,
+      "group": null,
+      "electronConfig": null
+    }
+  }
+]
