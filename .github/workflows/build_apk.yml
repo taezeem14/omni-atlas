@@ -75,11 +75,15 @@ jobs:
             build/app/outputs/flutter-apk/app-x86_64-release.apk
           retention-days: 30
 
-      - name: Attach APKs to GitHub Release (on version tags)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish APKs to GitHub Release (latest on main / versioned on tags)
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'latest' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/v') && format('OmniAtlas {0}', github.ref_name) || 'OmniAtlas Latest Build' }}
+          make_latest: "true"
           generate_release_notes: true
           files: |
             build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
             build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk
+            build/app/outputs/flutter-apk/app-x86_64-release.apk
