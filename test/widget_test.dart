@@ -1,0 +1,61 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:omni_atlas/core/data/topic_repository.dart';
+import 'package:omni_atlas/core/models/topic_model.dart';
+import 'package:omni_atlas/core/state/app_providers.dart';
+import 'package:omni_atlas/main.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  testWidgets('OmniAtlas Home Hub renders all 6 subject canvases', (
+    WidgetTester tester,
+  ) async {
+    tester.view.physicalSize = const Size(430, 980);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+
+    final topics = <TopicItem>[];
+    for (final path in TopicRepository.assetFiles) {
+      final list = jsonDecode(File(path).readAsStringSync()) as List<dynamic>;
+      for (final item in list) {
+        topics.add(TopicItem.fromJson(item as Map<String, dynamic>));
+      }
+    }
+    final repo = TopicRepository()..loadFromTopics(topics);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          topicRepositoryProvider.overrideWithValue(repo),
+        ],
+        child: const OmniAtlasApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('OmniAtlas'), findsOneWidget);
+    expect(find.text('Biology'), findsOneWidget);
+    expect(find.text('Chemistry'), findsOneWidget);
+    expect(find.text('Physics'), findsOneWidget);
+    expect(find.text('Mathematics'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('CS & Languages'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('History & Geo'), findsOneWidget);
+    expect(find.text('CS & Languages'), findsOneWidget);
+  });
+}
