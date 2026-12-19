@@ -1,0 +1,425 @@
+[
+  {
+    "id": "cs_algorithms_bigo",
+    "subject": "cs_languages",
+    "title": "Algorithms & Big-O Notation",
+    "subtitle": "Measuring How Time and Memory Scale with Input Size",
+    "tldr": "Big-O notation classifies an algorithm's worst-case growth rate in runtime or memory as input size n scales toward infinity, stripping away hardware differences and constant factors.",
+    "iconKey": "cpu",
+    "svgAsset": null,
+    "system": null,
+    "hotspot": null,
+    "tags": ["algorithms", "complexity", "big-o", "divide-and-conquer", "recursion"],
+    "levels": {
+      "eli5": "Imagine looking for one friend's name in a giant phone book. Checking every page one by one takes twice as long when the book doubles in size, but splitting the book in half each time (binary search) only adds one extra step even if the book doubles! Big-O is a shortcut label telling programmers how quickly a task slows down when the pile of data grows huge.",
+      "ncert": "An algorithm is a finite, unambiguous step-by-step procedure for solving a computational problem. Because execution time in seconds varies across computers, analysts measure time and space complexity asymptotically as a function of input size n. Big-O notation (O) expresses an upper bound on growth rate by keeping only the dominant term and dropping constant multipliers—so 3n^2 + 10n + 7 simplifies to O(n^2). Common complexity classes ordered from fastest to slowest growth are: O(1) constant (array index lookup), O(log n) logarithmic (binary search on sorted data), O(n) linear (single scan), O(n log n) linearithmic (merge sort), O(n^2) quadratic (nested loops such as bubble/insertion sort), and O(2^n) exponential (naive recursive Fibonacci). Space complexity counts extra memory allocated (including the recursion call stack). Comparing asymptotic bounds lets engineers predict whether an algorithm remains practical when n jumps from 100 to 1,000,000 items.",
+      "pro": "Formally, f(n) = O(g(n)) iff there exist constants c > 0 and n_0 >= 0 such that 0 <= f(n) <= c g(n) for all n >= n_0; Big-Omega gives the asymptotic lower bound and Big-Theta defines a tight bound. Divide-and-conquer recurrences T(n) = aT(n/b) + f(n) are resolved by the Master Theorem by comparing f(n) against the critical leaf exponent n^(log_b a)—for merge sort (a=2, b=2, f(n)=n), Case 2 yields Theta(n log n), while binary search (a=1, b=2, f(n)=1) yields Theta(log n). Information-theoretic lower bounds prove that any comparison-based sorting algorithm requires Omega(n log n) comparisons in the worst case (since log_2(n!) = Theta(n log n) decision-tree height). Amortized analysis (aggregate, accounting, or potential methods) distinguishes occasional expensive operations from average cost per operation—e.g., dynamic array doubling incurs O(n) on resize yet achieves O(1) amortized append. Beyond polynomial time (P), NP captures problems verifiable in polynomial time, where reductions classify NP-complete problems for which no polynomial algorithm is known."
+    },
+    "flowsOrFormulas": [
+      "Growth Hierarchy (Fastest → Slowest): O(1) < O(log n) < O(n) < O(n log n) < O(n^2) < O(2^n) < O(n!)",
+      "Simplification Rule: Drop lower-order terms & constant factors (e.g., 5n log n + 100n + 42 → O(n log n))",
+      "Binary Search Flow: Check midpoint → Target smaller? Search left half | Target larger? Search right half → Input halves each step → O(log n)",
+      "Merge Sort Flow: Divide array in half → Recursively sort both halves → Linearly merge sorted halves → T(n) = 2T(n/2) + O(n) → O(n log n)"
+    ],
+    "latexFormulas": [
+      "T(n) = a T\\left(\\frac{n}{b}\\right) + f(n) \\quad (\\text{Master Theorem Recurrence})",
+      "\\log_2(n!) \\approx n \\log_2 n - 1.44n \\quad (\\text{Comparison Sort Lower Bound})",
+      "\\sum_{i=1}^{n} i = \\frac{n(n+1)}{2} \\in O(n^2)"
+    ],
+    "keyFacts": [
+      "Doubling n multiplies runtime by 1 for O(1), adds 1 step for O(log n), multiplies by 2 for O(n), and multiplies by 4 for O(n^2).",
+      "In computer science, log n without a subscript almost always means base-2 (log_2 n), though changing log base only multiplies by a constant and does not change Big-O.",
+      "Quick sort averages O(n log n) time, but degenerates to O(n^2) with consistently poor pivots (e.g., already sorted array choosing first element).",
+      "Space complexity includes the recursion call stack: merge sort needs O(n) auxiliary space, while iterative binary search uses O(1) space."
+    ],
+    "disordersOrMistakes": [
+      "Confusing Big-O with 'worst case': Big-O is an asymptotic upper bound that can describe best, average, or worst-case functions (e.g., worst-case time can be Omega(n^2) too).",
+      "Forgetting hidden linear work inside loops: calling array insert/remove at index 0 or substring slicing inside an n-iteration loop turns O(n) into O(n^2).",
+      "Ignoring recursion stack memory when reporting space complexity (claiming recursive DFS or recursive binary search uses O(1) space).",
+      "Dropping a second independent variable: iterating through array A of length m and array B of length n is O(m + n) or O(m × n), NOT O(n) or O(n^2)."
+    ],
+    "relatedIds": ["cs_data_structures", "math_exponents", "math_sequences", "hum_information_age"],
+    "mcqs": [
+      {
+        "question": "If an O(n^2) algorithm takes 4 seconds to process 1,000 items, approximately how long will it take to process 3,000 items (ignoring lower-order terms)?",
+        "options": ["12 seconds", "16 seconds", "27 seconds", "36 seconds"],
+        "correctIndex": 3,
+        "explanation": "Because n triples (3×) and runtime grows with n^2, runtime scales by 3^2 = 9×: 4 s × 9 = 36 seconds."
+      },
+      {
+        "question": "What is the time complexity of searching for a target value in a sorted array of n elements using binary search?",
+        "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+        "correctIndex": 1,
+        "explanation": "Binary search discards half of the remaining search interval on every comparison, completing in at most floor(log_2 n) + 1 steps."
+      },
+      {
+        "question": "A comparison-based sorting algorithm solves T(n) = 2T(n/2) + n. What is its tight asymptotic time complexity?",
+        "options": ["Theta(n)", "Theta(n log n)", "Theta(n^2)", "Theta(log n)"],
+        "correctIndex": 1,
+        "explanation": "By Case 2 of the Master Theorem (a=2, b=2, n^(log_2 2) = n, matching f(n) = n), T(n) = Theta(n log n)—the recurrence for Merge Sort."
+      }
+    ],
+    "meta": {
+      "category": "Computer Science",
+      "coreConcept": "Asymptotic Analysis",
+      "keyThreshold": "n log n comparison sort bound"
+    }
+  },
+  {
+    "id": "cs_binary_logic",
+    "subject": "cs_languages",
+    "title": "Binary & Boolean Logic",
+    "subtitle": "How Transistors Encode Numbers, Text, and Decisions",
+    "tldr": "Computers represent every number, letter, image, and instruction using base-2 bits (0 and 1), manipulating them through Boolean logic gates built from billions of microscopic transistors.",
+    "iconKey": "binary",
+    "svgAsset": null,
+    "system": null,
+    "hotspot": null,
+    "tags": ["binary", "boolean-algebra", "logic-gates", "de-morgans", "twos-complement"],
+    "levels": {
+      "eli5": "Imagine a row of light switches where OFF means 0 and ON means 1. With just 8 switches, you can make 256 different secret patterns—enough to stand for numbers, alphabet letters, or shades of color. Tiny rule-boxes called logic gates check whether switches are ON or OFF to make decisions like 'only ring the bell if BOTH the button is pressed AND the power is ON.'",
+      "ncert": "The binary number system uses base 2 with two digits (bits), 0 and 1, where each position represents a power of 2 from right to left (1, 2, 4, 8, 16, ...). Eight bits form one byte, storing 2^8 = 256 distinct patterns (unsigned range 0 to 255). Hexadecimal (base 16: 0–9, A–F) serves as a compact shorthand because exactly 4 bits map cleanly to 1 hex digit. Digital circuits combine inputs using fundamental Boolean logic gates: AND (output 1 only if all inputs are 1), OR (output 1 if at least one input is 1), NOT (inverts input), and XOR (output 1 if inputs differ). NAND and NOR are universal gates because any other Boolean function can be built solely from them. Truth tables list every possible input combination and output, while De Morgan's Laws show how negation distributes over AND and OR expressions.",
+      "pro": "Signed integers in modern hardware almost universally employ two's complement representation: inverting all bits and adding 1 negates a value, eliminating duplicate zero representations and unifying signed/unsigned addition in the same ALU adder over a range of -2^(k-1) to 2^(k-1) - 1. Combinational arithmetic starts with the half-adder (Sum = A XOR B, Carry = A AND B) and cascades full adders into ripple-carry or carry-lookahead adders reducing propagation delay from O(k) to O(log k). Boolean minimization transforms canonical Sum-of-Products (minterms) or Product-of-Sums (maxterms) expressions using Boolean identities, Karnaugh maps (Gray-coded adjacency up to ~4–6 variables), or the Quine–McCluskey algorithm to minimize gate count and propagation depth. Functional completeness of {NAND} and {NOR} underpins CMOS design—CMOS NAND uses fewer transistors and faster pull-down series NMOS paths than non-inverting AND. Real numbers follow IEEE 754 floating-point encoding (sign bit, biased exponent, normalized mantissa), explaining precision loss such as 0.1 + 0.2 != 0.3 in binary."
+    },
+    "flowsOrFormulas": [
+      "Positional Value (Base 2): 101101_2 = 32 + 0 + 8 + 4 + 0 + 1 = 45_10",
+      "Two's Complement Negation: Start with +x in k bits → Flip every bit (1's complement) → Add 1 → Result is -x",
+      "De Morgan's Laws: NOT(A OR B) = (NOT A) AND (NOT B)  |  NOT(A AND B) = (NOT A) OR (NOT B)",
+      "Half Adder: Sum = A XOR B  |  Carry = A AND B"
+    ],
+    "latexFormulas": [
+      "N_{\\text{values}} = 2^k \\quad (\\text{Unsigned range: } 0 \\text{ to } 2^k - 1)",
+      "\\text{Signed Two's Complement: } -2^{k-1} \\le x \\le 2^{k-1} - 1",
+      "(A + B)' = A' \\times B', \\quad (A \\times B)' = A' + B'"
+    ],
+    "keyFacts": [
+      "1 byte = 8 bits = 2 hex digits (nibbles); 1 KiB = 2^10 = 1,024 bytes (vs decimal 1 KB = 1,000 bytes).",
+      "NAND and NOR are functionally complete (universal gates): every Boolean circuit can be built using only NAND gates or only NOR gates.",
+      "Two's complement has only one representation of zero (00000000) and stores -128 to +127 in 8 bits.",
+      "XOR (exclusive OR) acts as a bit-flipper and is fundamental to parity checks, cryptography, and binary addition."
+    ],
+    "disordersOrMistakes": [
+      "Off-by-one max value: an 8-bit unsigned integer holds 256 values, so the MAXIMUM value is 255 (2^8 - 1), NOT 256.",
+      "Integer overflow: adding 1 to 127 (01111111) in 8-bit signed two's complement wraps silently around to -128 (10000000).",
+      "Misapplying De Morgan's Law: forgetting to flip AND ↔ OR when pushing NOT inside parentheses (writing (A + B)' = A' + B' instead of A'B').",
+      "Testing floating-point equality with == (e.g., 0.1 + 0.2 == 0.3 is false in IEEE 754 binary64 due to repeating base-2 fractions)."
+    ],
+    "relatedIds": ["cs_algorithms_bigo", "cs_data_structures", "math_exponents", "hum_information_age"],
+    "mcqs": [
+      {
+        "question": "What is the decimal (base-10) equivalent of the unsigned binary number 110101_2?",
+        "options": ["45", "51", "53", "57"],
+        "correctIndex": 2,
+        "explanation": "1×32 + 1×16 + 0×8 + 1×4 + 0×2 + 1×1 = 32 + 16 + 4 + 1 = 53."
+      },
+      {
+        "question": "Which pair consists exclusively of universal logic gates (able to implement any Boolean function on their own)?",
+        "options": ["AND and OR", "XOR and XNOR", "NAND and NOR", "AND and NOT"],
+        "correctIndex": 2,
+        "explanation": "Both NAND and NOR are functionally complete; you can construct NOT, AND, OR, and XOR using only NAND gates (or only NOR gates)."
+      },
+      {
+        "question": "What range of signed integers can be represented using 8-bit two's complement?",
+        "options": ["-127 to +127", "-128 to +127", "-128 to +128", "0 to 255"],
+        "correctIndex": 1,
+        "explanation": "With k = 8 bits, two's complement covers -2^(8-1) to 2^(8-1) - 1, which is -128 to +127 (256 distinct values including a single zero)."
+      }
+    ],
+    "meta": {
+      "category": "Computer Science",
+      "base": "Base-2 (Binary)",
+      "universalGates": "NAND, NOR"
+    }
+  },
+  {
+    "id": "cs_data_structures",
+    "subject": "cs_languages",
+    "title": "Data Structures",
+    "subtitle": "Organizing Memory for Fast Lookup, Insertion, and Traversal",
+    "tldr": "Data structures arrange data in memory so specific operations—random access, searching, sorting, or priority extraction—run efficiently, trading memory overhead against speed.",
+    "iconKey": "layers",
+    "svgAsset": null,
+    "system": null,
+    "hotspot": null,
+    "tags": ["data-structures", "arrays", "trees", "hash-tables", "graphs"],
+    "levels": {
+      "eli5": "How you organize your room changes how fast you find things. Clothes lined up on numbered hangers (arrays) are instant to grab if you know the number; a stack of plates (stack) only lets you take the top one off first; and a labeled cubby wall (hash table) lets you jump straight to your socks in one step!",
+      "ncert": "A data structure defines both how values are stored in memory and which operations are supported efficiently. Linear structures arrange elements sequentially: Arrays store elements contiguously for O(1) index access but O(n) middle insertion; Linked Lists chain nodes with pointers for O(1) insertion at a known node but O(n) search; Stacks follow LIFO (Last-In, First-Out, e.g., undo history and function call stacks); Queues follow FIFO (First-In, First-Out, e.g., print jobs and task schedulers). Non-linear structures represent hierarchies and networks: Trees (such as Binary Search Trees where left child < parent < right child) enable rapid hierarchical searching, while Graphs connect vertices with edges (directed/undirected, weighted/unweighted) to model maps and social networks. Hash Tables map keys to array indices using a hash function, delivering near-instant average-case O(1) lookup, insertion, and deletion.",
+      "pro": "Performance hinges on both asymptotic complexity and memory hierarchy (spatial/temporal cache locality): contiguous arrays exploit CPU cache lines, whereas pointer-chasing linked lists suffer frequent cache misses. Self-balancing binary search trees (AVL trees maintaining |height_L - height_R| <= 1, Red-Black trees guaranteeing max height <= 2 log_2(n+1)) prevent O(n) worst-case skew, guaranteeing O(log n) search, insert, delete, and ordered iteration. Binary Heaps are implicit array-backed complete binary trees (parent at floor((i-1)/2)) supporting O(1) min/max peek, O(log n) push/pop, and O(n) bottom-up Floyd heapify. Hash tables maintain average O(1) operations as long as load factor lambda = n/m remains bounded (typically <= 0.75) with uniform hashing; collisions resolve via separate chaining or open addressing (linear/quadratic probing, double hashing), while worst-case adversarial keys degenerate to O(n). Graphs are represented via adjacency lists (O(V + E) space, optimal for sparse graphs) or adjacency matrices (O(V^2) space, O(1) edge checks), powering BFS (O(V+E) unweighted shortest path), DFS, and Dijkstra's algorithm (O((V+E) log V) with a binary heap)."
+    },
+    "flowsOrFormulas": [
+      "Array Index Address: addr(i) = base_address + i × element_size → O(1) random access",
+      "BST Ordering Invariant: Every key in Left Subtree < Node Key < Every key in Right Subtree (Inorder traversal yields sorted order)",
+      "Stack (LIFO): Push/Pop only at Top | Queue (FIFO): Enqueue at Rear, Dequeue at Front",
+      "Hash Table Lookup: key → hash(key) mod m → Bucket index → Handle collision (chaining or probing) → Average O(1)"
+    ],
+    "latexFormulas": [
+      "\\text{Load Factor } \\lambda = \\frac{n}{m}",
+      "\\text{Max Height (Balanced BST)} \\approx \\log_2(n)",
+      "\\text{Adjacency Matrix Space} = O(V^2)"
+    ],
+    "keyFacts": [
+      "Inorder traversal (Left → Root → Right) of a Binary Search Tree visits keys in strictly sorted ascending order.",
+      "Binary Heaps guarantee O(1) access to the min/max element and O(log n) insert/extract, NOT O(log n) arbitrary search.",
+      "Arrays beat linked lists in real-world speed for most scans because contiguous memory maximizes CPU cache locality.",
+      "Use BFS (Queue) for shortest paths in unweighted graphs; use DFS (Stack/recursion) for cycle detection, topological sort, and backtracking."
+    ],
+    "disordersOrMistakes": [
+      "Assuming a plain BST is always O(log n): inserting already-sorted keys creates a skewed chain of height n, degrading operations to O(n).",
+      "Assuming hash tables guarantee O(1) worst-case lookup: poor hash functions or high load factors cause collision clustering and O(n) worst-case time.",
+      "Using a Stack instead of a Queue for Breadth-First Search (BFS)—a Stack turns level-order traversal into Depth-First Search (DFS).",
+      "Confusing array length vs last valid index in 0-indexed languages (accessing arr[n] causes out-of-bounds errors)."
+    ],
+    "relatedIds": ["cs_algorithms_bigo", "cs_binary_logic", "cs_networking_http", "hum_information_age"],
+    "mcqs": [
+      {
+        "question": "Which traversal order of a Binary Search Tree (BST) always outputs its stored keys in sorted ascending order?",
+        "options": ["Preorder (Root-Left-Right)", "Inorder (Left-Root-Right)", "Postorder (Left-Right-Root)", "Level-order (BFS)"],
+        "correctIndex": 1,
+        "explanation": "Because all keys in the left subtree are smaller than the root and all keys in the right subtree are larger, visiting Left → Root → Right yields strictly ascending order."
+      },
+      {
+        "question": "Which data structure is used internally to manage Breadth-First Search (BFS) traversal in a graph?",
+        "options": ["Stack (LIFO)", "Queue (FIFO)", "Disjoint Set (Union-Find)", "Trie"],
+        "correctIndex": 1,
+        "explanation": "BFS explores vertices layer by layer in order of distance from the source, requiring a FIFO Queue (whereas DFS uses a LIFO Stack or recursion)."
+      },
+      {
+        "question": "For a sparse graph with V = 10,000 vertices and E = 20,000 edges, which representation is far more memory-efficient?",
+        "options": [
+          "Adjacency matrix",
+          "Adjacency list",
+          "Complete edge-weight table",
+          "Truth table"
+        ],
+        "correctIndex": 1,
+        "explanation": "An adjacency list uses O(V + E) space (~30,000 entries), whereas an adjacency matrix requires O(V^2) space (100,000,000 entries), mostly zeros."
+      }
+    ],
+    "meta": {
+      "category": "Computer Science",
+      "coreFamilies": "Linear, Hierarchical, Hash, Graph",
+      "keyTradeoff": "Time vs Space & Cache Locality"
+    }
+  },
+  {
+    "id": "cs_networking_http",
+    "subject": "cs_languages",
+    "title": "Computer Networking & HTTP",
+    "subtitle": "How Packets, DNS, TCP/TLS, and Web Requests Cross the Globe",
+    "tldr": "Every web page load translates a domain name via DNS, opens a reliable encrypted transport channel (TCP/TLS or QUIC), and exchanges structured HTTP request/response messages.",
+    "iconKey": "globe",
+    "svgAsset": null,
+    "system": null,
+    "hotspot": null,
+    "tags": ["networking", "http", "tcp-ip", "dns", "https"],
+    "levels": {
+      "eli5": "Sending a message across the Internet is like mailing a giant LEGO castle inside small numbered envelopes. Each envelope carries your return address and the destination address so post offices (routers) can pass it along the fastest path. When every envelope arrives, the other computer checks the numbers, puts any lost ones back in order, and rebuilds the exact web page on your screen.",
+      "ncert": "Computer networks organize communication into layered protocols such as the TCP/IP 4-layer model (Application, Transport, Internet, Link) and the OSI 7-layer reference model. Each device has a logical IP address (IPv4 32-bit or IPv6 128-bit) for routing across networks, while DNS (Domain Name System) translates human-readable domain names into IP addresses. At the Transport layer, TCP guarantees reliable, ordered, error-checked delivery via sequence numbers, acknowledgments, and a three-way handshake (SYN → SYN-ACK → ACK), whereas UDP favors lower latency without delivery guarantees (ideal for streaming or gaming). HTTP (Hypertext Transfer Protocol) is a stateless request–response Application-layer protocol using methods like GET (read), POST (create/submit), PUT (replace), and DELETE (remove), returning status codes such as 200 (OK), 301 (Moved), 404 (Not Found), and 500 (Server Error). HTTPS wraps HTTP inside TLS encryption to ensure confidentiality, integrity, and server authentication via digital certificates.",
+      "pro": "HTTP/1.1 runs over persistent TCP connections yet suffers application-layer head-of-line (HoL) blocking; HTTP/2 solves that by binary-framing multiplexed concurrent streams and compressing headers (HPACK), though a single dropped packet still stalls all streams at the TCP layer. HTTP/3 eliminates TCP HoL blocking by running over QUIC atop UDP, integrating TLS 1.3 into the transport handshake (1-RTT initial, 0-RTT resumption), supporting connection migration across IP changes, and assigning independent stream recovery. Idempotency distinguishes HTTP semantics: safe methods (GET, HEAD) have no side effects; PUT and DELETE are idempotent (repeating produces identical server state), whereas POST generally is not. TLS 1.3 establishes forward-secret symmetric session keys via ephemeral Diffie–Hellman (ECDHE) and verifies the server's X.509 certificate chain against trusted Certificate Authorities. Routing within Autonomous Systems uses OSPF/IS-IS, while global inter-domain reachability depends on BGP (Border Gateway Protocol) prefix announcements."
+    },
+    "flowsOrFormulas": [
+      "HTTPS Page Load: URL entered → DNS lookup (domain → IP) → TCP 3-Way Handshake (SYN, SYN-ACK, ACK) → TLS Handshake (certs & keys) → HTTP GET → Server HTTP 200 Response → Render",
+      "TCP/IP 4 Layers (Top → Bottom): Application (HTTP, DNS) → Transport (TCP, UDP) → Internet (IP, ICMP) → Network Access / Link (Ethernet, Wi-Fi)",
+      "HTTP Status Classes: 1xx Informational | 2xx Success (200, 201) | 3xx Redirect (301, 304) | 4xx Client Error (400, 401, 403, 404) | 5xx Server Error (500, 503)",
+      "Protocol Evolution: HTTP/1.1 (text, sequential) → HTTP/2 (binary framing, multiplexing over TCP) → HTTP/3 (QUIC over UDP, no TCP HoL blocking)"
+    ],
+    "latexFormulas": [
+      "\\text{IPv4 Addresses} = 2^{32} \\approx 4.29 \\times 10^9",
+      "\\text{IPv6 Addresses} = 2^{128} \\approx 3.40 \\times 10^{38}",
+      "\\text{Bandwidth-Delay Product} = \\text{Bandwidth} \\times \\text{RTT}"
+    ],
+    "keyFacts": [
+      "Standard well-known ports: HTTP = 80, HTTPS = 443, DNS = 53, SSH = 22.",
+      "HTTP is inherently stateless; sessions and logins rely on cookies, Authorization headers, or tokens sent with each request.",
+      "HTTP 401 (Unauthorized) actually means unauthenticated (missing/invalid credentials), whereas 403 (Forbidden) means authenticated but lacking permission.",
+      "UDP lacks handshakes, ordering, and retransmissions—making it fast and lightweight for DNS lookups, VoIP, video calls, and QUIC/HTTP/3."
+    ],
+    "disordersOrMistakes": [
+      "Confusing 401 vs 403 status codes: 401 asks 'Who are you?'; 403 says 'I know who you are, and you cannot access this.'",
+      "Using GET requests for state-changing operations (like deleting records or transferring money), violating safety and caching assumptions.",
+      "Assuming HTTPS hides the domain name completely: without Encrypted Client Hello (ECH), DNS queries and TLS SNI can still reveal the destination hostname.",
+      "Confusing IP addresses (logical Layer 3, routable across the Internet) with MAC addresses (physical Layer 2, scoped to a local LAN segment)."
+    ],
+    "relatedIds": ["cs_binary_logic", "cs_data_structures", "hum_information_age"],
+    "mcqs": [
+      {
+        "question": "Which sequence represents the standard TCP three-way handshake used to establish a reliable connection?",
+        "options": [
+          "GET → OK → CLOSE",
+          "SYN → SYN-ACK → ACK",
+          "ACK → SYN → FIN",
+          "HELLO → TLS → DONE"
+        ],
+        "correctIndex": 1,
+        "explanation": "The client sends SYN, the server replies with SYN-ACK, and the client confirms with ACK before application data flows."
+      },
+      {
+        "question": "Why does HTTP/3 replace TCP with QUIC (built on top of UDP)?",
+        "options": [
+          "To disable encryption and remove TLS",
+          "To eliminate TCP-level head-of-line blocking and speed up handshakes",
+          "To replace IPv4 addresses with MAC addresses",
+          "Because browsers cannot use TCP on port 443"
+        ],
+        "correctIndex": 1,
+        "explanation": "In HTTP/2 over TCP, one lost packet stalls every multiplexed stream. QUIC provides independent encrypted streams over UDP so loss affects only the affected stream."
+      },
+      {
+        "question": "A logged-in user tries to access an admin-only API endpoint and the server denies permission. Which HTTP status code is most appropriate?",
+        "options": ["204 No Content", "301 Moved Permanently", "403 Forbidden", "404 Not Found"],
+        "correctIndex": 2,
+        "explanation": "403 Forbidden indicates the server understood and authenticated the client, yet refuses authorization. (401 means authentication itself is missing or invalid.)"
+      }
+    ],
+    "meta": {
+      "category": "Computer Science",
+      "defaultPorts": "HTTP: 80, HTTPS: 443, DNS: 53",
+      "model": "TCP/IP (4-layer) / OSI (7-layer)"
+    }
+  },
+  {
+    "id": "lang_grammar_syntax",
+    "subject": "cs_languages",
+    "title": "Grammar & Syntax",
+    "subtitle": "How Words Combine into Clear, Unambiguous Sentences",
+    "tldr": "Grammar and syntax govern the hierarchical rules by which words form phrases and clauses, shaping agreement, tense, voice, and exact meaning in every natural language.",
+    "iconKey": "book_open",
+    "svgAsset": null,
+    "system": null,
+    "hotspot": null,
+    "tags": ["linguistics", "syntax", "grammar", "clauses", "agreement"],
+    "levels": {
+      "eli5": "Words are like building bricks, and syntax is the instruction booklet that tells you how to snap them together so your tower doesn't fall over. Swapping just two words—'Dog bites man' versus 'Man bites dog'—uses the exact same bricks to tell a completely different story. Good grammar lets the listener understand your picture on the very first try.",
+      "ncert": "Syntax studies how words combine into phrases, clauses, and sentences. Sentences are classified by structure into simple (one independent clause), compound (two or more independent clauses joined by a coordinating conjunction like FANBOYS), complex (one independent clause plus at least one dependent clause), and compound-complex. Essential grammar rules include subject–verb agreement (ignoring intervening prepositional phrases: 'The bouquet of roses IS fresh'), consistent verb tense and aspect, proper pronoun–antecedent agreement, and distinguishing active voice ('The scientist tested the sample') from passive voice ('The sample was tested by the scientist'). Parallel structure keeps items in lists and comparisons grammatically balanced (e.g., 'reading, writing, and speaking'—never mixing gerunds with infinitives). Modifiers must sit directly beside the word they describe to prevent dangling or misplaced modifiers.",
+      "pro": "Modern generative syntax models sentences not as flat linear strings but as nested binary-branching constituent trees governed by phrase-structure rules (e.g., S → NP VP; VP → V NP PP) and X-bar schema (Specifier–Head–Complement). Structural hierarchy explains recursion (embedding clauses infinitely via complementizers like 'that') and structural ambiguity—e.g., 'I saw the astronomer with the telescope' admits two distinct parse trees depending on whether the PP attaches to VP (instrument) or NP (possession). Linguistic typology categorizes world languages by basic word order: English is SVO (~42% of languages), Hindi/Japanese/Turkish are SOV (~45%), and Arabic/Irish are largely VSO. Morphosyntactic alignment contrasts nominative–accusative systems (English) with ergative–absolutive systems (e.g., Basque, Hindi perfective transitive constructions using the ergative postposition 'ne'). Prescriptive grammar enforces standardized style conventions for academic writing, whereas descriptive linguistics empirically maps native speakers' internalized grammatical competence."
+    },
+    "flowsOrFormulas": [
+      "Clause Check: Independent Clause (Subject + Finite Verb + Complete Thought) | Dependent Clause (Subordinator + Subject + Verb → needs attachment)",
+      "Basic Phrase Structure Tree: S → NP + VP | NP → (Det) (Adj*) N (PP*) | VP → V (NP) (PP*)",
+      "Voice Transform (Active → Passive): [Subj] [Verb] [Obj] → [Obj] [be + Past Participle] (by [Subj])",
+      "Agreement Rule: Strip out prepositional phrases between Subject and Verb before matching singular/plural"
+    ],
+    "latexFormulas": [],
+    "keyFacts": [
+      "FANBOYS (For, And, Nor, But, Or, Yet, So) are the seven coordinating conjunctions used to join equal clauses or phrases.",
+      "With 'either...or' and 'neither...nor', the verb agrees with the subject CLOSER to it (proximity rule).",
+      "About 85%+ of human languages use either SOV (like Hindi and Japanese) or SVO (like English and Mandarin) as their dominant word order.",
+      "Active voice is usually shorter, clearer, and more direct; passive voice is preferred in scientific methods when the action matters more than the actor."
+    ],
+    "disordersOrMistakes": [
+      "Subject–verb trap with intervening phrases: writing 'The list of exam topics ARE long' instead of 'The list ... IS long.'",
+      "Comma splice: joining two independent clauses with only a comma (fix with a period, semicolon, or comma + FANBOYS).",
+      "Dangling modifier: 'Walking down the road, the trees looked tall' (trees cannot walk; attach the subject performing the action).",
+      "Broken parallelism: 'She likes hiking, swimming, and to cycle' → should be 'hiking, swimming, and cycling.'"
+    ],
+    "relatedIds": ["lang_rhetoric_fallacies", "cs_algorithms_bigo", "hum_classical_greece"],
+    "mcqs": [
+      {
+        "question": "Which sentence demonstrates correct subject–verb agreement?",
+        "options": [
+          "The box of fragile glass ornaments are on the table.",
+          "Neither the teacher nor the students was ready for the fire drill.",
+          "Neither the students nor the teacher was ready for the fire drill.",
+          "Each of the marathon runners receive a water bottle."
+        ],
+        "correctIndex": 2,
+        "explanation": "Under the proximity rule for 'neither...nor', the verb agrees with the nearer subject ('the teacher', singular → 'was'). 'Box' and 'each' are both singular."
+      },
+      {
+        "question": "Why is the sentence 'I saw the tourist with binoculars' an example of structural ambiguity?",
+        "options": [
+          "It contains a spelling error",
+          "The word 'binoculars' is misspelled in plural form",
+          "The prepositional phrase 'with binoculars' can attach to either the verb (how I saw) or the noun (which tourist)",
+          "It violates subject–verb agreement"
+        ],
+        "correctIndex": 2,
+        "explanation": "One phrase yields two distinct syntax trees: VP attachment means I used binoculars to see; NP attachment means the tourist had binoculars."
+      },
+      {
+        "question": "Which edit fixes a comma splice in 'The server crashed, the team restarted it immediately'?",
+        "options": [
+          "Add a second comma after 'team'",
+          "Replace the comma with a semicolon or ', so'",
+          "Delete the word 'immediately'",
+          "Change 'crashed' to 'crashing'"
+        ],
+        "correctIndex": 1,
+        "explanation": "Two independent clauses cannot be joined by a comma alone; a semicolon, period, or coordinating conjunction (e.g., ', so') properly links them."
+      }
+    ],
+    "meta": {
+      "category": "Languages",
+      "dominantWordOrders": "SOV (~45%), SVO (~42%)",
+      "coreFocus": "Clauses, Agreement, Parse Trees"
+    }
+  },
+  {
+    "id": "lang_rhetoric_fallacies",
+    "subject": "cs_languages",
+    "title": "Rhetoric & Logical Fallacies",
+    "subtitle": "Persuasion, Argument Structure, and Spotting Flawed Reasoning",
+    "tldr": "Classical rhetoric explains how speakers persuade through credibility, emotion, and logic, while identifying logical fallacies protects you from deceptive or structurally invalid arguments.",
+    "iconKey": "message_square",
+    "svgAsset": null,
+    "system": null,
+    "hotspot": null,
+    "tags": ["rhetoric", "critical-thinking", "fallacies", "aristotle", "argumentation"],
+    "levels": {
+      "eli5": "Imagine trying to convince your parents to get a puppy. You might show you've been super responsible (trust), remind them how lonely you feel (feelings), or share a chart of how walking dogs keeps families healthy (facts). Fallacies are sneaky shortcuts—like yelling 'You just hate animals!' instead of actually answering their questions about who will walk the puppy.",
+      "ncert": "Rhetoric is the art of effective and persuasive speaking or writing. Aristotle identified three core rhetorical appeals: Ethos (credibility, ethics, and authority of the speaker), Pathos (appealing to the audience's emotions and values), and Logos (logical reasoning backed by facts, data, and clear structure), alongside Kairos (choosing the opportune moment and context). Strong arguments connect a clear claim to verifiable evidence rather than empty assertions. A logical fallacy is a flaw in reasoning that weakens or invalidates an argument. Common informal fallacies include Ad Hominem (attacking the person instead of the claim), Straw Man (distorting an opponent's position to knock it down easily), False Dichotomy (presenting only two extremes when middle ground exists), Slippery Slope (claiming one small step inevitably causes extreme disaster without evidence), and Post Hoc (assuming that because B followed A, A caused B).",
+      "pro": "Formal logic evaluates validity (whether the conclusion follows necessarily from the premises) independently of soundness (validity plus true premises). Formal fallacies violate deductive structure—for instance, affirming the consequent (if P then Q; Q; therefore P) or denying the antecedent—regardless of subject matter. Informal fallacies arise from flawed content, ambiguity, or unwarranted leaps: begging the question (petitio principii, assuming the conclusion in a premise), equivocation (shifting a key term's meaning mid-argument), hasty generalization (insufficient sample), tu quoque ('you too' deflection), and false appeal to authority (ad verecundiam, citing an expert outside their domain). Stephen Toulmin's argumentation model dissects real-world discourse into six parts: Claim, Grounds (data), Warrant (implicit logical bridge), Backing (support for the warrant), Qualifier (degree of certainty), and Rebuttal (acknowledged exceptions). Effective critical reading separates rhetorical framing—tone, presupposition, loaded diction, and selection bias—from underlying evidential weight."
+    },
+    "flowsOrFormulas": [
+      "Aristotelian Appeals: Ethos (Credibility / Character) + Pathos (Emotion / Values) + Logos (Evidence / Reason) + Kairos (Right Time & Context)",
+      "Toulmin Argument Flow: Grounds (Evidence) + Warrant (Bridge Rule) → Qualifier + Claim (unless Rebuttal applies)",
+      "Deductive Check: Valid (conclusion follows from premises) + All True Premises = Sound Argument",
+      "Correlation vs Causation: A occurred before B does NOT prove A caused B (watch for Post Hoc fallacy & confounding variables)"
+    ],
+    "latexFormulas": [],
+    "keyFacts": [
+      "A deductively VALID argument can still have a false conclusion if one or more of its premises are false (valid != sound).",
+      "Affirming the consequent is a formal fallacy: 'If it rains, the street is wet; the street is wet; therefore it rained' (a sprinkler could have run).",
+      "Steel-manning—rebuilding an opponent's argument in its strongest form before critiquing it—is the opposite of a Straw Man fallacy.",
+      "Pathos is NOT automatically manipulative; ethical persuasion balances Logos, Ethos, and appropriate Pathos."
+    ],
+    "disordersOrMistakes": [
+      "Ad Hominem vs Legitimate Credibility Check: questioning a speaker's documented conflict of interest on a claim is relevant; insulting their character or appearance is Ad Hominem.",
+      "False Dichotomy ('Either we ban all cars or the planet is doomed') ignores realistic policy alternatives.",
+      "Post Hoc Ergo Propter Hoc ('I wore my lucky socks and we won, so my socks caused the win') mistakes temporal sequence for causation.",
+      "Fallacy Fallacy: assuming a claim is definitely FALSE simply because someone defended it with a bad argument."
+    ],
+    "relatedIds": ["lang_grammar_syntax", "hum_classical_greece", "hum_scientific_revolution"],
+    "mcqs": [
+      {
+        "question": "A speaker says: 'My opponent wants to increase public library hours; clearly she wants to bankrupt the city and shut down hospitals.' Which fallacy is this?",
+        "options": ["Ad Hominem", "Straw Man", "Post Hoc", "Appeal to Authority"],
+        "correctIndex": 1,
+        "explanation": "A Straw Man fallacy exaggerates or distorts the opponent's actual position into an absurd extreme to make it easier to attack."
+      },
+      {
+        "question": "Which Aristotelian appeal relies primarily on statistics, verified studies, and step-by-step deductive reasoning?",
+        "options": ["Ethos", "Pathos", "Logos", "Kairos"],
+        "correctIndex": 2,
+        "explanation": "Logos appeals to logic and reason via evidence, facts, and structured argumentation. Ethos appeals to credibility; Pathos to emotion; Kairos to timing."
+      },
+      {
+        "question": "'If a student studies hard, they pass the exam. Priya passed the exam. Therefore, Priya studied hard.' Why is this argument formally invalid?",
+        "options": [
+          "It uses too much Pathos",
+          "It commits the Straw Man fallacy",
+          "It affirms the consequent—Priya may have passed for another reason",
+          "It lacks a speaker name (Ethos)"
+        ],
+        "correctIndex": 2,
+        "explanation": "From 'If P then Q' and 'Q', P does not necessarily follow (affirming the consequent). Valid deduction would require Modus Ponens (given P, conclude Q) or Modus Tollens (given not Q, conclude not P)."
+      }
+    ],
+    "meta": {
+      "category": "Languages",
+      "classicalOrigin": "Aristotle's Rhetoric (4th century BCE)",
+      "coreFramework": "Ethos, Pathos, Logos, Toulmin Model"
+    }
+  }
+]
