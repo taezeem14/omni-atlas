@@ -1,0 +1,401 @@
+[
+  {
+    "id": "math_trig_identities",
+    "subject": "math",
+    "title": "Trigonometric Identities",
+    "subtitle": "Right-triangle ratios, unit circle, and Pythagorean identities",
+    "tldr": "Trigonometric identities express exact relationships among angles and ratios that remain true for every valid input angle.",
+    "iconKey": "triangle",
+    "svgAsset": null,
+    "tags": ["Trigonometry", "Identities", "Unit Circle", "Angles", "Ratios"],
+    "levels": {
+      "eli5": "All right triangles with the same sharp angle look like zoomed-in copies of each other, so the ratios of their sides never change. Trigonometry names those ratios—sine, cosine, and tangent—so you can measure tall trees or distant mountains using just an angle and a single baseline.",
+      "ncert": "In a right triangle relative to acute angle θ, sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, and tan θ = opposite/adjacent = sin θ / cos θ. Their reciprocals are csc θ = 1/sin θ, sec θ = 1/cos θ, and cot θ = 1/tan θ. Dividing the Pythagorean theorem by the hypotenuse squared produces the three fundamental identities: sin²θ + cos²θ = 1, 1 + tan²θ = sec²θ, and 1 + cot²θ = csc²θ. Complementary angle relations give sin(90° - θ) = cos θ and tan(90° - θ) = cot θ.",
+      "pro": "On the unit circle, (cos θ, sin θ) parameterizes every angle θ ∈ ℝ, extending trigonometry smoothly to periodic functions with period 2π (π for tan θ and cot θ). Compound-angle formulas sin(A ± B) = sin A cos B ± cos A sin B and cos(A ± B) = cos A cos B ∓ sin A sin B generate double-angle, half-angle, and sum-to-product identities. In complex analysis, Euler's formula e^(iθ) = cos θ + i sin θ unifies trigonometric identities with ordinary exponent laws. Every identity holds strictly within the domain where denominators such as cos θ or sin θ are nonzero."
+    },
+    "flowsOrFormulas": [
+      "SOH-CAH-TOA: sin θ = Opp/Hyp, cos θ = Adj/Hyp, tan θ = Opp/Adj",
+      "Fundamental Identity: sin²θ + cos²θ = 1",
+      "Derived Identities: 1 + tan²θ = sec²θ  and  1 + cot²θ = csc²θ",
+      "Double Angle: sin(2θ) = 2 sin θ cos θ  and  cos(2θ) = cos²θ - sin²θ",
+      "Angle Addition: cos(A - B) = cos A cos B + sin A sin B"
+    ],
+    "latexFormulas": [
+      "\\sin^2\\theta + \\cos^2\\theta = 1",
+      "1 + \\tan^2\\theta = \\sec^2\\theta, \\quad 1 + \\cot^2\\theta = \\csc^2\\theta",
+      "\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta"
+    ],
+    "keyFacts": [
+      "For all real angles θ, -1 ≤ sin θ ≤ 1 and -1 ≤ cos θ ≤ 1.",
+      "Standard exact values: sin 30° = 1/2, sin 45° = √2/2, sin 60° = √3/2.",
+      "π radians equals exactly 180°, so 1 rad ≈ 57.3°.",
+      "Tangent is undefined at odd multiples of 90° (π/2 + kπ) because cos θ = 0.",
+      "ASTC quadrant sign rule: All positive in Q1, Sine in Q2, Tangent in Q3, Cosine in Q4."
+    ],
+    "disordersOrMistakes": [
+      "Writing sin(A + B) = sin A + sin B (trigonometric functions are not linear).",
+      "Confusing sin⁻¹(x) (inverse function arcsin x) with (sin x)⁻¹ = 1/sin x = csc x.",
+      "Forgetting to switch a calculator between Degrees and Radians mode.",
+      "Dropping negative signs when finding square roots (e.g., cos θ is negative in Quadrants II and III)."
+    ],
+    "relatedIds": ["math_pythagoras", "phy_optics_refraction", "phy_laws_of_motion", "math_area_volume"],
+    "mcqs": [
+      {
+        "question": "If θ is an acute angle and sin θ = 3/5, what is tan θ?",
+        "options": ["3/4", "4/5", "4/3", "5/3"],
+        "correctIndex": 0,
+        "explanation": "Using sin²θ + cos²θ = 1, cos θ = √(1 - 9/25) = 4/5. Then tan θ = sin θ / cos θ = (3/5)/(4/5) = 3/4."
+      },
+      {
+        "question": "What is the exact value of 1 + tan²(45°)?",
+        "options": ["0", "1", "2", "√2"],
+        "correctIndex": 2,
+        "explanation": "Since tan 45° = 1, 1 + tan²(45°) = 1 + 1 = 2 (also equal to sec²45°)."
+      },
+      {
+        "question": "For an acute angle θ with sin θ = 4/5 and cos θ = 3/5, what is sin(2θ)?",
+        "options": ["12/25", "24/25", "7/25", "8/5"],
+        "correctIndex": 1,
+        "explanation": "sin(2θ) = 2 sin θ cos θ = 2 × (4/5) × (3/5) = 24/25."
+      }
+    ],
+    "meta": {
+      "category": "Trigonometry"
+    }
+  },
+  {
+    "id": "math_quadratic",
+    "subject": "math",
+    "title": "Quadratic Equations",
+    "subtitle": "Parabolas, completing the square, discriminant, and Vieta's formulas",
+    "tldr": "A quadratic equation ax² + bx + c = 0 (a ≠ 0) represents where a parabola crosses the x-axis, solved universally by the quadratic formula.",
+    "iconKey": "sigma",
+    "svgAsset": null,
+    "tags": ["Algebra", "Equations", "Parabola", "Discriminant", "Roots"],
+    "levels": {
+      "eli5": "When you toss a ball into the air, its path traces a smooth U-shaped curve called a parabola. A quadratic equation simply asks: at which exact moments is the ball at a certain height, like hitting the ground? Because the curve goes up and comes back down, there can be two answers, one answer at the peak, or none if the curve never reaches that line.",
+      "ncert": "The standard form of a quadratic equation is ax² + bx + c = 0 with a ≠ 0. It can be solved by splitting the middle term (factorization), completing the square, or applying the quadratic formula x = (-b ± √(b² - 4ac)) / (2a). The discriminant D = b² - 4ac determines the nature of the roots: D > 0 gives two distinct real roots, D = 0 gives two equal real roots, and D < 0 gives no real roots. By Vieta's formulas, if α and β are the roots, then α + β = -b/a and αβ = c/a.",
+      "pro": "Completing the square yields vertex form f(x) = a(x - h)² + k, where the vertex (-b/(2a), -D/(4a)) is a global minimum if a > 0 and a global maximum if a < 0. Over ℂ, the Fundamental Theorem of Algebra ensures every quadratic has exactly two roots counted with multiplicity; when D < 0 and coefficients are real, they form a complex conjugate pair. In numerical computing, subtracting nearly equal quantities in -b + √D causes catastrophic cancellation, which is mitigated using the Citardauq form 2c / (-b - √D) for the smaller-magnitude root. Symmetric functions of roots such as α² + β² = (α + β)² - 2αβ bypass explicit root extraction entirely."
+    },
+    "flowsOrFormulas": [
+      "Standard Form: a x² + b x + c = 0  (a ≠ 0)",
+      "Quadratic Formula: x = (-b ± √(b² - 4ac)) / (2a)",
+      "Discriminant Test: D = b² - 4ac  (> 0: 2 real, = 0: 1 repeated, < 0: 2 complex)",
+      "Vieta's Formulas: α + β = -b / a   and   α · β = c / a",
+      "Axis of Symmetry / Vertex x-coordinate: x = -b / (2a)"
+    ],
+    "latexFormulas": [
+      "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+      "\\Delta = b^2 - 4ac",
+      "\\alpha + \\beta = -\\frac{b}{a}, \\quad \\alpha\\beta = \\frac{c}{a}"
+    ],
+    "keyFacts": [
+      "Every quadratic graph is a parabola symmetric about the vertical line x = -b/(2a).",
+      "If a > 0 the parabola opens upward (minimum value exists); if a < 0 it opens downward (maximum value exists).",
+      "A quadratic with rational coefficients and an irrational root p + √q always has p - √q as its other root.",
+      "When D = 0, the parabola is tangent to the x-axis at its vertex.",
+      "If D is a positive perfect square and a, b, c are integers, the quadratic factors over the integers."
+    ],
+    "disordersOrMistakes": [
+      "Dividing only √(b² - 4ac) by 2a instead of the entire numerator (-b ± √(b² - 4ac)).",
+      "Sign error in Vieta's sum formula: forgetting the minus sign in α + β = -b/a.",
+      "Canceling x from x² = 5x and losing the root x = 0 instead of factoring x(x - 5) = 0.",
+      "Assuming ax² + bx + c = 0 is quadratic even when a = 0 (it reduces to a linear equation)."
+    ],
+    "relatedIds": ["math_exponents", "math_sequences", "phy_laws_of_motion", "cs_algorithms_bigo"],
+    "mcqs": [
+      {
+        "question": "What is the nature of the roots of the equation 2x² - 4x + 2 = 0?",
+        "options": [
+          "Two distinct real roots",
+          "Two equal real roots",
+          "Two complex non-real roots",
+          "No roots at all"
+        ],
+        "correctIndex": 1,
+        "explanation": "Discriminant D = b² - 4ac = (-4)² - 4(2)(2) = 16 - 16 = 0, so the equation has two equal real roots (x = 1)."
+      },
+      {
+        "question": "For the quadratic equation x² - 7x + 12 = 0, what are the sum and product of its roots?",
+        "options": [
+          "Sum = -7, Product = 12",
+          "Sum = 12, Product = 7",
+          "Sum = 7, Product = 12",
+          "Sum = 7, Product = -12"
+        ],
+        "correctIndex": 2,
+        "explanation": "By Vieta's formulas, α + β = -b/a = -(-7)/1 = 7, and αβ = c/a = 12/1 = 12."
+      },
+      {
+        "question": "What are the roots of x² - 5x + 6 = 0?",
+        "options": ["x = 2 and x = 3", "x = -2 and x = -3", "x = 1 and x = 6", "x = -1 and x = 6"],
+        "correctIndex": 0,
+        "explanation": "Factoring gives (x - 2)(x - 3) = 0, so x = 2 or x = 3."
+      }
+    ],
+    "meta": {
+      "category": "Algebra"
+    }
+  },
+  {
+    "id": "math_area_volume",
+    "subject": "math",
+    "title": "Surface Area & Volume",
+    "subtitle": "2D regions, 3D solids, and scaling laws",
+    "tldr": "Area measures two-dimensional surface coverage in square units, while volume measures three-dimensional enclosed capacity in cubic units.",
+    "iconKey": "box",
+    "svgAsset": null,
+    "tags": ["Geometry", "Mensuration", "Area", "Volume", "Scaling"],
+    "levels": {
+      "eli5": "Imagine wrapping a gift box: the amount of wrapping paper needed is the surface area, and the number of tiny sugar cubes that fit inside is the volume. If you make every side of a box twice as long, you need 4 times as much wrapping paper, and it holds 8 times as many sugar cubes!",
+      "ncert": "Standard 2D areas include triangles (½bh), circles (πr²), and trapeziums (½(a+b)h). For 3D solids: a cuboid has volume lbh and total surface area 2(lb + bh + hl); a right circular cylinder has volume πr²h and curved surface area 2πrh; a cone has volume ⅓πr²h and curved surface area πrl where slant height l = √(r² + h²); a sphere has volume (4/3)πr³ and surface area 4πr². When solid shapes are melted and recast into another shape, total volume remains conserved.",
+      "pro": "Cavalieri's principle proves that any two solids with equal cross-sectional areas at every height share identical volume, explaining why oblique prisms and cylinders match right ones. Using calculus, volumes of solids of revolution around the x-axis follow V = π∫[f(x)]² dx, and Archimedes famously demonstrated that a sphere inscribed in a cylinder occupies exactly 2/3 of its volume and surface area. Under uniform linear scaling by factor k, lengths scale as k, areas as k², and volumes as k³ (the square-cube law), which governs structural strength, heat loss in biology, and industrial tank design."
+    },
+    "flowsOrFormulas": [
+      "Cylinder: V = π r² h   |   Total Surface Area = 2π r (r + h)",
+      "Cone: V = (1/3) π r² h   |   Slant height l = √(r² + h²)",
+      "Sphere: V = (4/3) π r³   |   Surface Area = 4π r²",
+      "Square-Cube Scaling Law: length × k ⇒ area × k² ⇒ volume × k³",
+      "Recasting Conservation: V_original = V_recast"
+    ],
+    "latexFormulas": [
+      "V_{\\text{cylinder}} = \\pi r^2 h, \\quad V_{\\text{cone}} = \\frac{1}{3}\\pi r^2 h",
+      "V_{\\text{sphere}} = \\frac{4}{3}\\pi r^3, \\quad A_{\\text{sphere}} = 4\\pi r^2",
+      "l = \\sqrt{r^2 + h^2}"
+    ],
+    "keyFacts": [
+      "1 cubic meter (m³) equals 1000 liters (L), and 1 cm³ equals exactly 1 milliliter (mL).",
+      "A cone holds exactly one-third the volume of a cylinder sharing the same base radius and height.",
+      "A hemisphere of radius r has total surface area 3πr² (2πr² curved + πr² flat base).",
+      "Area ratios of similar shapes equal the square of their side ratio; volume ratios equal the cube.",
+      "Of all 3D solids enclosing a fixed volume, a sphere has the smallest possible surface area."
+    ],
+    "disordersOrMistakes": [
+      "Using vertical height h instead of slant height l in the cone's curved surface area πrl.",
+      "Forgetting the flat circular base when asked for TOTAL surface area of a solid hemisphere (using 2πr² instead of 3πr²).",
+      "Mixing diameter d with radius r inside r² or r³ formulas.",
+      "Converting units linearly instead of squaring/cubing (1 m² = 10⁴ cm², not 10² cm²)."
+    ],
+    "relatedIds": ["math_pythagoras", "math_trig_identities", "phy_pressure", "hum_indus_valley"],
+    "mcqs": [
+      {
+        "question": "What is the volume of a right circular cylinder with radius 3 cm and height 10 cm?",
+        "options": ["30π cm³", "60π cm³", "90π cm³", "180π cm³"],
+        "correctIndex": 2,
+        "explanation": "V = πr²h = π × 3² × 10 = 90π cm³."
+      },
+      {
+        "question": "If the radius of a sphere is doubled, its volume increases by a factor of:",
+        "options": ["2 times", "4 times", "6 times", "8 times"],
+        "correctIndex": 3,
+        "explanation": "Volume is proportional to r³, so doubling the radius multiplies volume by 2³ = 8."
+      },
+      {
+        "question": "A cone and a cylinder have the exact same base radius and height. How does the cone's volume compare to the cylinder's?",
+        "options": [
+          "One-third of the cylinder's volume",
+          "Half of the cylinder's volume",
+          "Equal to the cylinder's volume",
+          "Two-thirds of the cylinder's volume"
+        ],
+        "correctIndex": 0,
+        "explanation": "V_cone = (1/3)πr²h = (1/3) V_cylinder."
+      }
+    ],
+    "meta": {
+      "category": "Geometry"
+    }
+  },
+  {
+    "id": "math_pythagoras",
+    "subject": "math",
+    "title": "Pythagorean Theorem",
+    "subtitle": "Right triangles, Euclidean distance, and orthogonal vectors",
+    "tldr": "In every Euclidean right triangle, the square of the hypotenuse equals the sum of the squares of the other two legs: a² + b² = c².",
+    "iconKey": "compass",
+    "svgAsset": null,
+    "tags": ["Geometry", "Triangles", "Distance", "Vectors", "Proof"],
+    "levels": {
+      "eli5": "If you walk 3 blocks east and 4 blocks north, you could have walked straight across the diagonal for only 5 blocks instead of 7. The Pythagorean theorem is the exact shortcut formula for any square corner—build squares on the two short sides and their areas add up cleanly to the big square on the slanted side.",
+      "ncert": "The Pythagorean theorem states that in a right-angled triangle, the square of the hypotenuse (side opposite the 90° angle) equals the sum of the squares of the other two sides: a² + b² = c². Its converse states that if a² + b² = c² holds for side lengths of a triangle, then the angle opposite side c is a right angle (90°). Classic Pythagorean triples of whole numbers include (3, 4, 5), (5, 12, 13), (8, 15, 17), and (7, 24, 25). The theorem directly yields the coordinate-plane distance formula d = √((x₂ - x₁)² + (y₂ - y₁)²).",
+      "pro": "Generalized beyond right triangles, the Law of Cosines c² = a² + b² - 2ab cos C handles arbitrary planar triangles and reduces to Pythagoras when C = 90°. In inner product spaces, orthogonality (⟨u, v⟩ = 0) implies ‖u + v‖² = ‖u‖² + ‖v‖², which yields Parseval's identity in Fourier analysis and orthogonal projection error bounds in machine learning. In 3D Euclidean geometry, repeated application produces the space diagonal d = √(l² + w² + h²). Primitive Pythagorean triples are completely parameterized by Euclid's formula (m² - n², 2mn, m² + n²) for coprime integers m > n of opposite parity."
+    },
+    "flowsOrFormulas": [
+      "Right Triangle Relation: a² + b² = c²  (c = hypotenuse)",
+      "Converse Test: c² < a² + b² (acute) | c² = a² + b² (right) | c² > a² + b² (obtuse)",
+      "2D Distance Formula: d = √((x₂ - x₁)² + (y₂ - y₁)²)",
+      "3D Cuboid Space Diagonal: d = √(l² + w² + h²)",
+      "Common Triples: (3,4,5), (5,12,13), (7,24,25), (8,15,17)"
+    ],
+    "latexFormulas": [
+      "a^2 + b^2 = c^2",
+      "d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}",
+      "c^2 = a^2 + b^2 - 2ab\\cos C"
+    ],
+    "keyFacts": [
+      "The hypotenuse is always the longest side of a right triangle and lies opposite the 90° angle.",
+      "Any positive integer multiple of a Pythagorean triple (e.g., 6-8-10) is also a Pythagorean triple.",
+      "The diagonal of a square of side s is s√2; the space diagonal of a cube of side s is s√3.",
+      "Over 350 distinct proofs exist, including rearrangement proofs, similar triangles, and ancient Indian Sulba Sutra derivations.",
+      "The theorem fails on curved surfaces like spheres, where a triangle can have three 90° angles."
+    ],
+    "disordersOrMistakes": [
+      "Applying a² + b² = c² to a triangle that does not contain a 90° angle (use Law of Cosines instead).",
+      "Assuming √(a² + b²) simplifies to a + b—square roots do NOT distribute over addition.",
+      "Putting the wrong side in place of c (c must be the hypotenuse, not just the third variable in the problem statement).",
+      "Forgetting to take the final square root after computing c²."
+    ],
+    "relatedIds": ["math_trig_identities", "math_area_volume", "phy_laws_of_motion", "hum_classical_greece"],
+    "mcqs": [
+      {
+        "question": "A right triangle has perpendicular legs of length 5 cm and 12 cm. What is the length of its hypotenuse?",
+        "options": ["11 cm", "13 cm", "15 cm", "17 cm"],
+        "correctIndex": 1,
+        "explanation": "c = √(5² + 12²) = √(25 + 144) = √169 = 13 cm."
+      },
+      {
+        "question": "What is the Euclidean distance between points (1, 2) and (4, 6) in the coordinate plane?",
+        "options": ["3", "4", "5", "7"],
+        "correctIndex": 2,
+        "explanation": "d = √((4 - 1)² + (6 - 2)²) = √(3² + 4²) = √25 = 5."
+      },
+      {
+        "question": "What is the length of the space diagonal of a cube with edge length s?",
+        "options": ["s√3", "s√2", "2s", "3s"],
+        "correctIndex": 0,
+        "explanation": "The space diagonal is √(s² + s² + s²) = √(3s²) = s√3."
+      }
+    ],
+    "meta": {
+      "category": "Geometry"
+    }
+  },
+  {
+    "id": "math_exponents",
+    "subject": "math",
+    "title": "Exponents & Logarithms",
+    "subtitle": "Laws of powers, radicals, scientific notation, and inverse logs",
+    "tldr": "Exponents represent repeated multiplication and rapid scaling, while logarithms invert exponents to answer 'to what power must a base be raised?'",
+    "iconKey": "superscript",
+    "svgAsset": null,
+    "tags": ["Algebra", "Powers", "Logarithms", "Radicals", "Growth"],
+    "levels": {
+      "eli5": "An exponent is a shortcut for multiplying a number by itself—like 2³ meaning 2 × 2 × 2 = 8. A logarithm simply runs that question backward: log₂(8) asks 'how many 2s do you multiply together to get 8?' and answers 3! Because logs turn giant numbers into small manageable ones, scientists use them for earthquakes and sound volume.",
+      "ncert": "For real base a > 0 and exponents m, n: aᵐ · aⁿ = aᵐ⁺ⁿ, aᵐ / aⁿ = aᵐ⁻ⁿ, (aᵐ)ⁿ = aᵐⁿ, a⁰ = 1, a⁻ⁿ = 1/aⁿ, and fractional exponents satisfy a^(m/n) = (ⁿ√a)ᵐ. The logarithm y = log_b(x) (with b > 0, b ≠ 1, x > 0) is equivalent to bʸ = x. Core logarithm laws convert products to sums (log(xy) = log x + log y), quotients to differences (log(x/y) = log x - log y), and powers to factors (log(xᵏ) = k log x). Change of base states log_b(x) = log(x) / log(b).",
+      "pro": "Extending exponents to all real numbers relies on the natural exponential eˣ = lim(n→∞) (1 + x/n)ⁿ = Σ xⁿ/n!, uniquely characterized by d/dx(eˣ) = eˣ. Its inverse ln(x) = ∫₁ˣ (1/t) dt links growth models, compound interest, and radioactive decay (N(t) = N₀ e^(-λt)). Logarithmic scales such as Richter magnitude, pH = -log₁₀[H⁺], and decibels (10 log₁₀(I/I₀)) compress multi-decade dynamic ranges linearly. In computer science, log₂(n) measures the height of balanced binary trees and divide-and-conquer recursion depths."
+    },
+    "flowsOrFormulas": [
+      "Product & Quotient Laws: aᵐ · aⁿ = aᵐ⁺ⁿ   |   aᵐ / aⁿ = aᵐ⁻ⁿ",
+      "Power & Zero Laws: (aᵐ)ⁿ = aᵐⁿ   |   a⁰ = 1 (a ≠ 0)   |   a⁻ⁿ = 1 / aⁿ",
+      "Log Definition: y = log_b(x)  ⇔  bʸ = x",
+      "Logarithm Laws: log(xy) = log x + log y   |   log(xᵏ) = k · log x",
+      "Change of Base: log_b(x) = ln(x) / ln(b)"
+    ],
+    "latexFormulas": [
+      "a^m \\cdot a^n = a^{m+n}, \\quad (a^m)^n = a^{mn}, \\quad a^{m/n} = (\\sqrt[n]{a})^m",
+      "y = \\log_b(x) \\iff b^y = x",
+      "\\log_b(xy) = \\log_b x + \\log_b y, \\quad \\log_b(x) = \\frac{\\ln x}{\\ln b}"
+    ],
+    "keyFacts": [
+      "For any valid base b > 0 (b ≠ 1), log_b(1) = 0 and log_b(b) = 1.",
+      "Logarithms of zero or negative numbers are undefined in the real number system.",
+      "Euler's number e ≈ 2.71828 is the base of the natural logarithm ln(x).",
+      "Negative exponents represent reciprocals, NOT negative results (2⁻³ = 1/8, not -8).",
+      "Every increase of 1 unit on a base-10 log scale (like pH) represents a 10× factor change."
+    ],
+    "disordersOrMistakes": [
+      "Multiplying exponents instead of adding them in aᵐ · aⁿ (correct is aᵐ⁺ⁿ).",
+      "Writing log(x + y) = log x + log y (log distributes over multiplication, NOT addition).",
+      "Confusing (-2)² = 4 with -2² = -4 due to order of operations.",
+      "Assuming a⁰ = 0 instead of 1 (for a ≠ 0)."
+    ],
+    "relatedIds": ["chem_acids_bases", "cs_algorithms_bigo", "math_quadratic", "math_sequences"],
+    "mcqs": [
+      {
+        "question": "Simplify the expression (2³)² ÷ 2⁴.",
+        "options": ["2", "4", "8", "16"],
+        "correctIndex": 1,
+        "explanation": "(2³)² = 2⁶, and 2⁶ ÷ 2⁴ = 2⁶⁻⁴ = 2² = 4."
+      },
+      {
+        "question": "What is the exact value of 8^(2/3)?",
+        "options": ["2", "3", "4", "6"],
+        "correctIndex": 2,
+        "explanation": "8^(2/3) = (∛8)² = 2² = 4."
+      },
+      {
+        "question": "What is the value of log₁₀(1000)?",
+        "options": ["3", "10", "100", "2"],
+        "correctIndex": 0,
+        "explanation": "Since 10³ = 1000, log₁₀(1000) = 3."
+      }
+    ],
+    "meta": {
+      "category": "Algebra"
+    }
+  },
+  {
+    "id": "math_sequences",
+    "subject": "math",
+    "title": "Sequences & Series",
+    "subtitle": "Arithmetic progressions, geometric progressions, and infinite sums",
+    "tldr": "Arithmetic progressions grow by a constant difference d, while geometric progressions scale by a constant ratio r and converge when |r| < 1.",
+    "iconKey": "list_ordered",
+    "svgAsset": null,
+    "tags": ["Series", "AP", "GP", "Convergence", "Summation"],
+    "levels": {
+      "eli5": "An arithmetic sequence is like climbing stairs where every step rises the exact same height: 2, 5, 8, 11. A geometric sequence is like doubling a penny every day: 1, 2, 4, 8—it explodes super fast! Amazingly, if you keep taking half of what's left (1/2 + 1/4 + 1/8 + ...), all those infinite pieces still add up cleanly to just 1.",
+      "ncert": "In an Arithmetic Progression (AP) with first term a and common difference d, the nth term is a_n = a + (n - 1)d and the sum of n terms is S_n = (n/2)[2a + (n - 1)d] = (n/2)(a + l). In a Geometric Progression (GP) with first term a and common ratio r, the nth term is a_n = a rⁿ⁻¹ and the finite sum is S_n = a(1 - rⁿ)/(1 - r) for r ≠ 1. If |r| < 1, the infinite geometric series converges to S_∞ = a / (1 - r). Key special sums include Σk = n(n+1)/2 and Σk² = n(n+1)(2n+1)/6.",
+      "pro": "Rigorous convergence of an infinite series Σa_k requires that the sequence of partial sums S_n = Σ_{k=1}^n a_k approaches a finite limit as n → ∞. A necessary (but not sufficient) condition is lim_{n→∞} a_n = 0; the harmonic series Σ1/n famously diverges despite terms tending to zero. Convergence is tested using comparison, ratio (lim |a_{n+1}/a_n| < 1), root, and alternating series tests. Power and Taylor series represent smooth analytic functions as infinite polynomials within their radius of convergence, forming the backbone of calculus approximations and algorithm analysis."
+    },
+    "flowsOrFormulas": [
+      "AP nth Term: a_n = a + (n - 1) · d",
+      "AP Sum (n terms): S_n = (n / 2) · [2a + (n - 1) · d]",
+      "GP nth Term: a_n = a · rⁿ⁻¹",
+      "GP Finite Sum (r ≠ 1): S_n = a · (1 - rⁿ) / (1 - r)",
+      "GP Infinite Sum (|r| < 1): S_∞ = a / (1 - r)"
+    ],
+    "latexFormulas": [
+      "S_n^{\\text{AP}} = \\frac{n}{2}\\left(2a + (n-1)d\\right)",
+      "S_n^{\\text{GP}} = a\\frac{1-r^n}{1-r}, \\quad S_{\\infty} = \\frac{a}{1-r} \\; (|r| < 1)",
+      "\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}"
+    ],
+    "keyFacts": [
+      "By the AM-GM inequality, for positive real numbers, arithmetic mean (a+b)/2 ≥ geometric mean √(ab).",
+      "Repeating decimals (like 0.333...) are exact infinite geometric series converging to rational fractions (1/3).",
+      "The Fibonacci sequence (1, 1, 2, 3, 5, 8...) has consecutive ratios approaching the golden ratio φ ≈ 1.618.",
+      "The harmonic series 1 + 1/2 + 1/3 + 1/4 + ... diverges slowly to infinity.",
+      "Compound interest balances form a geometric progression with r = 1 + i."
+    ],
+    "disordersOrMistakes": [
+      "Applying the infinite GP sum S_∞ = a/(1 - r) when |r| ≥ 1, where the series actually diverges.",
+      "Using n instead of (n - 1) in the nth term formulas a + (n - 1)d and a rⁿ⁻¹.",
+      "Confusing a sequence (ordered list of terms) with a series (the sum of those terms).",
+      "Forgetting to check whether r is negative (terms alternate signs when r < 0)."
+    ],
+    "relatedIds": ["math_exponents", "math_quadratic", "cs_algorithms_bigo", "cs_data_structures"],
+    "mcqs": [
+      {
+        "question": "What is the 10th term of the arithmetic progression 3, 7, 11, 15, ...?",
+        "options": ["35", "37", "39", "43"],
+        "correctIndex": 2,
+        "explanation": "Here a = 3 and d = 4. Using a₁₀ = a + 9d = 3 + 9(4) = 39."
+      },
+      {
+        "question": "What is the sum of the infinite geometric series 6 + 3 + 1.5 + 0.75 + ...?",
+        "options": ["9", "12", "18", "24"],
+        "correctIndex": 1,
+        "explanation": "With a = 6 and r = 1/2 (|r| < 1), S_∞ = a / (1 - r) = 6 / (1 - 0.5) = 12."
+      },
+      {
+        "question": "What is the sum of the first 20 positive natural numbers (1 + 2 + ... + 20)?",
+        "options": ["190", "200", "205", "210"],
+        "correctIndex": 3,
+        "explanation": "Using n(n + 1)/2 gives 20 × 21 / 2 = 210."
+      }
+    ],
+    "meta": {
+      "category": "Series"
+    }
+  }
+]
